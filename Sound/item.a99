@@ -1,0 +1,9 @@
+ROADHU BYTE >03,>CF,>07,>D2,>08                   * A33
+       BYTE >01,>D4,>08
+       BYTE >01,>D6,>06
+       BYTE >01,>D8,>06
+       BYTE >01,>DA,>04
+       BYTE >01,>DC,>04
+       BYTE >01,>DE,>02
+       BYTE >01,>DF,>00
+

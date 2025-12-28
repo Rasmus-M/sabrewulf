@@ -1,0 +1,1548 @@
+	   CSEG	1
+	   AORG	>6000
+
+***************************************************************
+*
+* Cartridge header
+*
+	   BYTE >AA,1,1,0
+	   DATA 0
+       DATA SWHDR1
+       DATA 0,0
+SWHDR1 DATA	0
+       DATA SWPRG1
+	   BYTE 10
+	   TEXT 'SABRE WULF'
+
+***************************************************************
+*
+* Program stub
+*
+	   EVEN
+SWPRG1 SETO	@>6000
+	   
+***************************************************************
+*
+* Program code / RAM data
+*
+	   AORG	>C000
+	   	   
+*********************************************************************
+*
+* Generate a pseudo random number within the given interval
+*
+* R1: Start of interval (0 - 255) inclusive
+* R2: End of interval (0 - 255) exclusive
+*
+* On return R0 contains the number [R1; R2[
+*
+* R1 is unchanged, R2 contains end - start, R14 and R15 are modified
+*
+RANDI  MOV  R11,*R10+			* Push return address onto the stack
+	   BL	@RAND				* Generate a random number in R0
+	   ANDI	R0,>00FF			* Clear MSB: [0-255]
+	   MOV	R0,R14				* Copy to R14
+	   S	R1,R2				* width = end - start
+	   MPY	R2,R14				* width * [0-255]
+	   SRL	R15,8				* (width * [0-255]) / 256
+	   MOV	R15,R0				* Copy result back
+	   A	R1,R0				* Add start of interval
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// RANDI
+
+*********************************************************************
+*
+* Generate a pseudo random number within the given limit
+*
+* R1: Maximum number (0 - 255) exclusive
+*
+* On return R0 contains the number [0; R1[
+*
+* R1 is unchanged. R14 and R15 are modified
+*
+RANDL  MOV  R11,*R10+			* Push return address onto the stack
+	   BL	@RAND				* Generate a random number in R0
+	   ANDI	R0,>00FF			* Clear MSB: [0-255]
+	   MOV	R0,R14				* Copy to R14
+	   MPY	R1,R14				* width * [0-255]
+	   SRL	R15,8				* (width * [0-255]) / 256
+	   MOV	R15,R0				* Copy result back
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// RANDL
+
+*********************************************************************
+*
+* Generate a pseudo random number
+*
+* On return R0 contains the number, which is also stored at @RANDNO
+*
+* R14 and R15 are modified
+*
+RAND   LI	R14,28643			* A prime number to multiply by
+	   MPY	@RANDNO,R14			* Multiply by last random number
+	   AI	R15,31873			* Add a prime number
+	   MOV	@TICK,R0			* Use the VSYNC tick to mix it up a little
+	   SRC	R15,0				* Mix up the number to break odd/even pattern
+RAND1  MOV	R15,@RANDNO			* Save this number for next time
+	   MOV	R15,R0
+	   B	*R11
+*// RAND
+
+********************************************************************************
+*
+* Set palette
+*
+* R1: Address of palette to load
+*
+SETPAL MOV  R11,*R10+			* Push return address onto the stack
+*	   Load color paletttes
+	   LI   R0,>2FC1			* Reg 47, DPM = 1, AUTO INC = 1, start PR1
+       BL   @VWTR
+*      Every two bytes written to the VDP now go to the palette registers.
+       LI   R2,30				* Each 12-bit palette entry requires 2 bytes
+SETPA1 MOVB *R1+,@VDPWD
+       DEC  R2
+       JNE  SETPA1
+       LI   R0,>2F00			* Reg 47, exit DMP
+       BL   @VWTR
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+STDPAL DATA >0000             * Black
+       DATA >02C3             * Medium Green
+       DATA >05D6             * Light Green
+       DATA >054F             * Dark Blue
+       DATA >076F             * Light Blue
+       DATA >0D54             * Dark Red
+       DATA >04EF             * Cyan
+       DATA >0F54             * Medium Red
+       DATA >0F76             * Light Red
+       DATA >0DC3             * Dark Yellow
+       DATA >0ED6             * Light Yellow
+       DATA >02B2             * Dark Green
+       DATA >0C5C             * Magenta
+       DATA >0CCC             * Gray
+       DATA >0FFF             * White
+ENHPAL DATA >0000             * Black
+	   DATA >00B0             * Medium Green
+	   DATA >00F0             * Light Green     
+       DATA >0008             * Dark Blue
+	   DATA >000F             * Light Blue
+	   DATA >0700             * Dark Red
+	   DATA >00FF             * Cyan     
+       DATA >0C00             * Medium Red
+	   DATA >0F00             * Light Red
+	   DATA >0BB0             * Dark Yellow
+	   DATA >0FF0             * Light Yellow     
+       DATA >0060             * Dark Green
+	   DATA >0C0B             * Magenta
+	   DATA >0CCC             * Gray
+	   DATA >0FFF             * White
+*// SETPAL
+
+********************************************************************************
+*
+* F18A detection
+*
+F18ADT MOV  R11,*R10+			* Push return address onto the stack
+*	   F18A Unlock
+	   LI   R0,>391C			* VR1/57, value 00011100
+	   BL   @VWTR				* Write once
+	   BL   @VWTR				* Write twice, unlock
+*	   Check the version status reg	
+	   MOV	@VDPSTA,R0			* Clear status
+	   LI	R0,>0F01			* Set to read reg 1, Identity
+	   BL   @VWTR
+	   MOVB	@VDPSTA,R0
+	   ANDI	R0,>F000
+	   CI	R0,>E000
+	   JNE	F18AD1
+	   SETO	@F18A
+	   LI	R0,>0F00			* Set to read reg 0
+	   BL   @VWTR
+	   JMP	F18AD2	
+F18AD1 CLR	@F18A   
+*	   Return
+F18AD2 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// F18ADT
+
+********************************************************************************
+*
+* Set graphics mode
+*
+GMODE  MOV  R11,*R10+			* Push return address onto the stack
+	   LI	R0,>0002			* Reg 0: Bitmap mode,
+	   BL   @VWTR				* external video off.
+	   LI   R0,>01E2			* Reg 1: 16K, display on, interrupt,
+	   BL   @VWTR				* size = 1, mag = 0.
+	   LI   R0,>020E			* Reg 2: Screen Image (Name) Table 
+	   BL   @VWTR				* NAMETB = >3800 (>0E x >400), >300 byt	   
+	   LI   R0,>03FF			* Reg 3: Color Table
+	   BL   @VWTR				* COLRTB = >2000, >1800 bytes
+	   LI   R0,>0403			* Reg 4: Pattern Table
+	   BL   @VWTR				* PTRNTB = >0000, >1800 bytes			
+	   LI   R0,>0576			* Reg 5: Sprite Attribute Table
+	   BL   @VWTR				* SPRATB = >3B00 (>76 * >80)
+	   LI   R0,>0603			* Reg 6: Sprite Pattern Table
+	   BL   @VWTR				* SPRPTB = >1800 (>03 * >800)
+	   LI   R0,>0700			* Reg 7: Text-mode color and backdrop color
+	   BL   @VWTR				* Black
+*	   Disable sprites
+	   LI	R0,SPRATB
+	   LI	R1,>D000
+	   BL	@VSBW
+*	   Init name table for bitmap mode
+	   LI	R0,NAMETB
+	   BL	@VWAD
+	   CLR	R1
+	   LI	R2,768
+GMODE1 MOVB	R1,@VDPWD
+	   AI	R1,>0100
+	   DEC	R2
+	   JNE	GMODE1
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// GMODE
+
+********************************************************************************
+*
+* Setup PAD copy routines
+*
+PADCP  LI	R0,VMBW4
+	   LI	R1,VMBW4X
+	   LI	R2,VMBW4E-VMBW4X
+PADCP1 MOV	*R1+,*R0+
+	   DECT	R2
+	   JNE	PADCP1
+	   LI	R0,VSMW4
+	   LI	R1,VSMW4X
+	   LI	R2,VSMW4E-VSMW4X
+PADCP2 MOV	*R1+,*R0+
+	   DECT	R2
+	   JNE	PADCP2 
+	   B	*R11
+*// PADCP	 
+	 
+********************************************************************************
+*
+* Fast VDP copy
+*
+* R1: Source address
+* R2: Number of 4 byte blocks to copy
+* R15: VDPWD
+*
+VMBW4X MOVB	*R1+,*R15
+	   MOVB	*R1+,*R15
+	   MOVB	*R1+,*R15
+	   MOVB	*R1+,*R15
+	   DEC	R2
+	   JNE	VMBW4X
+	   B	*R11
+VMBW4E
+
+********************************************************************************
+*
+* Fast VDP write
+*
+* R1: Byte to write
+* R2: Number of 4 byte blocks to write
+* R15: VDPWD
+*
+VSMW4X MOVB	R1,*R15
+	   MOVB	R1,*R15
+	   MOVB	R1,*R15
+	   MOVB	R1,*R15
+	   DEC	R2
+	   JNE	VSMW4X
+	   B	*R11
+VSMW4E
+
+********************************************************************************
+*
+* VDP Set Write Address
+*
+* R0: Address to set VDP address counter to
+*
+VWAD   MOVB @R0LB,@VDPWA			* Send low byte of VDP RAM write address
+	   ORI  R0,>4000				* Set the two MSbits to 01 for write
+	   MOVB R0,@VDPWA				* Send high byte of VDP RAM write address
+	   ANDI R0,>3FFF				* Restore R0 top two MSbits
+	   B	*R11
+*// VWAD
+
+********************************************************************************
+*
+* VDP Single Byte Write
+*
+* R0: Write address in VDP RAM
+* R1: MSB of R1 sent to VDP RAM
+*
+* R0 is modified, but can be restored with: ANDI R0,>3FFF
+*
+VSBW   MOVB @R0LB,@VDPWA		* Send low byte of VDP RAM write address
+	   ORI  R0,>4000			* Set read/write bits 14 and 15 to write (01)
+	   MOVB R0,@VDPWA			* Send high byte of VDP RAM write address
+	   MOVB R1,@VDPWD			* Write byte to VDP RAM
+	   B	*R11
+*// VSBW
+
+********************************************************************************
+*
+* VDP Multiple Byte Write
+*
+* R0: Starting write address in VDP RAM
+* R1: Starting read address in CPU RAM
+* R2: Number of bytes to send to the VDP RAM
+*
+* R0 is modified, but can be restored with: ANDI R0,>3FFF
+*
+VMBW   MOVB @R0LB,@VDPWA		* Send low byte of VDP RAM write address
+	   ORI  R0,>4000			* Set read/write bits 14 and 15 to write (01)
+	   MOVB R0,@VDPWA			* Send high byte of VDP RAM write address
+VMBWLP MOVB *R1+,@VDPWD			* Write byte to VDP RAM
+	   DEC  R2					* Byte counter
+	   JNE  VMBWLP				* Check if done
+	   B	*R11
+*// VMBW
+
+*********************************************************************
+*
+* VDP Single Byte Read
+*
+* R0   Read address in VDP RAM
+* R1   MSB of R1 set to byte from VDP RAM
+*
+VSBR   SWPB	R0
+	   MOVB R0,@VDPWA			* Send low byte of VDP RAM write address
+	   SWPB	R0
+	   MOVB R0,@VDPWA			* Send high byte of VDP RAM write address
+	   MOVB @VDPRD,R1			* Read byte from VDP RAM
+	   B	*R11
+*// VSBR
+
+********************************************************************************
+*
+* VDP Multiple Byte Read
+*
+* R0: Starting read address in VDP RAM
+* R1: Starting write address in CPU RAM
+* R2: Number of bytes to read from VDP RAM
+*
+VMBR   MOVB @R0LB,@VDPWA		* Send low byte of VDP RAM write address
+	   MOVB R0,@VDPWA			* Send high byte of VDP RAM write address
+	   NOP						* To prevent warning in Classic99
+VMBRLP MOVB @VDPRD,*R1+			* Read byte from VDP RAM
+	   DEC  R2					* Byte counter
+	   JNE  VMBRLP				* Check if finished
+	   B	*R11
+*// VMBR
+
+********************************************************************************
+*
+* VDP Write To Register
+*
+* R0 MSB: VDP register to write to
+* R0 LSB: Value to write
+*
+VWTR   MOVB @R0LB,@VDPWA		* Send low byte (value) to write to VDP register
+	   ORI  R0,>8000			* Set up a VDP register write operation (10)
+	   MOVB R0,@VDPWA			* Send high byte (address) of VDP register
+	   B	*R11
+*// VWTR	   
+
+*********************************************************************
+*
+* Play sound
+* 
+* R0:	Address of sound data to play
+* R1:	Channel to use (0-3)
+*
+PLYSND SLA	R1,1
+	   MOV	R0,@SNDAD0(R1)
+	   MOV	@ONE,@SNDCT0(R1)
+	   B	*R11
+*// PLYSND
+
+*********************************************************************
+*
+* Mute sound
+* 
+MTESND CLR	@SNDAD0				* Sound address channel 0
+	   CLR	@SNDAD1				* Sound address channel 1
+	   CLR	@SNDAD2				* Sound address channel 2
+	   CLR	@SNDAD3				* Sound address channel 3
+	   CLR	@SNDRP0				* Repeat counters
+	   CLR	@SNDRP1
+	   CLR	@SNDRP2
+	   CLR	@SNDRP3
+	   LI	R0,MUTETB		    * Mute all
+	   LI	R1,SOUND
+	   MOVB	*R0+,*R1
+	   MOVB	*R0+,*R1
+	   MOVB	*R0+,*R1
+	   MOVB	*R0+,*R1
+	   B	*R11
+MUTETB BYTE	>9F,>BF,>DF,>FF
+*//MTESND
+
+*********************************************************************
+*
+* Sound player
+*
+* Sound list format:
+* - Byte 0: Number of sound bytes to send to sound chip, or 0 for repeat
+* - Byte 1-n: Sound bytes
+* - Byte n+1: Duration (zero marks the end of the play list)
+* For repeat (where byte 0 is 0):
+* - Byte 1-2: Loop address (absolute)
+* - Byte 3: Number of repeats (in addition to first time). If negative repeat forever, i.e. 'goto'.
+*
+* Modifies R0-R3
+*
+SNDPLR LI	R2,6				* R2 is the channel offset
+SNDPL0 MOV	@SNDAD0(R2),R0		* R0 is the source address
+	   JEQ	SNDPL3
+	   DEC	@SNDCT0(R2)
+	   JGT	SNDPL3
+	   CLR	R1
+	   MOVB	*R0+,R1				* Get number of bytes to read
+	   JNE	SNDPL5
+*	   Repeat command found
+	   MOV	*R0+,R3				* Get loop address
+	   MOV	@SNDRP0(R2),R1		* Get repeat counter
+	   JNE	SNDPL6				* Check for repeat in progress
+*	   New repeat	   
+	   MOVB	*R0,@SNDRP0+1(R2)	* Get 'number of repeats' byte
+	   MOV	R3,@SNDAD0(R2)		* Set player address to loop address
+	   JMP	SNDPL0
+*	   Repeat in progress	   
+SNDPL6 CI	R1,>00FF			* If repeat counter is >FF
+	   JEQ	SNDPL8				* we don't decrement and loop forever
+	   DEC	@SNDRP0(R2)			* Decrement repeat counter
+	   JEQ	SNDPL7				* Check if last repetition
+SNDPL8 MOV	R3,@SNDAD0(R2)		* Set player address to loop address
+	   JMP	SNDPL0
+*	   Repeat done	   
+SNDPL7 INC	R0					* Skip 'number of repeats' byte
+	   MOV	R0,@SNDAD0(R2)
+	   JMP	SNDPL0
+SNDPL5 SWPB	R1
+SNDPL1 MOVB	*R0+,@SOUND			* Play
+	   DEC	R1
+	   JNE	SNDPL1
+	   MOVB	*R0+,R1				* Read duration
+	   JNE	SNDPL2
+*	   End of sound data	   
+	   CLR	@SNDAD0(R2)
+	   JMP	SNDPL3
+*	   More sound data
+SNDPL2 SWPB	R1
+	   MOV	R1,@SNDCT0(R2)
+	   MOV	R0,@SNDAD0(R2)
+SNDPL3 DECT	R2
+	   JLT	SNDPLE
+	   JMP	SNDPL0
+SNDPLE B	*R11
+*// SNDPLR
+
+*********************************************************************
+*
+* Tursi's VGM music player
+*
+* 60hz music-only player
+* 2014 by Tursi aka Mike Brent
+* Released to public domain, may be used freely
+* Asm994a version, may require additional work for Editor/Assembler
+
+* uses 124 bytes of RAM plus 32 bytes for a temporary workspace (156 total)
+* 608 bytes of code
+* cycle counting an average song gives a range of about 1000-10000 cycles per frame, with an
+* average of 2000 cycles. That's 333uS - 3333uS, average of 666uS. One scanline (out of 262)
+* is about 63.666uS, so the decompression takes from 5-52 scanlines, average of 10 scanlines.
+* That means about 2%-20% of the CPU, with an average of 4%, at 60Hz playback.
+
+* externally visible data (on return):
+* R7 (songwp+14) contains >FFFF if the song is still playing, and >0000 if it's done
+* R9-R10 (songwp+18-20) contains one byte for each voice's current volume
+* R12-R15 (songwp+24-30) contain the current frequency word (last channel is just a noise nibble)
+
+* R0 = return data, scratch       R8 = scratch
+* R1 = scratch                    R9 = user volume bytes 0-1
+* R2 = scratch                    R10= user volume bytes 2-3
+* R3 = stream base for fctn       R11= subroutine return
+* R4 = voice counter (0-3)        R12= voice 0 frequency
+* R5 = stream base pointer        R13= voice 1 frequency
+* R6 = time counter pointer       R14= voice 2 frequency
+* R7 = still playing flag         R15= noise type (byte)
+
+* this one ported to work with the gcc assembler,  and export data
+*	def stinit
+*	def ststop
+*	def stplay
+
+* these are just intended to be read from the map file so they can be used for timing
+*	def timingin
+*	def timingout
+
+* must point to a workspace that the player can corrupt at will, 
+* however,  the memory is not needed between calls
+* C runtime uses >8300, and >8320 is used to store 0s for my own hack
+*songwp equ >8322
+songwp equ SPRATT
+
+* screen timeout register - we reset this every frame we run
+* we stop resetting it when the song ends
+scrnto equ >83D6
+
+*		dseg
+
+		even
+* pointers,  in order streampos,  streamref,  streamcnt, streambase, repeated 12 times (for decompression)
+strm	bss 96
+* time countdown for each of 4 channels (only need bytes, but using words for simplicity)
+tmcnt	bss 8
+* count of override for timestreams (only need bytes)
+tmocnt	bss 8
+* type of override for timestreams (only need bytes)
+tmovr	bss 8
+* pointer to the song data (needed for offset fixups)
+songad	bss 2
+* return address
+retad	bss 2
+
+*	pseg 
+
+* get a compressed byte from a stream - stream data base in r3
+* note: assumes stream data is based at STRM
+* byte is return in r0 msb
+* uses r1, r2, may seto r7
+	even
+getbyte
+	mov @2(r3), r1				* test streamref
+	jeq getb1					* not set
+	ci r1,>ffff				* test for repeat count
+	jeq getb1					* not backref
+	movb *r1+, r0				* get back-referenced byte
+	mov r1, @2(r3)				* write new value back
+	dec @4(r3)					* decrement counter
+	jne getb2					* not 0 yet
+	clr @2(r3)					* out of bytes,  clear back reference ptr
+getb2
+	b *r11						* and return
+ 
+getb1
+	mov @4(r3), r1				* test streamcnt
+	jeq getb3					* out of bytes,  need to figure out the next set
+
+	dec @4(r3)					* count down
+	jeq getb1inc				* increment always if last byte
+	mov @2(r3), r1				* test streamref is 0
+	jeq getb1inc				* increment if not a ref (it must have been >ffff here)
+
+* get byte with no increment
+	mov *r3, r1					* get stream pointer
+	movb *r1, r0				* get byte from current run
+	b *r11						* and return
+
+getb1inc
+* get byte with increment
+	mov *r3, r1					* get stream pointer
+	movb *r1+, r0				* get byte from current run
+	mov r1, *r3					* write new value back
+	b *r11						* and return
+
+nostream
+	movb r2,r0					* return (r2 is expected to be zero!)
+	b *R11
+
+getb3
+* count is zero, need to get a new command
+	mov *r3, r1					* get pointer to stream
+	clr r2						* prepare r2
+	movb *r1+, r2				* get new count byte
+	jeq nostream				* was zero
+	jgt getb4					* if high bit is clear (no >80)
+
+	coc @dat40,r2				* check for 40 (indicates 2 byte reference)
+	jeq getb3double
+
+* get single byte back reference
+	andi r2, >3f00				* mask it
+	swpb r2						* store in the lsbyte
+	dec r2						* we are going to consume one byte below,  and we know it's at least 4
+	mov r2, @4(r3)				* write it to count
+	clr r2						* prepare msb
+	movb *r1+, r2				* get backref pointer
+	swpb r2						* put in correct order
+	a @6(r3),r2					* add stream base, r2 now has the correct address
+	jmp getb3fin
+
+getb3double
+	andi r2, >3f00				* mask it
+	swpb r2						* store in the lsbyte
+	dec r2						* we are going to consume one byte below,  and we know it's at least 4
+	mov r2, @4(r3)				* write it back
+	movb *r1+, r2				* get backref pointer (can't use mov,  might be misaligned)
+	swpb r2
+	movb *r1+, r2
+	swpb r2						* get back into correct order
+	a @songad, r2				* make into a pointer
+
+getb3fin
+	movb *r2+, r0				* get back-referenced byte
+	mov r2, @2(r3)				* and store back reference pointer
+	mov r1, *r3					* and save stream pointer
+	b *r11						* and return
+
+getb4
+* >80 is not set, check for just >40
+	coc @dat40, r2
+	jeq getb5					* it's set, so go process that
+
+* neither bit is set, so it's just a plain run
+	swpb r2						* fix byte order (assumes no corruption,  lsbyte is already zero)
+	movb *r1+, r0				* get byte from current run
+	dec r2						* count down - no need to test here
+	mov r2, @4(r3)				* save count
+	mov r1, *r3					* save pointer
+	clr @2(r3)					* make sure the streamref is zeroed
+	b *r11						* and return
+
+getb5
+* >40 is set - set up for a repeated character
+	andi r2, >3f00				* mask it
+	swpb r2						* put in the correct byte
+	dec r2						* count down the one we are going to take
+	mov r2,@4(r3)				* save the result
+	movb *r1, r0				* get the appropriate byte - note no increment!
+	mov r1,*r3					* save it (necessary because we incremented above)
+	seto @2(r3)					* set the reference to >ffff
+	b *r11						* and return
+
+
+* start a new tune,  with the pointer to the module in r1, and index of tune in r2 (usually 0)
+stinit
+	mov r1,@songwp		* save the address in our workspace's R0
+	mov r2,@songwp+6	* save the index in our workspace's R3
+	lwpi songwp
+	li r1, 12
+	li r2, strm
+	mov r0, @songad		* save it for later
+	mov *r0, r0			* point to the table of pointers
+	li r4,24			* 24 bytes per table
+	mpy r3,r4			* get the offset to the requested stream table (into r4,r5)
+	a r5,r0				* add it in
+	a @songad, r0		* make a memory pointer
+sti1
+	mov *r0+, *r2		* get stream offset 
+	a @songad, *r2		* make it a pointer - when all four voices point to zero,  the tune is over
+	mov *r2,@6(r2)		* copy into stream base pointer
+	inct r2
+	clr *r2+			* clear reference
+	clr *r2+			* clear count
+	inct r2				* skip stream base pointer
+	dec r1
+	jne sti1
+
+	clr *r2+			* clear four time counters
+	clr *r2+
+	clr *r2+
+	clr *r2+		
+
+	clr *r2+			* clear four timer override counters
+	clr *r2+
+	clr *r2+
+	clr *r2+		
+
+* put sanish values in the user feedback registers
+	seto r7				* playing flag
+	seto r9				* volume bytes
+	seto r10
+	clr r12				* tone words
+	clr r13
+	clr r14
+	clr r15
+
+	lwpi >8300			* c workspace
+	b *r11				* back to caller
+
+* call to stop the tune or initialize to silence
+* uses r0, r1
+ststop
+	lwpi songwp
+
+	li r1, 52			* 12*4 + 4
+	li r0, strm
+sts1
+	clr *r0+			* get stream offset 
+	dec r1
+	jne sts1
+
+	clr r7				* clear playing flag
+	lwpi >8300			* c workspace
+	b *r11				* back to caller
+
+
+dat80	data >8000
+dat40	data >4000
+dat01	data >0001
+tonemk	data >80a0, >c0e0
+volmk	data >90b0, >d0f0
+specdt	data >4142, >4300
+
+* call every vblank to update the music
+* intended to be called from vblank hook - returns with
+* the workspace changed to songwp
+stplay
+timingin
+** temp hack - measuring time **
+*	li r0, >0487
+*	movb r0, @>8c02
+*	swpb r0
+*	movb r0, @>8c02
+*********************************
+
+	mov r11, @retad		* save return address
+	lwpi songwp			* get 'our' workspace
+
+*	seto @scrnto		* reset the screen timeout (and make odd)
+
+	clr r7				* flag for caller - if 0,  the song is over (songwp+14)
+	
+	clr r4				* counter for 4 voices
+	li r5, strm			* pointing to first stream object
+	li r6, tmcnt		* pointing to first time counter
+
+stpl1
+	mov @64(r5), r0		* test time stream pointer (stream 8,  8 bytes per stream,  8*8)
+	jeq stpl2			* skip if empty
+
+	seto r7				* found valid data,  flag for caller
+
+	dec *r6				* decrement timer
+	joc stpl2			* was not zero,  next loop (this will catch 0 -> -1, as desired)
+
+stplx1
+	mov r5, r3
+	ai r3, 64			* pointer to time stream (stream 8)
+
+	mov @8(r6),r0		* tmocnt
+	jeq stplx2			* no override active
+
+	dec @8(r6)			* tmocnt (count down)
+	jmp postld			* go get the data
+
+stplx2
+	bl @getbyte			* get a compressed byte
+	movb r0, r0			* test the result
+	jne stpl3			* was not zero
+
+	clr *r3				* zero the timestream pointer
+	jmp stpl2			* next loop
+
+stpl3
+	clr r8
+	movb r0, r8			* save the command
+
+	ci r8,>7a00			* test for special range
+	jl stlp3b
+	jeq stshrt
+	ci r8,>7f00
+	jh stlp3b
+
+	ci r8,>7d00
+	jl stborc
+
+	clr @16(r6)				* tmovr
+	movb @specdt,@16(r6)	* was >7d,>7e,>7f
+	ai r8,->7c00
+	swpb r8
+	mov r8,@8(r6)			* tmocnt
+	jmp postld
+
+stborc
+	clr @16(r6)				* tmovr
+	movb @specdt+1,@16(r6)	* was >7b or >7c
+	ai r8,->7a00
+	swpb r8
+	mov r8,@8(r6)			* tmocnt
+	jmp postld
+
+stshrt
+	clr @16(r6)				* tmovr
+	movb @specdt+2,@16(r6)	* was a >7a
+	mov @dat01,@8(r6)		* tmocnt
+
+postld
+	movb @16(r6),r8			* tmovr - get the override byte
+
+stlp3b
+	coc @dat80, r8		* check for tone
+	jne stpl4			* not set,  skip
+
+	mov r5, r3			* base stream is tones
+	clr r0				* prepare for tone index (not needed if noise)
+	bl @getbyte			* get it
+
+	ci r4, 3			* check for noise channel
+	jne sttone
+
+*noise channel
+	socb @tonemk+3, r0	* or in the sound command nibble (we know we are on channel 3, save some code+time)
+	movb r0, @>8400		* move to the sound chip
+	swpb r0				* swap data so we can save it off
+	jmp stpl4a
+
+sttone
+	swpb r0				* get into correct byte
+	sla r0,1			* make index
+	mov @songad,r1		* we need this address twice
+	a r1,r0				* make pointer
+	inct r1				* pointer to the frequency table
+	a *r1,r0			* and add the offset to the pointer table
+	mov *r0, r0			* get the frequency data
+	socb @tonemk(r4), r0	* or in the sound command nibble
+	movb r0, @>8400		* move to the sound chip
+	swpb r0				* swap data so we can save it off
+	movb r0, @>8400		* move the second byte
+
+stpl4a
+	sla r4,1			* make an index
+	mov r0,@songwp+24(r4)	* save it (r12->r15)
+	srl r4,1			* change it back
+
+stpl4
+	coc @dat40, r8		* check for volume
+	jne stpl5
+
+	mov r5, r3
+	ai r3, 32			* 4 streams up,  4*8
+	bl @getbyte			* get it
+	socb @volmk(r4), r0	* or in the sound command nibble
+	movb r0, @>8400		* move to the sound chip
+	movb r0, @songwp+18(r4)	* save it off (r9->r10)
+
+stpl5
+	andi r8, >3f00		* mask off the count
+	swpb r8				* make int
+	dec r8				* decement for this tick
+	mov r8, *r6			* save it off
+
+stpl2
+	ai r5, 8			* next stream struct
+	inct r6				* next timer
+	inc r4				* next loop
+	ci r4, 4			* are we done?
+	jne stpl1			* not yet
+
+** temp hack - measuring time **
+*	li r0, >0287
+*	movb r0, @>8c02
+*	swpb r0
+*	movb r0, @>8c02
+*********************************
+
+	mov @retad, r11		* get return address back
+
+timingout
+	b *r11				* now done 1 tick
+
+*	end
+
+********************************************************************************
+*
+* Constants
+*
+CONST  BYTE	>00,>01,>FF,>FE,>02,>04,>08,>0C
+	   BYTE >10,>14,>18,>20,>A0,>B0,>C0,>E8
+	   BYTE >F0,>F8
+	   
+*******************************************************************************
+*
+* Orchids/conditions
+*
+CNDNON EQU	0	* White: no condition / cure all
+CNDIMM EQU	1  	* Red: immunity
+CNDSPD EQU	2	* Blue: speed
+CNDPAR EQU	3	* Yellow: sickness / paralysis
+CNDCNF EQU	4	* Purple: confusion
+
+ORCCLR BYTE 15,6,4,10,13
+	
+********************************************************************************
+*
+* Scores
+*
+* Stored as low-endian 6 byte digit sequences
+*
+	   EVEN
+SCORE  BYTE 0,0,0,0,0,0			* Score current player
+HSCORE BYTE 0,0,0,1,0,0			* High score
+LSCORE BYTE 0,0,0,0,0,0			* Last score
+DSPBUF BSS	6					* Display buffer
+SC0010 BYTE 0,1,0,0,0,0			* 10 points
+SC0025 BYTE 5,2,0,0,0,0			* 25 points
+SC0050 BYTE 0,5,0,0,0,0			* 50 points
+SC0075 BYTE 5,7,0,0,0,0			* 75 points
+SC0100 BYTE 0,0,1,0,0,0			* 100 points
+ITMSCR DATA SC0010,SC0010,SC0010,SC0010
+	   DATA SC0025,SC0025,SC0025,SC0025
+	   DATA SC0050,SC0050,SC0075,SC0075
+	   DATA SC0100,SC0100,SC0100,SC0100
+
+********************************************************************************
+*
+* Sprite attributes
+*
+* General attribute layout:
+* 0-2: man (3 sprites)
+* 3: unused
+* 4-7: enemy 1
+* 8-11: enemy 2
+* 12-15: enemy 3
+* 16-19: enemy 4
+* 20-23: enemy 5
+* No matter the size of the actual enemy,
+* the sticks and puffs always use 2x2 sprites,
+* so we allocate four sprites for each enemy.
+*
+* General pattern layout:
+* 0-2: man (3 sprites)
+* 3: empty
+* 4-31: enemies (allocated depending on enemy size)
+* 32-47: sticks
+* 48-63: puffs
+
+* Initialization of Sabreman
+MANATT 
+	   IF	SEEEND
+	   BYTE >20,>78,>00,>0F		* Man top
+	   BYTE >30,>78,>04,>0F		* Man bottom
+	   ELSE
+	   BYTE >60,>78,>00,>0F		* Man top
+	   BYTE >70,>78,>04,>0F		* Man bottom
+	   ENDIF
+	   BYTE >C0,>00,>08,>0F		* Sword
+	   
+********************************************************************************
+*
+* Screen sprite layouts
+*
+* Each definition starts with one word specifying the number of sprites, n,
+* followed by n sprite definitions.
+*	   
+* Sprite definition structure
+SDENL  EQU	0		* Pointer to enemy definition list
+SDSZ   EQU	2		* Size, see above
+SDATT  EQU	4		* Attribute index (0-31)
+SDPAT  EQU	5		* Pattern attribute (0,4,8,...)
+SDSIZE EQU	6		* Structure size
+
+* Layout A: 3 small, 1 medium 32x16, 1 medium 16x32
+SPRLA  DATA 5
+	   DATA EP1616,SZ1616,>0410
+	   DATA EP1616,SZ1616,>0820
+	   DATA EP1616,SZ1616,>0C30
+	   DATA EP3216,SZ3216,>1040
+	   DATA EP1632,SZ1632,>1460
+
+* Layout B: 1 small, 1 medium 32x16, 1 large
+SPRLB  DATA 3
+	   DATA EP1616,SZ1616,>0410
+	   DATA EP3232,SZ3232,>0C40
+	   DATA EP3216,SZ3216,>0820
+
+* Layout C: 1 small, 1 medium 16x32, 1 large
+SPRLC  DATA 3
+	   DATA EP1616,SZ1616,>0410
+	   DATA EP3232,SZ3232,>0C40
+	   DATA EP1632,SZ1632,>0820
+
+* Layout D: 1 small, 2 medium 32x16, 1 medium 16x32
+SPRLD  DATA 4
+	   DATA EP1616,SZ1616,>0410
+	   DATA EP3216,SZ3216,>0820
+	   DATA EP3216,SZ3216,>0C40
+	   DATA EP1632,SZ1632,>1060
+
+* Layout E: 1 small, 1 medium 32x16, 1 large (wolf)
+SPRLE  DATA 3
+	   DATA EP1616,SZ1616,>0410
+	   DATA EPWOLF,SZ3232,>0C40
+	   DATA EP3216,SZ3216,>0820
+
+* Layout F: 1 large (guardian)
+SPRLF  DATA 1
+	   DATA EPGUAR,SZ3232,>0410
+
+* Layout G: 1 medium (zulu), 1 medium 32x16, 1 medium 16x32 
+SPRLG  DATA 3
+	   DATA EPZULU,SZ1632,>0410
+	   DATA EP3216,SZ3216,>0830
+	   DATA EP1632,SZ1632,>0C50
+
+* Animation of sabreman
+ANILFT DATA MAN0L0,MAN1L0,MAN2L0,MAN1L0
+ANILFS DATA MAN3L0,MAN6L0,MAN4L0,MAN7L0,MAN5L0,MAN8L0,MAN4L0,MAN7L0
+ANIRGT DATA MAN0R0,MAN1R0,MAN2R0,MAN1R0
+ANIRGS DATA MAN3R0,MAN6R0,MAN4R0,MAN7R0,MAN5R0,MAN8R0,MAN4R0,MAN7R0
+ANIUP  DATA MAN0U0,MAN1U0,MAN2U0,MAN1U0
+ANIDWN DATA MAN0D0,MAN1D0,MAN2D0,MAN1D0
+
+********************************************************************************
+*
+* Enemies
+*
+* Enemy structure
+*
+ENATTR EQU	0		* Pointer to sprite attributes
+ENPAT  EQU	2		* Pattern attribute (0,4,8,...) (MSB)
+ENSZ   EQU	4		* Size, see below
+ENLST  EQU	6		* Pointer to enemy definition list
+ENHGT  EQU	8		* Original sprite height (byte)
+ENWDT  EQU	9		* Original sprite width (byte)
+ENTYPE EQU	10		* Enemy type
+ENSTAT EQU	12		* Enemy status (-1 = inactive, 0 = appear, 1 = visible, 2 = disappear)
+ENANI  EQU	14		* Animation counter
+ENDY   EQU	16	    * Y movement direction (byte)
+ENDX   EQU	17		* X movement direction (byte)
+ENDY0  EQU	18	    * Original Y movement direction (byte)
+ENDX0  EQU	19		* Original X movement direction (byte)
+ENSIZE EQU	20		* Structure size
+
+* Enemy sizes
+SZ1616 EQU	0		* 1x1 sprite
+SZ3216 EQU	1		* 2x1 sprites
+SZ1632 EQU	2		* 1x2 sprites
+SZ3232 EQU	3		* 2x2 sprites
+
+* Enemy status
+ESINAC EQU	-1		* Inactive
+ESAPPR EQU	0		* Appear (sticks)
+ESVISI EQU	1		* Visible
+ESDSAP EQU	2		* Disappear (puffs)
+
+* List of max 5 enemy structures followed by zero.
+ENMLST BSS	NENEMS*ENSIZE
+	   DATA	>0000
+	   
+********************************************************************************
+*
+* Enemy definitions
+*
+* First word is number of enemies, followed by a list of enemy definitions
+* Each enemy consists of a pointer to the pattern
+* followed by the original width and height of the sprite.
+*
+EDPAT  EQU	0						* Pattern pointer
+EDHGT  EQU	2						* Original height
+EDWDT  EQU	3						* Original width
+EDDY   EQU	4						* Initial Y movement direction
+EDDX   EQU	5						* Initial X movement direction
+EDTYPE EQU	6						* Enemy type
+EDSIZE EQU	8						* Structure size
+
+ETBAT  EQU	0
+ETINSE EQU	1
+ETMANT EQU	2
+ETSPID EQU	3
+ETEARW EQU	4
+ETFROG EQU	5
+ETLIZA EQU	6
+ETSNAK EQU	7
+ETRAT  EQU	8
+ETMONK EQU	9
+ETPARR EQU	10
+ETZULU EQU	11
+ETFIRE EQU	12
+ETSCOR EQU	13
+ETBIRD EQU	14
+ETSKUN EQU	15
+ETHIPP EQU	16
+ETBOAR EQU	17
+ETRHIN EQU	18
+ETWOLF EQU	19
+ETGUAR EQU	20
+
+*	   16x16
+EP1616 DATA	3						* Number of enemies
+*	   Bat
+	   DATA	BAT1					* Pattern pointer
+	   BYTE 16,16,1,1 				* Height, width, dy, dx
+	   DATA ETBAT
+*	   Insect
+	   DATA	INSEC1
+	   BYTE 16,16,1,-1
+	   DATA	ETINSE
+*	   Mantise
+	   DATA	MANTI1
+	   BYTE 16,16,-1,1
+	   DATA	ETMANT
+*	   32x16
+EP3216 DATA 6
+*	   Spider
+	   DATA	SPID10
+	   BYTE 16,24,-1,-1
+	   DATA	ETSPID
+*	   Earwig
+	   DATA	EARW10
+	   BYTE 16,24,1,1
+	   DATA	ETEARW
+*	   Frog
+	   DATA	FROG10
+	   BYTE 12,24,1,-1
+	   DATA	ETFROG
+*	   Lizard
+	   DATA	LIZA10
+	   BYTE 13,24,-1,1
+	   DATA	ETLIZA
+*	   Snake
+	   DATA	SNAK10
+	   BYTE 13,24,-1,-1
+	   DATA	ETSNAK
+*	   Rat
+	   DATA	RAT10
+	   BYTE 9,24,1,1
+	   DATA	ETSNAK
+*	   16x32
+EP1632 DATA	2
+*	   Monkey
+	   DATA MONK10
+	   BYTE 20,16,1,1
+	   DATA	ETMONK
+*	   Parrot
+	   DATA	PARR10
+	   BYTE 19,16,1,-1
+	   DATA	ETPARR
+*	   Zulu
+	   DATA	ZULU10
+	   BYTE 22,16,-1,1
+	   DATA	ETZULU
+*	   Fire
+	   DATA	FIRE20
+	   BYTE 20,16,-1,-1
+	   DATA	ETFIRE
+*	   32x32
+EP3232 DATA 6
+*	   Scorpion
+	   DATA	SCOR10
+	   BYTE 21,24,-1,-1
+	   DATA	ETSCOR
+*	   Bird
+	   DATA	BIRD10
+	   BYTE 18,24,1,1
+	   DATA	ETBIRD
+*	   Skunk
+	   DATA	SKUN10
+	   BYTE 20,24,1,-1
+	   DATA	ETSKUN
+*	   Hippo
+	   DATA	HIPP10
+	   BYTE 19,32,0,-1
+	   DATA	ETHIPP	   
+*	   Wild boar
+	   DATA	BOAR10
+	   BYTE 18,32,0,1
+	   DATA	ETBOAR
+*	   Rhino
+	   DATA	RHIN10
+	   BYTE 19,32,0,-1
+	   DATA	ETRHIN
+EPWOLF DATA	1
+*	   Wolf/wulf
+	   DATA	WOLF10
+	   BYTE 23,32,0,1
+	   DATA	ETWOLF
+*	   32x32
+EPGUAR DATA 1
+*	   Guardian
+	   DATA	GUAR10
+	   BYTE 32,32,0,0
+	   DATA	ETGUAR
+EPZULU DATA	1
+*	   Zulu
+	   DATA	ZULU10
+	   BYTE 22,16,-1,1
+	   DATA	ETZULU
+	   
+********************************************************************************
+*
+* Amulet flags
+*
+AMUPC1 DATA	>0000	   
+AMUPC2 DATA	>0000	   
+AMUPC3 DATA	>0000   
+AMUPC4 DATA	>0000
+	   
+****************************************
+*
+* Orchid maps
+*
+ORCFR0 DATA >FFFF,>FFFF                ;
+       DATA >0102,>FFFF                ;
+ORCFR1 DATA >FFFF,>FFFF                ;
+       DATA >0304,>FFFF                ;
+ORCFR2 DATA >FFFF,>FFFF                ;
+       DATA >0506,>FFFF                ;
+ORCFR3 DATA >FFFF,>FFFF                ;
+       DATA >0708,>FFFF                ;
+ORCFR4 DATA >FFFF,>FFFF                ;
+       DATA >090A,>FFFF                ;
+ORCFR5 DATA >0B0C,>FFFF                ;
+       DATA >0D0E,>FFFF                ;
+ORCFR6 DATA >0F10,>FFFF                ;
+       DATA >1112,>FFFF                ;
+ORCFR7 DATA >2526,>27FF                ; Full orchid
+       DATA >1617,>28FF                ;	   
+ORCFR8 DATA >0F10,>00FF                ;
+       DATA >1112,>00FF                ;
+ORCFR9 DATA >0B0C,>FFFF                ;
+       DATA >0D0E,>FFFF                ;
+ORCFRA DATA >0000,>FFFF                ;
+       DATA >090A,>FFFF                ;
+ORCFRB DATA >FFFF,>FFFF                ;
+       DATA >0708,>FFFF                ;
+ORCFRC DATA >FFFF,>FFFF                ;
+       DATA >0506,>FFFF                ;
+ORCFRD DATA >FFFF,>FFFF                ;
+       DATA >0304,>FFFF                ;
+ORCFRE DATA >FFFF,>FFFF                ;
+       DATA >0102,>FFFF                ;
+ORCWHI DATA >2526,>27FF                ;
+       DATA >1617,>28FF                ;
+ORCRED DATA >1314,>15FF                ;
+       DATA >1617,>18FF                ;
+ORCBLU DATA >191A,>1BFF                ;
+       DATA >1617,>1CFF                ;
+ORCYEL DATA >1D1E,>1FFF                ;
+       DATA >1617,>20FF                ;
+ORCPUR DATA >2122,>23FF                ;
+       DATA >1617,>24FF                ;
+	   	   
+********************************************************************************
+*
+* Sound player variables
+*
+SNDCT0 DATA	0			* Sound player counter channel 0
+SNDCT1 DATA	0			* Sound player counter channel 1
+SNDCT2 DATA	0			* Sound player counter channel 2
+SNDCT3 DATA	0			* Sound player counter channel 3
+SNDRP0 DATA	0			* Sound player repeat counter channel 0
+SNDRP1 DATA	0			* Sound player repeat counter channel 1
+SNDRP2 DATA	0			* Sound player repeat counter channel 2
+SNDRP3 DATA	0			* Sound player repeat counter channel 3
+
+********************************************************************************
+*
+* Sound data
+*
+SNDSTA BYTE >08,>8D,>17,>91,>AA,>2F,>B6,>E4,>F6,>03 * D21, D12, W0
+       BYTE >02,>90,>F8,>03
+       BYTE >04,>91,>AC,>1F,>FF,>06               * A12
+       BYTE >03,>92,>A1,>28,>06                   * F12
+       BYTE >02,>AC,>1F,>06                       * A12
+       BYTE >07,>8C,>1F,>91,>AA,>2F,>E6,>F4,>03   * A11, D12, W2
+       BYTE >02,>90,>F6,>03
+       BYTE >04,>91,>AC,>1F,>FF,>06               * A12
+       BYTE >07,>8C,>1A,>91,>A1,>28,>E4,>F6,>03   * C21, F12, W0
+       BYTE >02,>90,>F8,>03
+       BYTE >04,>91,>AC,>1F,>FF,>06               * A12
+       BYTE >07,>8D,>17,>91,>AA,>2F,>E4,>F6,>03   * D21, D12, W0
+       BYTE >02,>90,>F8,>03
+       BYTE >04,>91,>AC,>1F,>FF,>06               * A12
+       BYTE >03,>92,>A1,>28,>06                   * F12
+       BYTE >02,>AC,>1F,>06                       * A12
+       BYTE >07,>8C,>1F,>91,>AA,>2F,>E6,>F4,>03   * A11, D12, W2
+       BYTE >02,>90,>F6,>03
+       BYTE >04,>91,>AC,>1F,>FF,>06               * A12
+       BYTE >05,>8C,>1A,>91,>A1,>28,>03           * C21, F12
+       BYTE >01,>90,>03
+       BYTE >03,>91,>AC,>1F,>06                   * A12
+       BYTE >07,>8D,>17,>91,>AA,>2F,>E4,>F6,>03   * D21, D12, W0
+       BYTE >02,>90,>F8,>03
+       BYTE >04,>91,>AC,>1F,>FF,>06               * A12
+       BYTE >05,>80,>14,>91,>A1,>28,>03           * F21, F12
+       BYTE >01,>90,>03
+       BYTE >03,>91,>AC,>1F,>06                   * A12
+       BYTE >07,>8C,>1F,>91,>AA,>2F,>E6,>F4,>03   * A11, D12, W2
+       BYTE >02,>90,>F6,>03
+       BYTE >04,>91,>AC,>1F,>FF,>06               * A12
+       BYTE >07,>80,>14,>91,>A1,>28,>E4,>F6,>03   * F21, F12, W0
+       BYTE >02,>90,>F8,>03
+       BYTE >04,>91,>AC,>1F,>FF,>06               * A12
+       BYTE >07,>8D,>17,>91,>AA,>2F,>E4,>F6,>03   * D21, D12, W0
+       BYTE >02,>90,>F8,>03
+       BYTE >04,>91,>AC,>1F,>FF,>06               * A12
+       BYTE >03,>92,>A1,>28,>06                   * F12
+       BYTE >02,>AC,>1F,>06                       * A12
+       BYTE >04,>9F,>BF,>DF,>FF,>00
+	   
+SNDWLK BYTE >02,>E6,>F4,>01                       * W2
+       BYTE >01,>F8,>01
+       BYTE >01,>FC,>01
+       BYTE >01,>FF,>01
+       BYTE >02,>E4,>F4,>01                       * W0
+       BYTE >01,>F8,>01
+       BYTE >01,>FC,>01
+       BYTE >01,>FF,>00
+	   
+SNDAPP BYTE >03,>8C,>1F,>92,>01                   * A11
+       BYTE >02,>85,>1C,>01                       * B11
+       BYTE >02,>84,>19,>01                       * C#21
+       BYTE >02,>88,>16,>01                       * D#21
+       BYTE >02,>85,>1C,>01                       * B11
+       BYTE >02,>84,>19,>01                       * C#21
+       BYTE >02,>88,>16,>01                       * D#21
+       BYTE >02,>80,>14,>01                       * F21
+       BYTE >02,>84,>19,>01                       * C#21
+       BYTE >02,>88,>16,>01                       * D#21
+       BYTE >02,>80,>14,>01                       * F21
+       BYTE >02,>8D,>11,>01                       * G21
+       BYTE >02,>88,>16,>01                       * D#21
+       BYTE >02,>80,>14,>01                       * F21
+       BYTE >02,>8D,>11,>01                       * G21
+       BYTE >02,>8E,>0F,>01                       * A21
+       BYTE >02,>80,>14,>01                       * F21
+       BYTE >02,>8D,>11,>01                       * G21
+       BYTE >02,>8E,>0F,>01                       * A21
+       BYTE >02,>82,>0E,>01                       * B21
+       BYTE >01,>9F,>00
+
+SNDHIT BYTE >03,>AB,>06,>BA,>01                   * C42
+	   BYTE >03,>A5,>05,>B8,>01                   * E42
+	   BYTE >03,>A7,>04,>B6,>01                   * G42
+	   BYTE >03,>A5,>03,>B4,>01                   * C52
+	   BYTE >03,>AA,>02,>B2,>01                   * E52
+	   BYTE >03,>A4,>02,>B0,>01                   * G52
+	   BYTE >03,>AB,>01,>B2,>01                   * C62
+	   BYTE >01,>BF,>00
+	   
+SNDITM BYTE >03,>CF,>07,>D2,>08                   * A33
+       BYTE >01,>D4,>08
+       BYTE >01,>D6,>06
+       BYTE >01,>D8,>06
+       BYTE >01,>DA,>04
+       BYTE >01,>DC,>04
+       BYTE >01,>DE,>02
+       BYTE >01,>DF,>00
+	   
+SNDDIE BYTE >03,>CB,>06,>D0,>02                   * C43
+       BYTE >02,>C1,>07,>02                       * B33
+       BYTE >02,>C8,>07,>02                       * A#33
+       BYTE >02,>CF,>07,>02                       * A33
+       BYTE >02,>C7,>08,>02                       * G#33
+       BYTE >02,>CF,>08,>02                       * G33
+       BYTE >02,>C7,>09,>02                       * F#33
+       BYTE >02,>C0,>0A,>02                       * F33
+       BYTE >02,>CA,>0A,>02                       * E33
+       BYTE >02,>C4,>0B,>02                       * D#33
+       BYTE >02,>CE,>0B,>02                       * D33
+       BYTE >02,>CA,>0C,>02                       * C#33
+       BYTE >02,>C6,>0D,>02                       * C33
+       BYTE >02,>C2,>0E,>02                       * B23
+       BYTE >02,>C0,>0F,>02                       * A#23
+       BYTE >02,>CE,>0F,>02                       * A23
+       BYTE >02,>CD,>10,>02                       * G#23
+       BYTE >02,>CD,>11,>02                       * G23
+       BYTE >02,>CE,>12,>02                       * F#23
+       BYTE >02,>C0,>14,>02                       * F23
+       BYTE >02,>C3,>15,>02                       * E23
+       BYTE >02,>C8,>16,>02                       * D#23
+       BYTE >02,>CD,>17,>02                       * D23
+       BYTE >02,>C4,>19,>02                       * C#23
+       BYTE >02,>CC,>1A,>02                       * C23
+       BYTE >01,>DF,>00	   
+
+SNDDEA BYTE >09,>8C,>1A,>90,>AB,>23,>B2,>CF,>2C,>D4,>20 * C21, G12, D#13
+       BYTE >02,>80,>1E,>10                       * A#11
+       BYTE >02,>8B,>21,>10                       * G#11
+       BYTE >06,>8B,>23,>AA,>2F,>CA,>38,>20       * G11, D12, B03
+       BYTE >02,>81,>28,>10                       * F11
+       BYTE >02,>8F,>2C,>10                       * D#11
+       BYTE >06,>8A,>2F,>A1,>28,>CA,>38,>20       * D11, F12, B03
+       BYTE >02,>8A,>38,>20                       * B01
+       BYTE >06,>87,>35,>AF,>2C,>CB,>23,>20       * C11, D#12, G13
+       BYTE >03,>91,>B3,>D5,>20
+       BYTE >03,>92,>B4,>D6,>20
+       BYTE >03,>93,>B5,>D7,>20
+       BYTE >03,>9F,>BF,>DF,>00	   
+	   
+SNDORC BYTE >03,>C9,>3F,>D2,>01       			  * A03
+       BYTE >02,>CB,>23,>01                       * G13
+       BYTE >02,>C0,>14,>01                       * F23
+       BYTE >02,>C4,>0B,>01                       * D#33
+       BYTE >02,>C5,>06,>01                       * C#43
+       BYTE >03,>9F,>BF,>DF,>00	   
+
+*	   From Blasto
+SNDEND BYTE >04,>9F,>BF,>DF,>FF,>01
+       BYTE >03,>CA,>2F,>D1,>0C                   * D13
+       BYTE >02,>C7,>2A,>0C                       * E13
+       BYTE >02,>CD,>25,>0C                       * F#13
+       BYTE >08,>8F,>08,>93,>A0,>0F,>B3,>CB,>23,>1B * G31, A#22, G13
+       BYTE >02,>CD,>25,>09                       * F#13
+       BYTE >06,>80,>0F,>AD,>17,>CB,>23,>1B       * A#21, D22, G13
+       BYTE >02,>CD,>1F,>09
+       BYTE >06,>8E,>0B,>AD,>11,>C0,>1E,>1B       * D31, G22, A#13
+       BYTE >02,>CD,>1F,>09
+       BYTE >06,>8F,>08,>A0,>0F,>C0,>1E,>1B       * G31, A#22, A#13
+       BYTE >02,>CB,>23,>09                       * G13
+       BYTE >07,>8F,>07,>91,>AE,>0B,>C1,>28,>12   * A31, D32, F13
+       BYTE >02,>8E,>0B,>06                       * D31
+       BYTE >02,>80,>0A,>06                       * F31
+       BYTE >02,>8F,>07,>06                       * A31
+       BYTE >02,>8F,>05,>12                       * D41
+       BYTE >06,>80,>0A,>A0,>0F,>CA,>2F,>12       * F31, A#22, D13
+       BYTE >06,>8E,>0B,>AE,>0F,>C1,>28,>12       * D31, A22, F13
+       BYTE >02,>8F,>05,>06                       * D41
+       BYTE >02,>8F,>07,>06                       * A31
+       BYTE >02,>80,>0A,>06                       * F31
+       BYTE >02,>8E,>0B,>12                       * D31
+       BYTE >03,>BF,>CA,>2F,>12                   * D13
+       BYTE >08,>8F,>08,>93,>A0,>0F,>B3,>CB,>23,>0C * G31, A#22, G13
+       BYTE >02,>CD,>1F,>0C
+       BYTE >02,>CD,>25,>0C                       * F#13
+       BYTE >06,>80,>0F,>AD,>17,>CB,>23,>1B       * A#21, D22, G13
+       BYTE >02,>CD,>1F,>09
+       BYTE >06,>8E,>0B,>AD,>11,>C0,>1E,>1B       * D31, G22, A#13
+       BYTE >02,>CD,>1F,>09
+       BYTE >06,>8F,>08,>A0,>0F,>C0,>1E,>12       * G31, A#22, A#13
+       BYTE >01,>BF,>09
+       BYTE >02,>CC,>1A,>09                       * C23
+       BYTE >08,>80,>0A,>92,>A0,>0F,>B3,>CD,>17,>0C * F31, A#22, D23
+       BYTE >02,>8E,>0B,>0C                       * D31
+       BYTE >02,>84,>0B,>0C                       * D#31
+       BYTE >02,>80,>0A,>12                       * F31
+       BYTE >02,>C0,>1E,>12                       * A#13
+       BYTE >06,>87,>09,>AE,>0F,>CD,>17,>0C       * F#31, A22, D23
+       BYTE >02,>8E,>0B,>0C                       * D31
+       BYTE >02,>8A,>0A,>0C                       * E31
+       BYTE >02,>87,>09,>12                       * F#31
+       BYTE >02,>C0,>1E,>09                       * A#13
+       BYTE >02,>CC,>1A,>09                       * C23
+       BYTE >07,>8F,>08,>93,>A0,>0F,>CD,>17,>09   * G31, A#22, D23
+       BYTE >01,>DF,>09
+       BYTE >03,>CD,>17,>D0,>09                   * D23
+       BYTE >01,>DF,>09
+       BYTE >07,>8E,>0B,>AD,>11,>CD,>17,>D0,>0C   * D31, G22, D23
+       BYTE >02,>CC,>1A,>0C                       * C23
+       BYTE >02,>C0,>1E,>0C                       * A#13
+       BYTE >06,>80,>0A,>AE,>0F,>CC,>1A,>09       * F31, A22, C23
+       BYTE >01,>DF,>09
+       BYTE >03,>CC,>1A,>D0,>09                   * C23
+       BYTE >01,>DF,>09
+       BYTE >07,>86,>0D,>A0,>14,>CC,>1A,>D0,>0C   * C31, F22, C23
+       BYTE >02,>C0,>1E,>0C                       * A#13
+       BYTE >02,>CD,>1F,>0C
+       BYTE >06,>84,>0B,>AD,>11,>C0,>1E,>0C       * D#31, G22, A#13
+       BYTE >02,>CD,>1F,>0C
+       BYTE >02,>CB,>23,>0C                       * G13
+       BYTE >06,>80,>0F,>A8,>16,>C0,>1E,>0C       * A#21, D#22, A#13
+       BYTE >02,>CD,>1F,>0C
+       BYTE >02,>CB,>23,>0C                       * G13
+       BYTE >06,>8E,>0B,>AD,>11,>CD,>1F,>09       * D31, G22
+       BYTE >01,>DF,>12
+       BYTE >03,>CD,>1F,>D2,>09
+       BYTE >04,>AE,>12,>CA,>2F,>12               * F#22, D13
+       BYTE >03,>80,>0F,>90,>09                   * A#21
+       BYTE >02,>86,>0D,>09                       * C31
+       BYTE >06,>8E,>0B,>AD,>11,>C0,>3C,>0C       * D31, G22, A#03
+       BYTE >02,>C9,>3F,>0C                       * A03
+       BYTE >02,>C0,>3C,>0C                       * A#03
+       BYTE >06,>86,>0D,>A8,>16,>C7,>35,>0C       * C31, D#22, C13
+       BYTE >02,>C0,>3C,>0C                       * A#03
+       BYTE >02,>C7,>35,>0C                       * C13
+       BYTE >06,>80,>0F,>AD,>17,>CA,>2F,>0C       * A#21, D22, D13
+       BYTE >02,>C0,>3C,>0C                       * A#03
+       BYTE >02,>C7,>35,>0C                       * C13
+       BYTE >06,>8E,>0F,>AC,>1A,>CA,>2F,>0C       * A21, C22, D13
+       BYTE >02,>C7,>2A,>0C                       * E13
+       BYTE >02,>CD,>25,>0C                       * F#13
+       BYTE >06,>8D,>17,>A0,>1E,>CB,>23,>0C       * D21, A#12, G13
+       BYTE >02,>8D,>11,>0C                       * G21
+       BYTE >02,>8E,>12,>0C                       * F#21
+       BYTE >06,>8D,>11,>AD,>1F,>C7,>35,>0C       * G21, C13
+       BYTE >02,>88,>16,>0C                       * D#21
+       BYTE >02,>80,>14,>0C                       * F21
+       BYTE >06,>8D,>11,>A0,>1E,>CB,>23,>48       * G21, A#12, G13
+       BYTE >03,>9F,>BF,>DF,>00
+	   
+********************************************************************************
+*
+* Text
+*
+TXTSBW TEXT	"SABRE WULF"
+TXTJOY TEXT	"> JOYSTICK"
+TXTKBD TEXT	"2 KEYBOARD"
+TXTSTD TEXT	"3 STANDARD COLORS"
+TXTENH TEXT	"4 ENHANCED COLORS"
+TXTFTS TEXT	"PRESS FIRE TO START"
+TXTGMO TEXT "GAME OVER"
+TXTCMP TEXT	"ADVENTURE COMPLETED"
+TXTYCM TEXT	"YOU COMPLETED  0/"
+
+TXTA01 BYTE	22
+	   TEXT	"YOU HAVE NOT FOUND ANY"
+TXTA02 BYTE	24
+	   TEXT	"PIECES OF THE AMULET YET"
+TXTA03 BYTE	21
+	   TEXT	"YOU NEED TO FIND FOUR"
+TXTA04 BYTE	16
+	   TEXT	"PIECES TO ESCAPE"
+
+TXTA11 BYTE	25
+	   TEXT	"ONE PIECE IS ALL THAT YOU"
+TXTA12 BYTE	10
+	   TEXT	"HAVE FOUND"
+TXTA13 BYTE	22
+	   TEXT	"COLLECT THREE MORE AND"
+TXTA14 BYTE	13
+	   TEXT	"OUTWARD BOUND"
+
+TXTA21 BYTE	26
+	   TEXT	"TWO PIECES FOUND ARE YOURS"
+TXTA22 BYTE	7
+	   TEXT	"TO KEEP"
+TXTA23 BYTE	24
+	   TEXT	"THIS SCORE AGAIN IS WHAT"
+TXTA24 BYTE	8
+	   TEXT	"YOU SEEK"
+
+TXTA31 BYTE	19
+	   TEXT	"ONE PIECE MORE MUST"
+TXTA32 BYTE	9
+	   TEXT	"YOU AMASS"
+TXTA33 BYTE	23
+	   TEXT	"AND FIND THE KEEPER YOU"
+TXTA34 BYTE	8
+	   TEXT	"MAY PASS"
+
+TXTA41 BYTE	26
+	   TEXT	"FOUR PIECES FOUND HAVE NOW"
+TXTA42 BYTE	10
+	   TEXT	"MADE WHOLE"
+TXTA43 BYTE	24
+	   TEXT	"TO FIND THE CAVE MUST BE"
+TXTA44 BYTE	9
+	   TEXT	"YOUR GOAL"
+
+TXTEN1 TEXT "THE NEXT"
+TXTEN2 TEXT "ADVENTURES OF SABREMAN"
+TXTEN3 TEXT "WILL BE CONTINUED IN"
+TXTEN4 TEXT "THE UNDER-WURLDE"	   
+	   
+***************************************************************
+	   EVEN
+	   DATA	>FFFF
+	   CEND

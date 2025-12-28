@@ -1,0 +1,3619 @@
+	   CSEG	0
+	   AORG	>6000
+
+***************************************************************
+*
+* Cartridge header
+*
+	   BYTE >AA,1,1,0
+	   DATA 0
+       DATA SWHDR0
+       DATA 0,0
+SWHDR0 DATA	0
+       DATA SWPRG0
+	   BYTE 10
+	   TEXT 'SABRE WULF'
+
+***************************************************************
+*
+* Program stub
+*
+	   EVEN
+SWPRG0 SETO	@>6000			* Switch to bank 7
+	   
+***************************************************************
+*
+* Program code
+*
+	   AORG	>A000
+	   
+**
+* Constants
+*
+MAPW   EQU	16					* Map width in screens
+MAPH   EQU	16					* Map height in screens
+SCRW   EQU	32					* Screen width in tiles
+SCRH   EQU	22					* Screen height in tiles
+NSPRTS EQU	24					* Number of sprites
+NENEMS EQU	5					* Number of enemies
+CHZERO EQU	16					* Index of 0 character
+CHMMAP EQU	26					* Index of 1st mini map character
+CNDDUR EQU	400					* Duration of condition in frames
+PARDUR EQU	200					* Duration of paralysis
+VISFOR EQU	512					* Number of frames that enemy is visible 
+*								* before disappearing automatically.
+
+**
+* Misc memory addresses
+VDPRD  EQU  >8800				* VDP read data
+VDPSTA EQU  >8802				* VDP status
+VDPWD  EQU  >8C00				* VDP write data
+VDPWA  EQU  >8C02				* VDP set read/write address
+RNDSD  EQU	>83C0				* Random number seed
+SOUND  EQU	>8400				* Sound
+
+**
+* VDP Memory Map
+PTRNTB EQU	>0000				* Pattern table base
+SPRPTB EQU	>1800				* Sprite pattern table base
+COLRTB EQU	>2000				* Color table base
+NAMETB EQU	>3800				* Name table base
+SPRATB EQU	>3B00				* Sprite attribute table base
+PAB	   EQU	>3B80				* Peripheral access block
+* Top of VDP RAM is >3BE3
+
+**
+* Workspace
+WRKSP  EQU  >8300				* Workspace
+R0LB   EQU  WRKSP+1				* R0 low byte reqd for VDP routines
+R1LB   EQU  WRKSP+3
+R2LB   EQU  WRKSP+5
+R3LB   EQU  WRKSP+7
+R4LB   EQU  WRKSP+9
+R5LB   EQU  WRKSP+11
+R6LB   EQU  WRKSP+13
+R7LB   EQU  WRKSP+15
+R8LB   EQU  WRKSP+17
+R9LB   EQU  WRKSP+19
+R10LB   EQU  WRKSP+21
+R11LB   EQU  WRKSP+23
+R12LB   EQU  WRKSP+25
+R13LB   EQU  WRKSP+27
+R14LB   EQU  WRKSP+29
+R15LB   EQU  WRKSP+31
+
+**
+* General Workspace Use:
+*
+* R10 Stack pointer
+* R11 Return address
+
+**
+* Scratch pad RAM use - Variables
+*
+PAD	   EQU  >8300				* Workspace
+*			>831F				* Bottom of workspace
+STACK  EQU  PAD+32				* Subroutine stack, grows down (8 words)
+ONE	   EQU	STACK+16			* Constant 1
+B0	   EQU	ONE					* Constant byte 0
+B1 	   EQU	B0+1 				* Constant byte 1
+BM1    EQU	B1+1				* Constant byte -1
+BM2	   EQU	BM1+1				* Constant byte -2
+B2	   EQU	BM2+1				* Constant byte 2
+B4	   EQU  B2+1				* Constant byte 4
+B8	   EQU	B4+1				* Constant byte 8
+B12	   EQU	B8+1				* Constant byte 12
+B16	   EQU	B12+1				* Constant byte 16
+B20	   EQU	B16+1				* Constant byte 20
+B24	   EQU	B20+1				* Constant byte 24
+B32	   EQU	B24+1				* Constant byte 32
+B160   EQU	B32+1				* Constant byte >A0
+B176   EQU	B160+1				* Constant byte >B0
+B192   EQU	B176+1				* Constant byte >C0
+B232   EQU	B192+1				* Constant byte >E8
+B240   EQU	B232+1				* Constant byte >F0
+B248   EQU	B240+1				* Constant byte >F8
+F18A   EQU	B248+1				* F18A detection flag
+COINC  EQU	F18A+2				* Coincidence flag
+TICK   EQU	COINC+2				* Vsync counter
+RANDNO EQU	TICK+2				* Random number
+KEYBRD EQU	RANDNO+2			* Keyboard control flag
+SCRNX  EQU	KEYBRD+2			* X coordinate of current screen
+SCRNY  EQU	SCRNX+2				* Y coordinate of current screen
+SCRUPD EQU	SCRNY+2				* Flag to request screen update
+DY	   EQU	SCRUPD+2			* Y movement direction
+DX     EQU	DY+1				* X movement direction
+OY	   EQU	DX+1				* Y orientation
+OX	   EQU	OY+1				* X orientation
+TURNED EQU	OX+1				* Flag indicating if man has turned
+SWORD  EQU	TURNED+2			* Sword drawn flag
+COND   EQU	SWORD+2				* Condition of man
+IMMUN  EQU	COND+2				* Immunity if <> 0. Sword disabled if < 0.
+DIED   EQU	IMMUN+2				* Man died
+AMUCNT EQU	DIED+2				* Number of collected amulet pieces
+ITMCNT EQU	AMUCNT+2			* Number of collected items
+CNDCNT EQU	ITMCNT+2			* Condition countdown
+MANANI EQU	CNDCNT+2			* Animation counter
+SLWCNT EQU	MANANI+2			* Slow down counter
+ORCFRM EQU	SLWCNT+2			* Orchid frame
+ORCCNT EQU	ORCFRM+2			* Orchid animation counter
+ORCTYP EQU	ORCCNT+2			* Orchid type
+ORCPOS EQU	ORCTYP+2			* Orchid position (y and x coordinates)
+SPRLYO EQU	ORCPOS+2			* Sprite layout for current screen
+FLICKC EQU	SPRLYO+2			* Flicker routine counter
+WOLFD  EQU	FLICKC+2			* Wolf direction flag
+FIREON EQU	WOLFD+2				* Is fire activated on screen?
+LIVES  EQU	FIREON+2			* Number of lives
+SNDAD0 EQU	LIVES+2				* Sound player data address channel 0
+SNDAD1 EQU	SNDAD0+2			* Sound player data address channel 1
+SNDAD2 EQU	SNDAD1+2			* Sound player data address channel 2
+SNDAD3 EQU	SNDAD2+2			* Sound player data address channel 3
+SPRATT EQU	SNDAD3+2			* Sprite attributes 96 bytes
+YPOS0  EQU	SPRATT				* Man top
+XPOS0  EQU	YPOS0+1
+SPAT0  EQU	XPOS0+1
+SCLR0  EQU	SPAT0+1
+YPOS1  EQU	SCLR0+1				* Man bottom
+XPOS1  EQU	YPOS1+1
+SPAT1  EQU	XPOS1+1
+SCLR1  EQU	SPAT1+1
+YPOS2  EQU	SCLR1+1				* Sword
+XPOS2  EQU	YPOS2+1
+SPAT2  EQU	XPOS2+1
+SCLR2  EQU	SPAT2+1
+YPOS3  EQU	SCLR2+1				* Unused
+YPOS4  EQU	YPOS3+4				* Enemy 1
+YPOS8  EQU	YPOS4+16			* Enemy 2
+YPOS12 EQU	YPOS8+16			* Enemy 3
+YPOS16 EQU	YPOS12+16			* Enemy 4
+YPOS20 EQU	YPOS16+16			* Enemy 5
+VMBW4  EQU	SPRATT+96			* Fast VDP copy
+VSMW4  EQU	VMBW4+14			* Fast VDP write
+PADMAX EQU	VSMW4+14			* Max PAD address used
+
+*	   Map tiles
+EMPTY  EQU	0
+ORCHID EQU	1
+FOLIAG EQU	2
+
+********************************************************************************
+*
+* Main program execution starts here
+*
+START  LIMI	0
+	   LWPI	WRKSP
+	   LI	R10,STACK			* Set up the stack pointer
+*	   Detect F18A	   
+	   BL	@F18ADT
+*	   Init graphics mode
+	   BL	@GMODE
+*	   Mute sound
+	   BL	@MTESND
+*	   Display loading screen	   
+MAIN1  BL	@DSPLSC
+*	   Wait for fire button
+	   LI	R2,120
+	   BL	@WTFIRE	   
+*	   Display off
+	   LI   R0,>01A2			* Reg 1: 16K, display off, interrupt,
+	   BL   @VWTR				* size = 1, mag = 0.
+*      Load files
+	   BL	@LOAD
+*	   Init constants
+	   MOV	@RNDSD,@RANDNO	    * Save random number seed
+	   BL	@INICST
+	   CLR	@KEYBRD
+*	   Setup PAD VDP routines
+	   BL	@PADCP
+* 	   Display top 2 rows
+	   BL	@DSPTOP
+	   
+********************************************************************************	   
+*
+* New game
+*	   
+NEWGME LI	R10,STACK			* Reset the stack pointer
+*	   Display start screen
+	   BL	@DSPSTS
+*	   Display off
+	   LI   R0,>01A2			* Reg 1: 16K, display off, interrupt,
+	   BL   @VWTR				* size = 1, mag = 0.
+*	   Init item map
+	   BL	@INIITM
+*	   Init sprites	   
+	   BL	@INISPR
+*	   Init variables
+	   CLR	@TICK
+*	   Start X screen
+	   LI	R0,8
+	   MOV	R0,@SCRNX
+*	   Start Y screen
+	   IF	SEEEND
+	   LI	R0,9
+	   ELSE
+	   LI	R0,10
+	   ENDIF
+	   MOV	R0,@SCRNY
+*	   Other variables
+	   CLR	@DY
+	   CLR	@OY
+	   MOVB	@BM1,@OX			* Facing left
+	   CLR	@TURNED
+	   CLR	@SWORD
+	   CLR	@COND
+	   CLR	@IMMUN
+	   CLR	@DIED
+	   CLR	@SLWCNT
+	   CLR	@MANANI
+	   CLR	@FLICKC
+	   SETO	@WOLFD
+	   LI	R0,NLIVES
+	   MOV	R0,@LIVES
+	   BL	@DSPLIV
+	   IF	SEEEND
+	   LI	R0,4
+	   MOV	R0,@AMUCNT
+	   ELSE
+	   CLR	@AMUCNT
+	   ENDIF
+	   CLR	@ITMCNT
+*	   Init score	   
+	   LI	R0,SCORE
+	   LI	R2,3
+MAIN3  CLR	*R0+
+	   DEC	R2
+	   JNE	MAIN3
+	   LI	R0,33				* Screen offset
+	   LI	R1,SCORE
+	   BL	@DSPSCO
+*	   Clear mini map
+	   BL	@CLRMM
+*	   Display initial screen
+	   BL	@INISCR
+	   BL	@FLICKR
+*	   Play start sound
+	   LI	R0,SNDSTA
+	   LI	R1,0
+	   BL	@PLYSND
+	   LI	R4,168
+MAIN4  BL	@VSYNC
+	   DEC	R4
+	   JNE	MAIN4
+	   BL	@MTESND				* Mute sound
+	   
+********************************************************************************
+*	   
+* Main loop
+*
+LOOP   BL	@VSYNC
+	   INC	@TICK
+*	   Read joystick
+	   BL	@CNTRL
+*	   Check man-map collision
+	   BL	@MAPCOL
+*	   Check man-enemy collision
+	   IF	MORTAL
+	   BL	@ENMHIT
+	   ENDIF
+*	   Check man-item collision
+	   BL	@ITMCOL
+*	   Check man-orchid collision
+	   BL	@ORCCOL
+*	   Check for sword enemy hit	   
+	   BL	@SWRDHT
+*	   Move man
+	   BL	@MOVMAN
+*	   Check for screen update
+	   MOV	@SCRUPD,R0
+	   JEQ	LOOP1
+*	   Initialize screen
+	   BL	@MTESND				* Mute sound
+	   BL	@INISCR				* Initialize screen
+	   JMP	LOOP
+*	   Update sabreman
+LOOP1  BL	@UPDSPR
+*	   Check enemy-map collision
+	   BL	@ENMCOL
+*	   Add enemy sprites
+	   BL	@ADDENM
+*	   Update enemy sprites
+	   BL	@UPDENM
+*	   Animate orchid
+	   BL	@ANIORC
+*	   Check end
+	   BL	@CHKEND
+*	   Sprite flicker routine
+	   BL	@FLICKR
+*	   Update condition counter
+	   BL	@UPDCND
+*	   Add fire after a while
+	   BL	@ADDFIR
+*	   Plot position on map
+	   BL	@POSMM
+*	   Loop
+	   JMP	LOOP
+
+*********************************************************************
+*
+* Initialize constants
+*
+INICST LI	R0,ONE
+	   LI	R1,CONST
+	   LI	R2,9
+MAIN2  MOV	*R1+,*R0+
+	   DEC	R2
+	   JNE	MAIN2
+	   B	*R11
+*// INICST
+	   
+*********************************************************************
+*
+* Wait for vsync
+*
+VSYNC  MOV  R11,*R10+			* Push return address onto the stack
+*	   Play sound
+	   BL	@SNDPLR
+*	   Wait
+	   CLR	@COINC
+	   MOVB	@VDPSTA,R0
+	   CLR	R12
+VSYNC1 TB	2					* Test CRU bit for VDP interrupt
+	   JEQ	VSYNC1	   
+	   MOVB	@VDPSTA,R0
+	   ANDI R0,>2000
+	   SOC	R0,@COINC			* Save coincidence flag
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// VSYNC	   
+
+********************************************************************************
+*
+* Read joystick or keyboard
+*
+CNTRL  MOV  R11,*R10+			* Push return address onto the stack
+*	   Check if died and return if so
+	   ABS	@DIED
+	   JNE	CNTRL9
+*	   Reset variables
+	   CLR	@SWORD
+	   CLR	R2					* Clear DX
+	   CLR	R3					* Clear DY
+	   CLR	R4					* Clear activation flag
+*	   Read condition	   
+	   MOV	@COND,R5			* Get condition
+	   CI	R5,CNDPAR			* Check for paralysis
+	   JEQ	CNTRL4				* Skip reading controller if so
+*	   Read controller
+	   ABS	@KEYBRD
+	   JNE	CNTRL1
+	   BL	@JOYST
+	   JMP	CNTRL2
+CNTRL1 BL	@KEYBD	   
+*	   Check if activated	   
+CNTRL2 MOV	R4,R4				* Check if controller was activated
+	   JEQ	CNTRL5				* If not jump to slowdown
+*	   Check condition
+	   MOV	@SWORD,R0			* Check for sword
+	   JEQ	CNTRLA
+	   SRA	R2,1				* DX /= 2
+	   SRA	R3,1				* DY /= 2
+CNTRLA CI	R5,CNDSPD			* Check for speed condition
+	   JNE	CNTRL3
+	   SLA	R2,1				* DX *= 2
+	   SLA	R3,1				* DY *= 2
+	   JMP	CNTRL4
+CNTRL3 CI	R5,CNDCNF			* Check for confusion
+	   JNE	CNTRL4
+	   NEG	R2					* DX = -DX
+	   NEG	R3					* DY = -DY
+*	   Write back DX and DX
+CNTRL4 MOVB	@R3LB,R2			* Combine DY and DX
+	   MOV	R2,@DY				* Write it back	   
+	   JEQ	CNTRL9
+	   MOV	@OY,@TURNED			* Get old orientation
+	   MOV	R2,@OY				* Set new orientation
+	   S	R2,@TURNED			* Set TURNED if orientation has changed
+	   JMP	CNTRL9
+*	   Handle slowdown
+CNTRL5 MOV	@SLWCNT,R0			* Get slowdown counter
+	   JNE	CNTRL7				* If not zero, slowdown is in progress
+	   MOV	@DY,R1				* Get DY and DX
+	   JEQ	CNTRL9				* If no movement skip the slowdown
+*	   Start slowdown
+	   LI	R0,16				* Slowdown for 16 frames
+	   MOV	R0,@SLWCNT			* Init slowdown counter
+CNTRL6 MOVB	@DY,R1				* Get DY and DX
+	   SRA	R1,1				* DY /= 2
+	   MOVB	R1,@DY				* Write DY back
+	   MOVB	@DX,R1				* Get DX
+	   SRA	R1,1				* DX /= 2
+	   MOVB	R1,@DX				* Write DX back
+	   JMP	CNTRL9				* Return
+*	   Slowdown in progress
+CNTRL7 DEC	R0					* Decrement slowdown counter
+	   MOV	R0,@SLWCNT			* Write it back
+	   CI	R5,CNDSPD			* Check for speed condition
+	   JNE	CNTRL8
+	   CI	R0,8				* If speeded we slowdown
+	   JEQ	CNTRL6				* again after 8 frames
+CNTRL8 MOV	R0,R0
+	   JNE	CNTRL9				* Return if not zero
+	   CLR	@DY					* Stop if zero
+*	   Check pause key P
+CNTRL9 LI	R0,>0500
+	   LI	R1,>000A
+	   BL	@CHKKEY
+	   JEQ	CNTRL0
+	   LI	R2,>FFFF
+	   BL	@WTFIRE
+*	   Check amulet key A
+CNTRL0 LI	R0,>0500
+	   LI	R1,>0010
+	   BL	@CHKKEY
+	   JEQ	CNTRLB
+	   BL	@AMUSCR				* Display amulet screen
+	   SETO	@SCRUPD	   
+*	   Return
+CNTRLB DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// CNTRL
+
+********************************************************************************
+*
+* Read joystick
+*
+* Returns R2: DX, R3: DY, R4: activation flag
+*
+JOYST  LI   R12,>0024	  		* CRU address of the column decoder 
+	   LI   R0,>0600	   		* Column 6, i.e joystick #1
+	   LDCR R0,3		   		* Select it
+	   LI   R12,>0006			* Base CRU address for joystick 1
+*	   No sword if immune	   
+	   MOV	@IMMUN,R0			* Check for immunity
+	   JLT	JOYST0
+*	   Fire button
+	   TB	0
+	   JEQ	JOYST0
+	   SETO	@SWORD				* Activate sword
+*	   Left
+JOYST0 TB	1
+	   JEQ	JOYST1
+	   LI	R2,-2				* DX = -2
+	   SETO	R4					* Set activation flag
+	   JMP	JOYST2
+*	   Right
+JOYST1 TB	2
+	   JEQ	JOYST2
+	   LI	R2,2				* DX = 2
+	   SETO	R4					* Set activation flag
+*	   Down
+JOYST2 TB	3
+	   JEQ	JOYST3
+	   LI	R3,2				* DY = 2
+	   SETO	R4					* Set activation flag
+	   JMP	JOYST4
+*	   Up
+JOYST3 TB	4
+	   JEQ	JOYST4
+	   LI	R3,-2				* DY = -2
+	   SETO	R4					* Set activation flag
+JOYST4 B	*R11
+*// JOYST
+
+********************************************************************************
+*
+* Read keyboard
+*
+* Returns R2: DX, R3: DY, R4: activation flag
+*
+KEYBD  MOV  R11,*R10+			* Push return address onto the stack
+*	   No sword if immune	   
+	   MOV	@IMMUN,R0				* Check for immunity
+	   JLT	KEYBD0
+*	   Fire button Q
+	   LI	R0,>0500
+	   LI	R1,>0012
+	   BL	@CHKKEY
+	   JEQ	KEYBD0
+	   SETO	@SWORD				* Activate sword
+*	   Left S
+KEYBD0 LI	R0,>0100
+	   LI	R1,>0010
+	   BL	@CHKKEY
+	   JEQ	KEYBD1
+	   LI	R2,-2				* DX = -2
+	   SETO	R4					* Set activation flag
+	   JMP	KEYBD2
+*	   Right D
+KEYBD1 LI	R0,>0200
+	   LI	R1,>0010
+	   BL	@CHKKEY
+	   JEQ	KEYBD2
+	   LI	R2,2				* DX = 2
+	   SETO	R4					* Set activation flag
+*	   Down X
+KEYBD2 LI	R0,>0100
+	   LI	R1,>0014
+	   BL	@CHKKEY
+	   JEQ	KEYBD3
+	   LI	R3,2				* DY = 2
+	   SETO	R4					* Set activation flag
+	   JMP	KEYBD4
+*	   Up E
+KEYBD3 LI	R0,>0200
+	   LI	R1,>0012
+	   BL	@CHKKEY
+	   JEQ	KEYBD4
+	   LI	R3,-2				* DY = -2
+	   SETO	R4					* Set activation flag
+*	   Return
+KEYBD4 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// KEYBD
+
+********************************************************************************
+*
+* Check man-map collision
+*
+MAPCOL MOV  R11,*R10+			* Push return address onto the stack
+*	   Horizontal movement
+	   MOVB	@XPOS0,R0
+	   MOVB	@YPOS0,R1
+	   CLR	R3
+	   MOVB	@DX,R2
+	   JEQ	MAPCO2
+*	   Left/right
+	   JGT	MAPCO1
+*	   Left
+	   AI	R2,>0200
+	   AI	R3,>0400
+	   BL	@MAPTL	
+	   JEQ	MAPCO6				* EQ means a foliage tile
+	   AI	R3,>1400
+	   BL	@MAPTL	
+	   JEQ	MAPCO6
+	   JMP	MAPCO2
+*	   Right	   
+MAPCO1 AI	R2,>0C00
+	   AI	R3,>0400
+	   BL	@MAPTL	
+	   JEQ	MAPCO6
+	   AI	R3,>1400
+	   BL	@MAPTL	
+	   JEQ	MAPCO6
+	   JMP	MAPCO2
+*	   Stop movement
+MAPCO6 MOVB @B0,@DX
+*	   Vertical movement
+MAPCO2 CLR	R2
+	   MOVB @DY,R3
+	   JEQ	MAPCO5
+*	   Up/down	   
+	   JGT	MAPCO3
+*	   Up	  
+	   AI	R2,>0200
+	   AI	R3,>0400
+	   BL	@MAPTL	
+	   JEQ	MAPCO4	   
+	   AI	R2,>0800
+	   BL	@MAPTL	
+	   JEQ	MAPCO4	   
+	   JMP	MAPCO5	   
+*	   Down
+MAPCO3 AI	R2,>0400
+	   AI	R3,>1800
+	   BL	@MAPTL	
+	   JEQ	MAPCO4
+	   AI	R2,>0800
+	   BL	@MAPTL	
+	   JEQ	MAPCO4	   	   
+	   JMP	MAPCO5	   
+*	   Stop movement
+MAPCO4 MOVB	@B0,@DY
+*	   Return
+MAPCO5 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// MAPCOL
+
+********************************************************************************
+*
+* Check for man-enemy collision
+*
+ENMHIT MOV  R11,*R10+			* Push return address onto the stack
+	   MOV	@COINC,R0			* Check hardware sprite collision
+	   JEQ	ENMHI6				* Return if no collision
+	   MOV	@IMMUN,R0			* Check for immunity
+	   JNE	ENMHI6				* Return if immune
+	   ABS	@DIED				* Check if died
+	   JNE	ENMHI6				* Return if died	   
+	   LI	R3,ENMLST			* Point to enemy list
+ENMHI1 MOV	*R3,R4				* Get attribute address
+	   JEQ	ENMHI6				* List ends with zero
+	   MOV	@ENSTAT(R3),R0		* Get status
+	   CI	R0,ESVISI			* Check if visible
+	   JNE	ENMHI2				* Skip if not visible
+	   MOV	*R4,R0				* Get enemy position
+	   MOV	R0,R1				* Save it
+	   SB	@YPOS0,R0			* Distance enemy y - man y
+*	   CB	R0,@B24				* Compare to 24
+	   CB	R0,@B20				* Compare to 20
+	   JGT	ENMHI2				* No collision if distance greater
+	   AB	@ENHGT(R3),R0		* Distance to bottom of enemy
+*	   CB	R0,@B4				* Compare to 4 (man top margin)
+	   CB	R0,@B8				* Compare to 8
+	   JLT	ENMHI2				* No collision if smaller
+	   SWPB	R1					* Get x
+	   SB	@XPOS0,R1			* Distance enemy x - man x
+*	   CB	R1,@B16				* Compare to 16
+	   CB	R1,@B8				* Compare to 8
+	   JGT	ENMHI2				* No collision if greater
+	   AB	@ENWDT(R3),R1		* Distance to right side of enemy
+	   CB	R1,@B8				* Compare to 8
+	   JLT	ENMHI2				* No collision if smaller
+	   JMP	ENMHI3				* Collision
+*	   Next enemy
+ENMHI2 AI	R3,ENSIZE
+	   JMP	ENMHI1
+*	   Man down
+ENMHI3 SETO	@DIED
+	   DEC	@LIVES
+	   BL	@DSPLIV
+	   LI	R1,CNDPAR			* Set as paralysed, but stay white
+	   MOVB @ORCCLR,R0
+	   BL	@SETCN1
+	   CLR	@DY					* Stop (also clears DX)
+*	   Move backwards
+	   MOVB	@OX,R0
+	   JEQ	ENMHI5
+	   JLT	ENMHI4
+	   MOVB	@BM2,@DX
+	   JMP	ENMHI5	
+ENMHI4 MOVB	@B2,@DX  
+*	   Disable sword
+ENMHI5 CLR	@SWORD
+	   MOVB	@B192,@YPOS2
+*	   Play sound
+	   LI	R0,SNDDIE
+	   LI	R1,3
+	   BL	@PLYSND
+*	   Return
+ENMHI6 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// ENMHIT
+
+********************************************************************************
+*
+* Check man-item collision
+*
+ITMCOL MOV  R11,*R10+			* Push return address onto the stack
+*	   Calculate item map address
+	   MOV	@SCRNY,R0
+	   SLA	R0,4				* 16 screens per row
+	   A	@SCRNX,R0
+	   SLA	R0,2				* 4 bytes per map entry
+	   AI	R0,ITMMAP			* Add base address
+*	   Get item	   
+	   MOV	*R0+,R3				* Get coordinates
+	   JEQ	ITMCO2				* No item if zero
+	   MOV	*R0,R1				* Get item
+	   JLT	ITMCO2				* If negative, item has been collected   
+*	   Check distance from man
+	   MOV	R3,R4				* Copy coordinates
+	   SB	@YPOS0,R3			* Get difference in y
+	   CB	R3,@B24				* Compare to 24
+	   JGT	ITMCO2				* Return if distance is greater
+	   CB	R3,@B240			* Compare to -16
+	   JLT	ITMCO2				* Return if distance is greater
+	   SWPB	R3					* Move x to MSB
+	   SB	@XPOS0,R3			* Get difference in x
+	   CB	R3,@B16				* Compare to 16
+	   JGT	ITMCO2				* Return if distance is greater
+	   CB	R3,@B240			* Compare to -16
+	   JLT	ITMCO2				* Return if distance is greater
+*	   Collision
+	   INC	@ITMCNT				* Count collected items
+	   MOV  R1,*R10+			* Push item number onto the stack
+	   SETO	*R0					* Mark item as collected
+	   MOV	R4,R0				* Get the coordinates
+	   BL	@REMITM				* Remove from screen
+	   DECT R10					* Pop item number off the stack
+	   MOV  *R10,R12			* Save item type
+	   MOV	R12,R1
+	   SLA	R1,1
+	   MOV	@ITMSCR(R1),R0		* Look up score in table
+	   BL	@ADDSCR				* Add score
+*	   Play sound
+	   LI	R0,SNDITM
+	   LI	R1,3
+	   BL	@PLYSND
+*	   Special items
+	   CI	R12,ITLIFE
+	   JNE	ITMCO1
+*	   Extra life
+	   INC	@LIVES
+	   BL	@DSPLIV
+	   JMP	ITMCO2
+ITMCO1 CI	R12,ITAMU1
+	   JLT	ITMCO2
+*	   Amulet piece
+	   AI	R12,-ITAMU1			* Make zero based
+	   SLA	R12,1				* Convert to word 
+	   AI	R12,AMUPC1			* Add amulet flag base
+	   SETO	*R12				* Set flag
+	   INC	@AMUCNT
+	   BL	@AMUSCR				* Display amulet screen
+	   SETO	@SCRUPD
+*	   Return
+ITMCO2 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// ITMCOL
+
+********************************************************************************
+*
+* Check man-orchid collision
+*
+ORCCOL MOV  R11,*R10+			* Push return address onto the stack
+	   ABS	@DIED				* Skip if died
+	   JNE	ORCCO1
+	   MOV	@ORCPOS,R3			* Get y and x coordinates in pixels
+	   JEQ	ORCCO1				* No orchid if zero
+	   MOV	@ORCFRM,R0			* Get frame
+	   CI	R0,8				* Check if blooming
+	   JNE	ORCCO1				* Return if not
+	   C	@ORCTYP,@COND		* Check for existing condition
+	   JEQ	ORCCO1				* Return if set
+*	   Check distance from man
+	   MOV	R3,R4				* Copy coordinates
+	   SB	@YPOS0,R3			* Get difference in y
+	   CB	R3,@B24				* Compare to 24
+	   JGT	ORCCO1				* Return if distance is greater
+	   CB	R3,@B248			* Compare to -12
+	   JLT	ORCCO1				* Return if distance is greater
+	   SWPB	R3					* Move x to MSB
+	   SB	@XPOS0,R3			* Get difference in x (orc - man)
+	   CB	R3,@B16				* Compare to 16
+	   JGT	ORCCO1				* Return if distance is greater
+	   CB	R3,@B232			* Compare to -24
+	   JLT	ORCCO1				* Return if distance is greater	   
+*	   Collision
+	   LI	R0,8
+	   MOV	R0,@ORCCNT			* Make orchid disappear
+	   MOV	@ORCTYP,R1
+	   BL	@SETCND				* Set condition
+*	   If yellow make enemies disappear	   
+	   CI	R1,CNDPAR
+	   JNE	ORCCO2
+	   BL	@REMENM
+*	   Play sound
+ORCCO2 LI	R0,SNDORC
+	   LI	R1,3
+	   BL	@PLYSND
+*	   Return
+ORCCO1 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// ORCCOL
+
+********************************************************************************
+*
+* Remove all enemies
+*
+REMENM MOV  R11,*R10+			* Push return address onto the stack
+	   LI	R3,ENMLST			* Point to enemy list
+REMEN1 MOV	*R3,R4				* Get attribute address
+	   JEQ	REMEN3				* List ends with zero
+	   MOV	@ENSTAT(R3),R0		* Get status
+	   CI	R0,ESVISI			* Check if visible
+	   JNE	REMEN2				* Skip if not visible
+*	   Remove enemy
+	   LI	R0,ESDSAP
+	   MOV	R0,@ENSTAT(R3)		* Change status	to disappear
+   	   CLR	@ENANI(R3)			* Reset animation counter	   
+*	   Next enemy
+REMEN2 AI	R3,ENSIZE
+	   JMP	REMEN1
+*	   Return
+REMEN3 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// REMENM
+
+********************************************************************************
+*
+* Check enemy-map collision
+*
+ENMCOL MOV  R11,*R10+			* Push return address onto the stack
+	   LI	R3,ENMLST			* Point to enemy list
+ENMCO1 MOV	*R3,R4				* Get attribute address
+	   JEQ	ENMCO8				* List ends with zero
+	   MOV	@ENSTAT(R3),R0		* Get status
+	   CI	R0,1
+	   JNE	ENMCO7				* Skip if not visible
+* 	   Horizontal movement
+	   MOV	*R4,R0				* Get Y and X coordinates
+	   MOVB	@ENDX(R3),R5		* Get X movement direction
+	   JEQ	ENMCO4
+	   JGT	ENMCO2
+*	   Left	
+	   AB	R5,@R0LB
+	   CB	@R0LB,@B2
+	   JL	ENMCOD
+	   MOV	R0,R2				* Save position
+	   BL	@MAPTL2
+	   JEQ	ENMCO3
+	   MOV	R2,R0
+	   AB	@ENHGT(R3),R0
+	   BL	@MAPTL2
+	   JEQ	ENMCO3	   
+	   JMP	ENMCO4				* To vertical
+*	   Right	   
+ENMCO2 AB	@ENWDT(R3),R5
+	   AB	R5,@R0LB
+	   CB	@R0LB,@B248
+	   JH	ENMCOD
+	   MOV	R0,R2				* Save position
+	   BL	@MAPTL2
+	   JEQ	ENMCO3
+	   MOV	R2,R0
+	   AB	@ENHGT(R3),R0
+	   BL	@MAPTL2
+	   JEQ	ENMCO3	   
+	   JMP	ENMCO4				* To vertical	   	   
+*	   Horizontal collision
+ENMCO3 BL	@ENMCOX
+	   JMP	ENMCO4				* To vertical	   	   
+*	   Horizontal out of screen
+ENMCOD MOV	@ENTYPE(R3),R1
+	   CI	R1,ETWOLF
+	   JNE	ENMCOA
+*	   Wolf out of screen	   
+	   SETO @WOLFD
+	   CB	@R0LB,@B248
+	   JH	ENMCOA
+	   NEG	@WOLFD
+	   JMP	ENMCOA
+*	   Vertical movement
+ENMCO4 MOV	*R4,R0
+	   MOVB	@ENDY(R3),R5
+	   JEQ	ENMCO7
+	   JGT	ENMCO5
+*	   Up
+	   AB	R5,R0
+	   CB	R0,@B16
+	   JL	ENMCOA
+	   MOV	R0,R2
+	   BL	@MAPTL2
+	   JEQ	ENMCO6
+	   MOV	R2,R0
+	   AB	@ENWDT(R3),@R0LB
+	   BL	@MAPTL2
+	   JEQ	ENMCO6	   	   	  
+	   JMP	ENMCO7
+*	   Down
+ENMCO5 AB	@ENHGT(R3),R5
+	   AB	R5,R0
+	   CB	R0,@B192
+	   JH	ENMCOA
+	   MOV	R0,R2
+	   BL	@MAPTL2
+	   JEQ	ENMCO6
+	   MOV	R2,R0
+	   AB	@ENWDT(R3),@R0LB   
+	   BL	@MAPTL2
+	   JEQ	ENMCO6	   	   	  
+	   JMP	ENMCO7
+*	   Vertical collision
+ENMCO6 BL	@ENMCOY
+	   JMP	ENMCO7
+*	   Remove enemy
+ENMCOA LI	R0,ESDSAP
+	   MOV	R0,@ENSTAT(R3)		* Change status	to disappear
+   	   CLR	@ENANI(R3)			* Reset animation counter	   
+*	   Next enemy
+ENMCO7 AI	R3,ENSIZE
+	   JMP	ENMCO1
+*	   Return
+ENMCO8 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+**
+*	   Horizontal collision - decide action
+ENMCOX MOV  R11,*R10+			* Push return address onto the stack
+	   BL	@RAND
+	   JLT	ENMCO0
+*	   Stop horizontal movement
+	   MOVB	@B0,@ENDX(R3)
+	   CB	@B0,@ENDY(R3)
+	   JNE	ENMCOB
+	   MOVB	@B1,@ENDY(R3)
+	   JMP	ENMCOB
+*	   Flip horizontal movement	   
+ENMCO0 CLR	R5
+	   SB	@ENDX(R3),R5
+	   MOVB	R5,@ENDX(R3)
+*	   Return
+ENMCOB DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11	   
+**   
+*	   Vertical Collision - decide action
+ENMCOY MOV  R11,*R10+			* Push return address onto the stack
+	   BL	@RAND
+	   JLT	ENMCO9
+*	   Stop vertical movement
+	   MOVB	@B0,@ENDY(R3)
+	   CB	@B0,@ENDX(R3)
+	   JNE	ENMCOC
+	   MOVB	@B1,@ENDX(R3)
+	   JMP	ENMCOC
+*	   Flip vertical movement	   
+ENMCO9 CLR	R5
+	   SB	@ENDY(R3),R5
+	   MOVB	R5,@ENDY(R3)	   
+*	   Return
+ENMCOC DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// ENMCOL
+
+********************************************************************************
+*
+* Update condition counter and
+* blink condition color when condition is running out.
+*
+UPDCND MOV  R11,*R10+			* Push return address onto the stack
+	   MOV	@CNDCNT,R0			* Get condition counter
+	   JEQ	UPDCN4				* Return if zero
+	   DEC	@CNDCNT				* Decrement condition counter
+	   JEQ	UPDCN3				* Clear condition if zero
+*	   Check for blink
+	   CI	R0,127				* Check if color should blink
+	   JGT	UPDCN4				* Return if not
+	   MOV	@COND,R1
+	   CI	R1,CNDPAR			* Check for paralysis
+	   JEQ	UPDCN4				* No blink - return
+	   MOV	@IMMUN,R2			* Check for immunity when getting up
+	   JGT	UPDCN4				* No blink - return
+*	   Blink as condition runs out
+	   ANDI	R0,>0010			* Blink every 16 frames 
+	   JNE	UPDCN1
+	   MOVB @ORCCLR(R1),R0		* Get color for condition
+	   JMP	UPDCN2
+UPDCN1 LI	R0,>0F00	   
+UPDCN2 MOVB	R0,@SCLR0			* Set color of man
+	   MOVB	R0,@SCLR1
+	   MOVB	R0,@SCLR2
+	   JMP	UPDCN4				* Return
+*	   Clear condition	   
+UPDCN3 BL	@CLRCND 
+*	   Return
+UPDCN4 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// UPDCND
+
+********************************************************************************
+*
+* Set Sabreman condition
+*
+* R1: Condition
+*
+SETCND MOVB @ORCCLR(R1),R0		* Get color for condition
+SETCN1 MOVB	R0,@SCLR0			* Set color of man
+	   MOVB	R0,@SCLR1
+	   MOVB	R0,@SCLR2
+	   MOV	R1,@COND
+	   CLR	@CNDCNT				* Clear condition counter
+	   CLR	@IMMUN				* Clear immunity
+	   CI	R1,CNDNON			* Check for cure all condition
+	   JEQ	SETCN4				* Return if so
+	   CI	R1,CNDPAR			* Check for paralysis
+	   JNE	SETCN2
+	   LI	R0,PARDUR			* Duration when paralysed
+	   JMP	SETCN3
+SETCN2 LI	R0,CNDDUR			* Duration of other conditions
+	   SETO	@IMMUN				* Also gives immunity
+SETCN3 MOV	R0,@CNDCNT			* Set condition counter
+SETCN4 B	*R11
+*// SETCND
+
+********************************************************************************
+*
+* Clear Sabreman condition
+*
+CLRCND CLR	@COND
+	   CLR	@IMMUN
+	   MOVB @ORCCLR,R0			* Get color for no condition
+	   MOVB	R0,@SCLR0			* Set color of man
+	   MOVB	R0,@SCLR1
+	   MOVB	R0,@SCLR2
+	   B	*R11
+*// CLRCND
+
+********************************************************************************
+*
+* Returns the map byte at the given position
+*
+* R0 MSB: X coordinate (0-255)
+* R1 MSB: Y coordinate (0-192)
+* R2 MSB: X offset to add
+* R3 MSB: Y offset to add
+*
+* On return R4 MSB contains the tile
+* and flags are set according to a comparison with a foliage tile.
+*
+* R5 is modified
+*
+MAPTL  MOV	R1,R5				* Get Y
+	   AB	R3,R5				* Add offset
+	   SRL	R5,11				* Convert to rows and move to LSB
+	   DECT	R5					* Compensate for 2 top rows
+	   JLT	MAPT1				* Check if out of map
+	   SLA	R5,5				* Convert to tiles
+	   MOV	R0,R4				* Get X
+	   AB	R2,R4				* Add offset
+	   SRL	R4,11				* Convert to tiles
+	   A	R5,R4				* Add Y tiles
+	   MOVB	@CURMAP(R4),R4		* Get tile
+	   CB	R4,@B2				* Compare with foliage tile
+	   B	*R11
+*	   Outside screen
+MAPT1  MOV	@B2,R4				* Set to foliage tile
+	   CB	R4,R4				* Set EQ
+	   B	*R11
+*// MAPTL
+
+********************************************************************************
+*
+* Returns the map byte at the given position (version 2)
+*
+* R0 MSB: Y coordinate (0-255)
+* R0 LSB: X coordinate (0-192)
+*
+* On return R0 contains the map address, R1 MSB contains the tile
+* and flags are set according to a comparison with a foliage tile.
+*
+MAPTL2 MOV	R0,R1				* Copy
+	   SRL	R0,11				* Convert to rows and move to LSB
+	   DECT	R0					* Compensate for 2 top rows
+	   JLT	MAPT2
+	   SLA	R0,5				* Convert to tiles
+	   ANDI	R1,>00FF			* Isolate X
+	   SRL	R1,3				* Convert to tiles
+	   A	R1,R0				* Add column offset to row offset
+	   AI	R0,CURMAP			* Add base address
+	   MOVB	*R0,R1				* Get tile
+	   CB	R1,@B2				* Compare with foliage tile
+	   B	*R11
+*	   Outside screen
+MAPT2  CLR	R0					* Clear address
+	   MOV	@B2,R4				* Set to foliage tile
+	   CB	R4,R4				* Set EQ
+	   B	*R11
+*// MAPTL2
+
+********************************************************************************
+*
+* Move sabreman
+*
+MOVMAN MOV  R11,*R10+			* Push return address onto the stack
+*	   Left/right
+	   MOVB	@DX,R0				* Check movement direction
+	   JEQ	MOVMA2	
+	   AB	R0,@XPOS0			* Move left/right
+	   AB	R0,@XPOS1
+	   CB	R0,@B0				* Check movement direction
+	   JGT	MOVMA1
+*	   Moving left
+	   CB	@XPOS0,@B4			* Check left edge
+	   JHE	MOVMA2
+*	   Left edge	
+	   ABS	@DIED
+	   JNE	MOVMA5
+	   MOVB	@B240,@XPOS0		* Move to right edge
+	   MOVB	@B240,@XPOS1		* Move to right edge
+	   DEC	@SCRNX				* Next screen left
+	   SETO	@SCRUPD				* Signal screen update
+	   JMP	MOVMA4
+*	   Moving right
+MOVMA1 CB	@XPOS0,@B240		* Check right edge
+	   JLE	MOVMA2 
+*	   Right edge
+	   ABS	@DIED
+	   JNE	MOVMA5
+	   MOVB	@B4,@XPOS0			* Move to left edge
+	   MOVB	@B4,@XPOS1			* Move to left edge
+	   INC	@SCRNX				* Next screen right
+	   SETO	@SCRUPD				* Signal screen update
+	   JMP	MOVMA4
+*	   Stop movement if died and at edge
+MOVMA5 SB	@DX,@XPOS0			* Back up
+	   SB	@DX,@XPOS1
+	   CLR	@DY					* Stop movement
+	   JMP	MOVMA4
+*	   Up/down
+MOVMA2 MOVB	@DY,R0				* Check movement direction
+	   JEQ	MOVMA4
+	   AB	R0,@YPOS0
+	   AB	R0,@YPOS1
+	   CB	R0,@B0				* Check movement direction
+	   JGT	MOVMA3
+*	   Moving up
+	   CB	@YPOS0,@B16			* Check top edge
+	   JHE	MOVMA4
+*	   Top edge	   
+	   MOVB	@B160,@YPOS0		* Move to bottom edge
+	   MOVB	@B176,@YPOS1		* Move to bottom edge
+	   DEC	@SCRNY				* Next screen up
+	   SETO	@SCRUPD				* Signal screen update
+	   JMP	MOVMA4
+*	   Moving down
+MOVMA3 CB	@YPOS0,@B160		* Check bottom edge
+	   JLE	MOVMA4
+*	   Bottom edge
+	   MOVB	@B16,@YPOS0			* Move to top edge
+	   MOVB	@B16,@YPOS1			* Move to top edge
+	   AB	@B16,@YPOS1
+	   INC	@SCRNY				* Next screen right
+	   SETO	@SCRUPD				* Signal screen update	   
+*	   Return
+MOVMA4 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// MOVMAN
+
+********************************************************************************
+*
+* Update sabreman
+*
+UPDSPR MOV  R11,*R10+			* Push return address onto the stack
+	   MOV	@COND,R0
+	   CI	R0,CNDPAR			* Check if paralysed
+	   JNE	UPDSPH
+	   BL	@UPDPAR				* If paralysed call special routine
+	   B	@UPDSP9				* Return
+UPDSPH CLR	R4					* Flag to force update of sprite patterns
+	   MOV	@SWORD,R0			* Check if sword is drawn
+	   JNE	UPDSP4				* Jump on if so
+**
+*	   No sword
+	   CB	@B192,@YPOS2		* Check if sword sprite active
+	   JEQ	UPDSP0
+	   MOVB	@B192,@YPOS2		* Disable sword
+	   SETO	R4					* Force update of sprite patterns
+	   JMP	UPDSPD				* Display a man w/o sword
+UPDSP0 MOV	@DY,R0				* Check if any movement
+	   JEQ	UPDSP9				* If not just return
+UPDSPD INC	@MANANI				* Update animation counter
+	   MOV	@MANANI,R3			* Get animation counter
+	   SRL	R3,2				* Divide by 4
+	   ANDI	R3,>0006			* 0,0,2,2,4,4,6,6
+	   LI	R2,16				* 2 16x16 patterns to update
+*	   Left/right
+	   CB	@OX,@B0				* Check orientation
+	   JEQ	UPDSP2				* Move on to up/down if zero 	
+	   JGT	UPDSP1				* Jump to right
+*	   Moving left
+	   MOV	@ANILFT(R3),R1		* Get source pattern address
+	   JMP	UPDSP8				* Move on to up/down
+*	   Moving right
+UPDSP1 MOV	@ANIRGT(R3),R1		* Get source pattern address
+	   JMP	UPDSP8
+*	   Up/down
+UPDSP2 CB	@OY,@B0				* Check orientation
+	   JEQ	UPDSP8				* Move on if zero
+	   JGT	UPDSP3				* Jump to down
+*	   Moving up
+	   MOV	@ANIUP(R3),R1		* Get source pattern address
+	   JMP	UPDSP8
+*	   Moving down
+UPDSP3 MOV	@ANIDWN(R3),R1		* Get source pattern address
+	   JMP	UPDSP8
+**
+*	   Sword
+UPDSP4 MOV	@TURNED,R0			* Check if turned 
+	   JNE	UPDSPG				* Force update if turned
+	   CB	@B192,@YPOS2		* Check if sword sprite active
+	   JNE	UPDSPF				* Don't force update if active
+UPDSPG SETO	R4					* Force update of sprite patterns
+UPDSPF MOV	@YPOS0,@YPOS2		* Set position of sword
+	   INC	@MANANI				* Update animation counter
+	   MOV	@MANANI,R3			* Get animation counter
+	   SRL	R3,2				* Divide by 4
+	   ANDI	R3,>000E			* 0,0,2,2,4,4,6,6,8,8,10,10,12,12,14,14	   
+	   LI	R2,24				* 3 16x16 patterns to update
+*	   Left/right
+	   CB	@OX,@B0				* Check orientation
+	   JEQ	UPDSP6				* Move on to up/down if zero	   
+	   JGT	UPDSP5				* Jump to right
+*	   Moving left
+	   MOV	@ANILFS(R3),R1		* Get source pattern address
+	   SB	@B16,@XPOS2			* Adjust sword x
+	   JMP	UPDSPA				* Move on
+*	   Moving right
+UPDSP5 MOV	@ANIRGS(R3),R1		* Get source pattern address
+	   AB	@B16,@XPOS2			* Adjust sword x
+	   JMP	UPDSPB
+*	   Up/down
+UPDSP6 CB	@OY,@B0				* Check orientation
+	   JEQ	UPDSP8				* Move on if zero
+	   JGT	UPDSP7				* Jump to down
+*	   Moving up
+	   MOV	@ANILFS(R3),R1		* Get source pattern address
+	   SB	@B16,@XPOS2			* Adjust sword x
+	   JMP	UPDSPA				* Move on
+*	   Moving down
+UPDSP7 MOV	@ANIRGS(R3),R1		* Get source pattern address
+	   AB	@B16,@XPOS2			* Adjust sword x
+	   JMP	UPDSPB
+*	   Adjust sword y
+UPDSPA CI	R1,MAN6L0
+	   JL	UPDSP8
+	   JMP	UPDSPC
+UPDSPB CI	R1,MAN6R0
+	   JL	UPDSP8
+UPDSPC AB	@B16,@YPOS2	   	   
+**
+*	   Send patterns to VDP
+UPDSP8 ABS	R4					* Check if update should be forced
+	   JNE	UPDSPE
+	   MOV	@MANANI,R0
+	   ANDI R0,7				* Only update every 8th frame
+	   JNE	UPDSP9
+UPDSPE LI	R0,SPRPTB
+	   BL	@VWAD				* Set write address
+	   SETO	@BANK4				* Select ROM bank
+	   LI	R15,VDPWD
+	   BL	@VMBW4				* Copy patterns
+*	   Play sound
+	   MOV	@DY,R0				* Check if any movement
+	   JEQ	UPDSP9				* If not just return
+	   LI	R0,SNDWLK
+	   CLR	R1
+	   BL	@PLYSND
+*	   Return
+UPDSP9 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// UPDSPR
+
+********************************************************************************
+*
+* Update sabreman if paralyzed
+*
+UPDPAR MOV  R11,*R10+			* Push return address onto the stack
+	   CLR	R5					* Flag to indicate no lives left
+	   LI	R3,PARDUR			* Get condition counter
+	   S	@CNDCNT,R3			* Invert it to count up from zero
+*	   Timing of animation
+	   CI	R3,16
+	   JNE	UPDPA1
+	   MOVB	@B192,@YPOS2		* Disable sword sprite
+	   LI	R1,MANAL0			* Sitting position 1
+	   JMP	UPDPA4
+UPDPA1 CI	R3,32
+	   JNE	UPDPA2
+	   LI	R1,MANBL0			* Sitting position 2
+	   JMP	UPDPA4
+UPDPA2 CI	R3,PARDUR-8
+	   JNE	UPDPA3
+	   MOV	@LIVES,R0			* Check if he should get up
+	   JLT	UPDPA6	
+	   LI	R1,MANAL0			* Sitting position 1
+	   JMP	UPDPA4   
+UPDPA6 LI	R1,MANCL0   		* Lying down
+	   SETO	R5
+	   JMP	UPDPA4   	   
+UPDPA3 CI	R3,PARDUR-1
+	   JNE	UPDPA7
+	   LI	R1,MAN0L0			* Stand
+*	   Set some immunity when getting up from died	
+	   ABS	@DIED
+	   JEQ	UPDPA4
+	   LI	R0,CNDIMM
+	   MOV	R0,@COND
+	   SETO	@IMMUN
+	   NEG	@IMMUN				* Set to 1 so sword can be used
+	   LI	R0,60				* Duration 1 sec
+	   MOV	R0,@CNDCNT
+	   CLR	@DIED				* Clear died condition
+	   AB	@OX,@XPOS0			* Move a bit forward
+	   AB	@OX,@XPOS1
+*	   Check orientation
+UPDPA4 MOVB	@OX,R4
+	   JLT	UPDPA5
+	   AI	R1,MANAR0-MANAL0	* Adjust for right
+*	   Update patterns
+UPDPA5 LI	R0,SPRPTB
+	   BL	@VWAD
+	   SETO	@BANK4				* Select ROM bank
+	   LI	R2,16
+	   LI	R15,VDPWD
+	   BL	@VMBW4
+*	   Check if more lives left
+	   MOV	R5,R5
+	   JEQ	UPDPA7
+*	   No more lives left
+	   BL	@DSPGMO
+*	   Return
+UPDPA7 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// UPDPAR
+
+********************************************************************************
+*
+* Display game over screen
+*
+DSPGMO 
+*	   Set sprite positions
+	   SB	@B4,@YPOS1
+	   MOV	@YPOS1,@YPOS0
+	   SB	@B8,@XPOS0
+	   AB	@B8,@XPOS1
+	   BL	@FLICKR
+*	   Wait
+	   LI	R4,120
+DSPGM1 BL	@VSYNC
+	   BL	@FLICKR
+	   DEC	R4
+	   JNE	DSPGM1
+*	   Disable sprites
+	   LI	R0,SPRATB
+	   LI	R1,>D000
+	   BL	@VSBW
+*	   Display frame
+	   BL	@DSPFRM
+*	   Display text
+	   LI	R0,11
+	   LI	R1,10
+	   LI	R3,TXTGMO
+	   LI	R5,9
+	   BL	@BMTXT
+* 	   Display percent completed
+	   LI	R2,100
+	   MPY	@ITMCNT,R2			* Items collected * 100
+	   SRL	R3,8				* Divide by 256
+*	   Tens
+DSPGM2 CLR	R2
+	   DIV	@DEC10,R2
+	   MOV	R2,R1				* Get quotient
+	   JNE	DSPGM3
+	   LI	R1,>2000			* Space
+	   JMP	DSPGM4
+*	   Display tens
+DSPGM3 AI	R1,48-CHZERO+1
+	   SWPB	R1
+DSPGM4 MOVB R1,@TXTYCM+14		* Update text
+*	   Ones
+	   MOV	R3,R1
+	   AI	R1,48-CHZERO+1
+	   SWPB	R1
+	   MOVB R1,@TXTYCM+15		* Update text	   	   
+*	   Display text
+	   LI	R0,7
+	   LI	R1,12
+	   LI	R3,TXTYCM
+	   LI	R5,17
+	   BL	@BMTXT
+*	   Update last score
+	   LI	R0,LSCORE
+	   LI	R1,SCORE
+	   MOV	*R1+,*R0+
+	   MOV	*R1+,*R0+
+	   MOV	*R1+,*R0+
+	   LI	R0,57				* Screen offset
+	   LI	R1,LSCORE
+	   BL	@DSPSCO
+*	   Play sound
+	   LI	R0,SNDDEA
+	   LI	R1,0
+	   BL	@PLYSND
+*	   Wait 1 sec
+	   LI	R4,60
+DSPGM5 BL	@VSYNC
+	   DEC	R4
+	   JNE	DSPGM5	   
+*	   Wait fire
+	   LI	R2,600
+	   BL	@WTFIRE
+*	   Restart game
+	   B	@NEWGME	   
+*// DSPGMO
+
+********************************************************************************
+*
+* Check for sword enemy hit
+*
+SWRDHT MOV  R11,*R10+			* Push return address onto the stack
+	   MOV	@SWORD,R0			* Check if sword is drawn
+	   JEQ	SWRDH5
+	   MOV	@COINC,R0			* Check hardware sprite collision
+	   JEQ	SWRDH5
+	   LI	R3,ENMLST			* Point to enemy list
+SWRDH1 MOV	*R3,R4				* Get attribute address
+	   JEQ	SWRDH5				* List ends with zero
+	   MOV	@ENSTAT(R3),R0		* Get status
+	   CI	R0,ESVISI			* Check if visible
+	   JNE	SWRDH2				* Skip if not visible
+	   MOV	@ENTYPE(R3),R0
+	   CI	R0,ETFIRE			* Check if fire
+	   JEQ	SWRDH2				* Fire is immune
+	   CI	R0,ETGUAR			* Check if guardian
+	   JEQ	SWRDH2				* Guardian is immune
+	   MOV	*R4,R0				* Get enemy position
+	   MOV	R0,R1
+	   SB	@YPOS2,R0			* Distance y
+	   CB	R0,@B16
+	   JGT	SWRDH2
+	   AB	@ENHGT(R3),R0		* Distance to bottom	   
+	   JLT	SWRDH2
+	   SWPB	R1
+	   SB	@XPOS2,R1			* Distance x
+	   CB	R1,@B8
+	   JGT	SWRDH2
+	   AB	@ENWDT(R3),R1		* Distance to right side
+	   JLT	SWRDH2
+	   JMP	SWRDH3
+*	   Next enemy
+SWRDH2 AI	R3,ENSIZE
+	   JMP	SWRDH1
+*	   Enemy hit
+SWRDH3 MOV	@ENTYPE(R3),R0
+	   CI	R0,ETZULU
+	   JLT	SWRDH4				* Don't turn below Zulu
+	   CI	R0,ETSKUN
+	   JGT	SWRDH6				* Turn above skunk	   
+	   CI	R0,ETFIRE
+	   JGT	SWRDH4				* Don't turn above fire
+*	   Turn enemy
+SWRDH6 MOV	@OX,@ENDX(R3)
+	   JMP	SWRDH5
+*	   Remove enemy
+SWRDH4 LI	R0,ESDSAP
+	   MOV	R0,@ENSTAT(R3)		* Change status	to disappear
+   	   CLR	@ENANI(R3)			* Reset animation counter	   
+	   LI	R0,SC0100
+	   BL	@ADDSCR				* Add score
+*	   Play sound
+	   LI	R0,SNDHIT
+	   LI	R1,2
+	   BL	@PLYSND
+*	   Return
+SWRDH5 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// SWRDHT
+
+********************************************************************************
+*
+* Add enemy sprites
+*
+ADDENM MOV  R11,*R10+			* Push return address onto the stack
+	   LI	R3,ENMLST			* Point to enemy list
+ADDEN1 MOV	*R3,R4				* Get attribute address
+	   JNE	ADDENB				* List ends with zero
+	   B	@ADDEN8				* Return
+ADDENB MOV	@ENSTAT(R3),R0		* Get status
+	   JLT	ADDEN2				* Check if inactive
+	   AI	R3,ENSIZE			* Next enemy
+	   JMP	ADDEN1				* Loop
+*	   Add enemy
+ADDEN2 MOV	@ENTYPE(R3),R6
+	   CI	R6,ETWOLF			* Check if wolf
+	   JEQ	ADDEN4
+	   CI	R6,ETGUAR			* Check if guardian
+	   JEQ	ADDEN5
+*	   If not wolf or guardian, let chance decide
+	   BL	@RAND
+	   CI	R0,32000
+	   JLT	ADDEN8
+*	   Prepare attribute values	  
+	   LI	R5,32				* Number of retries
+ADDEN3 DEC	R5					* 
+       JEQ	ADDEN8				* Give up
+	   LI	R1,160				* Random Y coordinate
+	   BL	@RANDL
+	   AI	R0,16
+	   MOVB	@R0LB,R12
+	   LI	R1,240				* Random X coordinate
+	   BL	@RANDL
+	   MOVB	@R0LB,@R12LB
+*	   Check if position is free
+	   MOV	R12,R0				* Check upper left corner
+	   BL	@MAPTL2
+	   JEQ	ADDEN3
+	   MOV	R12,R0				* Check upper right corner
+	   AB	@ENWDT(R3),@R0LB
+	   BL	@MAPTL2
+	   JEQ	ADDEN3
+	   MOV	R12,R0				* Check lower left corner
+	   AB	@ENHGT(R3),R0
+	   BL	@MAPTL2
+	   JEQ	ADDEN3
+	   MOV	R12,R0				* Check lower right corner
+	   A	@ENHGT(R3),R0
+	   BL	@MAPTL2
+	   JEQ	ADDEN3
+*	   Pattern and color	   
+	   LI	R13,>8000			* Sticks
+	   CI	R6,ETFIRE
+	   JNE	ADDEN9
+	   LI	R0,10				* Yellow
+	   JMP	ADDEN0
+ADDEN9 LI	R1,14				* Random color
+	   BL	@RANDL
+	   AI	R0,2
+ADDEN0 MOVB	@R0LB,@R13LB
+	   JMP	ADDEN7
+*	   Wolf (special)	   
+ADDEN4 MOV	@RANDNO,R0
+	   CI	R0,-30000
+	   JGT	ADDEN8
+	   LI	R13,>100F			* Pattern and color 
+	   MOV	@WOLFD,R0
+	   JLT	ADDENA
+	   LI	R12,>2800			* Y and X
+	   MOVB	@B1,@ENDX0(R3)
+	   JMP	ADDEN7
+ADDENA LI	R12,>28E0			* Y and X	     
+	   MOVB	@BM1,@ENDX0(R3)
+	   JMP	ADDEN7	   
+*	   Guardian (special)	   
+ADDEN5 LI	R12,>6870			* Y and X
+	   MOV	@AMUCNT,R0
+	   CI	R0,4
+	   JLT	ADDEN6
+	   AI	R12,>0020			* Move guardian if amulet collected
+ADDEN6 LI	R13,>100F			* Pattern and color
+*	   Setup attributes of first sprite
+ADDEN7 MOV	R12,*R4+			* Y and X
+	   MOV	R13,*R4				* Pattern and color
+	   MOV	R13,@4(R4)
+	   MOV	R13,@8(R4)
+	   MOV	R13,@12(R4)
+*	   Set initial direction	   
+	   MOV	@ENDY0(R3),@ENDY(R3)	* Also copies DX
+*	   Set status to appear
+	   CLR	@ENSTAT(R3)			* Set status to appear
+*	   Reset animation counter
+   	   CLR	@ENANI(R3)			* Reset animation counter
+*	   Play sound
+	   LI	R0,SNDAPP
+	   LI	R1,1
+	   BL	@PLYSND
+*	   Return
+ADDEN8 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// ADDENM
+
+********************************************************************************
+*
+* Update enemy sprites
+*
+UPDENM MOV  R11,*R10+			* Push return address onto the stack
+	   MOV	@TICK,R0			* Only update every 2nd tick
+	   ANDI	R0,1
+	   JNE	UPDEN6
+	   LI	R3,ENMLST			* Point to enemy list
+UPDEN1 MOV	*R3,R4				* Get attribute address
+	   JEQ	UPDEN6				* List ends with zero
+	   MOV	@ENSTAT(R3),R0		* Get status
+	   JLT	UPDEN5				* Inactive if negative
+	   MOV	@ENANI(R3),R5		* Get animation counter
+	   MOV	@ENPAT(R3),R6		* Get base pattern index
+*	   Branch depending on status
+	   CI	R0,ESAPPR
+	   JEQ	UPDEN2				* Appear if zero
+	   CI	R0,ESVISI
+	   JEQ	UPDEN3
+*	   Disappear
+	   BL	@UPDEDI
+	   JMP	UPDEN4
+*	   Appear	  
+UPDEN2 BL	@UPDEAP 
+	   JMP	UPDEN4
+*	   Normal visible
+UPDEN3 BL	@UPDEVI
+*	   Update animation counter
+UPDEN4 INC	@ENANI(R3)
+*	   Next 
+UPDEN5 AI	R3,ENSIZE
+	   JMP	UPDEN1
+*	   Return
+UPDEN6 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// UPDENM
+
+********************************************************************************
+*
+* Update appearing enemy
+*
+* R3: Points to enemy structure
+* R4: Points to attributes of first sprite
+* R5: Animation counter
+* R6: Base pattern index in MSB
+*
+UPDEAP MOV  R11,*R10+			* Push return address onto the stack
+*	   Check for begining of animation
+	   MOV	R5,R5
+	   JNE	UPDEA1
+*	   First time set positions
+       MOV	*R4+,R7				* Get position
+	   INCT	R4
+	   MOV	R7,R8
+	   AI	R8,>0010
+	   MOV	R8,*R4+
+	   INCT	R4
+	   MOV	R7,R8
+	   AI	R8,>1000
+	   MOV	R8,*R4+
+	   INCT	R4
+	   MOV	R7,R8
+	   AI	R8,>1010
+	   MOV	R8,*R4+
+	   INCT	R4
+	   AI	R4,-16				* Back to beginning
+*	   Check if guardian	   
+UPDEA1 MOV	@ENTYPE(R3),R0
+	   CI	R0,ETGUAR	
+	   JEQ	UPDEA6
+*	   Check for end of animation	   
+	   CI	R5,15
+	   JEQ	UPDEA8
+*	   Main part of animation
+	   ANDI	R5,>000C			* Animate every 4 frames
+	   SLA	R5,2				* Adjust to steps of 16
+	   AI	R5,128				* Add offset to sticks pattern
+	   SWPB	R5
+	   LI	R2,4				* 4 sprites to update
+*	   Update sprite atributes
+	   AI	R4,2				* Move to pattern attribute
+UPDEA2 MOVB	R5,*R4				* Update pattern attribute	   	   	   
+	   AI	R4,4				* Next sprite
+	   AI	R5,>0400			* Next pattern
+	   DEC	R2
+	   JNE	UPDEA2
+	   JMP	UPDEA7
+*	   End of animation
+*	   Hide sprites not used in visible phase
+UPDEA8 MOV	@ENSZ(R3),R0
+	   CI	R0,SZ3232
+	   JEQ	UPDEA6
+	   CI	R0,SZ3216
+	   JEQ	UPDEA4
+	   CI	R0,SZ1632
+	   JEQ	UPDEA3
+*	   16x16
+	   LI	R2,3   
+	   AI	R4,4
+	   JMP	UPDEA9 
+*	   32x16
+UPDEA4 LI	R2,2
+	   AI	R4,8
+	   JMP	UPDEA9 
+*	   16x32
+UPDEA3 MOV	*R4,R1				* Restore position of 2nd sprite
+	   AI	R1,>1000
+	   MOV	R1,@4(R4)
+	   LI	R2,2
+	   AI	R4,8
+*	   Hide
+UPDEA9 LI	R1,>C000
+UPDEA5 MOV	R1,*R4+
+	   INCT	R4
+	   DEC	R2
+	   JNE	UPDEA5 
+UPDEA6 LI	R0,ESVISI
+	   MOV	R0,@ENSTAT(R3)		* Change status	to visible	   
+   	   SETO	@ENANI(R3)			* Reset animation counter
+*	   Return
+UPDEA7 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// UPDEAP
+
+********************************************************************************
+*
+* Update visible enemy
+*
+* R3: Points to enemy structure
+* R4: Points to attributes of first sprite
+* R5: Animation counter
+* R6: Base pattern index in MSB
+*
+UPDEVI MOV  R11,*R10+			* Push return address onto the stack
+*	   Check for end of animation (test)
+*	   CI	R5,VISFOR-1
+*	   JEQ	UPDEV1
+*	   Main part of animation
+	   MOVB	@ENDY(R3),R7		* Get DY
+	   MOVB	@ENDX(R3),R8		* Get DX
+	   ANDI	R5,>0008			* Animate every 8 frames
+*	   Branch depending on size
+	   MOV	@ENSZ(R3),R0
+	   JEQ	UPDEV2
+	   CI	R0,SZ3232
+	   JEQ	UPDEV6
+	   JMP	UPDEV4
+*	   16x16
+UPDEV2 SRL	R5,1				* Adjust to 0/4
+	   SWPB	R5
+	   MOV	R8,R8				* Check if moving right
+	   JLT	UPDEV3
+	   AI	R5,>0800			* If right, add offset to mirrored patterns
+UPDEV3 AB	R6,R5				* Add base pattern index
+	   LI	R2,1				* 1 sprite to update
+	   JMP	UPDEV8
+*	   16x32 or 32x16
+UPDEV4 SWPB	R5
+	   MOV	R8,R8				* Check if moving right
+	   JLT	UPDEV5
+	   AI	R5,>1000			* If right, add offset to mirrored patterns
+UPDEV5 AB	R6,R5				* Add base pattern index
+	   LI	R2,2				* 2 sprites to update
+	   JMP	UPDEV8
+*	   32x32
+UPDEV6 SLA	R5,1				* Adjust to 0/16
+	   SWPB	R5
+	   MOV	R8,R8				* Check if moving right
+	   JLT	UPDEV7
+	   AI	R5,>2000			* If right, add offset to mirrored patterns
+UPDEV7 AB	R6,R5				* Add base pattern index
+	   LI	R2,4				* 4 sprites to update
+*	   Update sprite atributes
+UPDEV8 AB	R7,*R4+				* Move Y
+	   AB	R8,*R4+				* Move X
+	   MOVB	R5,*R4+				* Update pattern attribute	   	   	   
+	   INC	R4					* Skip color attribute
+	   AI	R5,>0400			* Next pattern
+	   DEC	R2
+	   JNE	UPDEV8
+	   JMP	UPDEV9
+*	   End of animation (test)
+UPDEV1 LI	R0,ESDSAP	   
+	   MOV	R0,@ENSTAT(R3)		* Change status	to disappear
+   	   SETO	@ENANI(R3)			* Reset animation counter
+*	   Return
+UPDEV9 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// UPDEVI
+
+********************************************************************************
+*
+* Update disappearing enemy
+*
+* R3: Points to enemy structure
+* R4: Points to attributes of first sprite
+* R5: Animation counter
+* R6: Base pattern index in MSB
+*
+UPDEDI MOV  R11,*R10+			* Push return address onto the stack
+*	   Check for begining of animation
+	   MOV	R5,R5
+	   JNE	UPDED1
+*	   First time set positions
+       MOV	*R4+,R7				* Get position
+	   INCT	R4
+	   MOV	R7,R8
+	   AI	R8,>0010
+	   MOV	R8,*R4+
+	   INCT	R4
+	   MOV	R7,R8
+	   AI	R8,>1000
+	   MOV	R8,*R4+
+	   INCT	R4
+	   MOV	R7,R8
+	   AI	R8,>1010
+	   MOV	R8,*R4+
+	   INCT	R4
+	   AI	R4,-16				* Back to beginning
+*	   Check for end of animation	   
+UPDED1 CI	R5,15
+	   JEQ	UPDED3
+*	   Main part of animation
+	   ANDI	R5,>000C			* Animate every 4 frames
+	   SLA	R5,2				* Adjust to steps of 16
+	   AI	R5,192				* Add offset to puff pattern
+	   SWPB	R5
+	   LI	R2,4				* 4 sprites to update
+*	   Update sprite atributes
+	   AI	R4,2				* Move to pattern attribute
+UPDED2 MOVB	R5,*R4				* Update pattern attribute	   	   	   
+	   AI	R4,4				* Next sprite
+	   AI	R5,>0400			* Next pattern
+	   DEC	R2
+	   JNE	UPDED2
+	   JMP	UPDED5
+*	   End of animation
+UPDED3 LI	R1,>C000
+	   LI	R2,4 
+UPDED4 MOV	R1,*R4+
+	   INCT	R4
+	   DEC	R2
+	   JNE	UPDED4 
+*	   Set status to inactive
+	   SETO	@ENSTAT(R3)
+*	   Return
+UPDED5 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// UPDEDI
+
+********************************************************************************
+*
+* Sprite flicker routine
+*
+FLICKR MOV  R11,*R10+			* Push return address onto the stack
+	   LI	R15,VDPWD
+	   LI	R0,SPRATB
+	   BL	@VWAD	   
+*	   Sabreman
+	   LI	R1,SPRATT
+	   LI	R2,4				* 4x4 bytes
+	   BL	@VMBW4
+*	   Select flicker routine 
+*
+	   IF	RFLICK
+*
+*	   Reverse flicker routine
+	   ABS	@FLICKC
+	   JNE	FLICK1
+*	   Forwards
+	   LI	R1,SPRATT+16		* Base for first enemy
+	   LI	R2,NENEMS*4
+	   BL	@VMBW4
+	   SETO	@FLICKC
+	   JMP	FLICK2
+*	   Backwards
+FLICK1 LI	R1,NENEMS+1*16+SPRATT	* After last enemy    
+	   LI	R2,NENEMS*4
+FLICK3 AI	R1,-8
+	   MOVB	*R1+,*R15
+	   MOVB	*R1+,*R15
+	   MOVB	*R1+,*R15
+	   MOVB	*R1+,*R15
+	   DEC	R2
+	   JNE	FLICK3
+	   CLR	@FLICKC
+*
+	   ELSE
+*
+*	   Rotating flicker routine
+*	   First part of other sprites
+	   MOV	@FLICKC,R1
+	   LI	R2,NENEMS
+	   S	R1,R2
+	   JEQ	FLICK0
+	   SLA	R1,4				* Multiply by 16
+	   AI	R1,SPRATT+16		* Base for first enemy
+	   SLA	R2,2				* Multiply by 4
+	   BL	@VMBW4
+*	   Second part of other sprites
+FLICK0 LI	R1,SPRATT+16		* Base for first enemy
+	   MOV	@FLICKC,R2
+	   JEQ	FLICK1
+	   SLA	R2,2				* Multiply by 4
+	   BL	@VMBW4
+*	   Update counter
+FLICK1 MOV	@FLICKC,R2
+	   INC	R2
+	   MOV	R2,@FLICKC
+	   CI	R2,NENEMS
+	   JLT	FLICK2
+	   CLR	@FLICKC
+*
+	   ENDIF
+*	   Return
+FLICK2 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// FLICKR
+
+
+********************************************************************************
+*
+* Initialize screen at coordinates @SCRNX, @SCRNY
+*
+INISCR MOV  R11,*R10+			* Push return address onto the stack
+*	   Disable sprites
+	   LI	R0,SPRATB
+	   LI	R1,>D000
+	   BL	@VSBW
+*	   Place an item
+	   LI	R1,12				* Max item number, excluding amulet pieces
+	   BL	@RANDL
+	   MOV	R0,R1
+   	   BL	@PLCITM
+	   MOV	R0,R0				* If R0 is zero an item was placed
+	   JEQ	INISC1				* and a map of the screen was built
+	   BL	@BLDMAP				* Otherwise we must build the map here
+INISC1 BL	@DSPSCR				* Display screen
+*	   Init enemy sprite list
+	   BL	@INIENL
+*	   Reset flags	   
+	   CLR	@SCRUPD				* Reset screen update flag
+	   CLR	@TICK				* Restart frame count
+	   CLR	@FIREON				* Fire has not appeared
+*	   Update mini map
+	   BL	@UPDMM
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// INISCR
+
+********************************************************************************
+*
+* Display one screen of the map at coordinates @SCRNX, @SCRNY
+*
+DSPSCR MOV  R11,*R10+			* Push return address onto the stack
+*	   Setup VDPWD in R15 (needed by copy routines)
+	   LI	R15,VDPWD
+*	   Display off
+	   LI   R0,>01A2			* Reg 1: 16K, display off, interrupt,
+	   BL   @VWTR				* size = 1, mag = 0.
+*	   Clear screen
+	   LI	R0,PTRNTB+>200
+	   BL	@VWAD
+	   CLR	R1
+	   LI	R2,>1600/4
+	   BL	@VSMW4
+	   LI	R0,COLRTB+>200
+	   BL	@VWAD
+	   CLR	R1
+	   LI	R2,>1600/4
+	   BL	@VSMW4
+*	   Calculate map address
+	   MOV	@SCRNY,R0			* Get y coord of screen
+	   SLA	R0,4				* 16 screens per row
+	   A	@SCRNX,R0			* Add x coord of screen
+	   SLA	R0,1				* Convert to words
+	   AI	R0,SCRMAP			* Add base address of map
+	   SETO	@BANK4				* Select ROM bank
+	   MOV	*R0,R3				* Get screen structure address	   
+*	   Display meta tiles
+	   SETO	@BANK3				* Select ROM bank
+	   MOV	*R3+,R5				* Get number of meta tiles
+DSPSC1 SETO	@BANK3				* Select ROM bank
+	   MOV	*R3+,R0	   			* Get offset in pattern table
+	   MOV	*R3+,R2	   			* Get ROM select address for meta tile
+	   MOV	*R3+,R1				* Get address of meta tile
+	   SETO	*R2					* Select ROM bank
+	   BL	@DSPMTL				* Display meta tile
+	   DEC	R5
+	   JNE	DSPSC1
+*	   Read remaining metadata
+	   SETO	@BANK3				* Select ROM bank
+	   MOV	*R3+,@ORCPOS		* Orchid position
+	   MOV	*R3+,@SPRLYO		* Sprite layout
+*	   Display orchid base
+	   MOV	@ORCPOS,R0			* Get orchid coordinates
+	   JEQ	DSPSC2				* No orchid if zero
+	   SETO	@ORCFRM
+	   CLR	@ORCCNT
+	   CLR	R5
+	   BL	@DSPORC				* Display first frame
+*	   Display item
+DSPSC2 MOV	@SCRNY,R3
+	   SLA	R3,4				* 16 screens per row
+	   A	@SCRNX,R3
+	   SLA	R3,2				* 4 bytes per map entry
+	   AI	R3,ITMMAP			* Add base address
+	   MOV	*R3+,R0				* Get coordinates
+	   JEQ	DSPSC3				* Skip if no item
+	   MOV	*R3+,R1				* Get item
+	   JLT	DSPSC3				* Skip if already collected
+	   BL	@DSPITM
+* 	   Display on
+DSPSC3 LI   R0,>01E2			* Reg 1: 16K, display on, interrupt,
+	   BL   @VWTR				* size = 1, mag = 0.	   
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// DSPSCR
+
+********************************************************************************
+*
+* Display one meta tile
+*
+* R0: VDP destination address in pattern table
+* R1: Address of meta tile structure
+*
+DSPMTL MOV  R11,*R10+			* Push return address onto the stack
+	   CLR	R4
+	   MOVB	*R1+,R4	   			* Get width
+	   SWPB	R4
+	   CLR	R6
+	   MOVB	*R1+,R6	   			* Get height
+	   SWPB	R6
+	   MOV	R6,R13
+*	   Pattern row
+DSPMT1 BL	@VWAD				* Setup VDP write address for patterns
+	   MOV	R4,R2	   			* Get width
+	   SLA	R2,1				* Convert to 4 byte units
+	   BL	@VMBW4
+*	   Color row
+	   AI	R0,>2000
+	   BL	@VWAD				* Setup VDP write address for colors
+	   MOV	R4,R2	   			* Get width
+DSPMT2 MOVB	*R1+,R7				* Get color byte (same for each row)
+	   MOVB	R7,*R15
+	   MOVB	R7,*R15
+	   MOVB	R7,*R15
+	   MOVB	R7,*R15
+	   MOVB	R7,*R15
+	   MOVB	R7,*R15
+	   MOVB	R7,*R15
+	   MOVB	R7,*R15
+	   DEC	R2
+	   JNE	DSPMT2
+*	   Next row
+	   AI	R0,->2000+256		* Back to patterns and next row
+	   DEC	R6
+	   JNE	DSPMT1
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// DSPMTL
+
+********************************************************************************
+*
+* Build a RAM map of the screen at coordinates @SCRNX, @SCRNY
+*
+BLDMAP MOV  R11,*R10+			* Push return address onto the stack
+*	   Clear screen map in CPU RAM
+	   LI	R0,CURMAP
+	   LI	R2,SCRW*SCRH/8
+BLDMA0 CLR	*R0+
+	   CLR	*R0+
+	   CLR	*R0+
+	   CLR	*R0+
+	   DEC	R2
+	   JNE	BLDMA0
+*	   Calculate map address
+	   MOV	@SCRNY,R0			* Get y coord of screen
+	   SLA	R0,4				* 16 screens per row
+	   A	@SCRNX,R0			* Add x coord of screen
+	   SLA	R0,1				* Convert to words
+	   AI	R0,SCRMAP			* Add base address of map
+	   SETO	@BANK4				* Select ROM bank
+	   MOV	*R0,R3				* Get screen structure address	   
+*	   Add meta tiles
+	   SETO	@BANK3				* Select ROM bank
+	   MOV	*R3+,R5				* Get number of meta tiles
+BLDMA1 SETO	@BANK3				* Select ROM bank
+	   MOV	*R3+,R0	   			* Get offset in pattern table
+	   MOV	*R3+,R2	   			* Get ROM select address for meta tile
+	   MOV	*R3+,R1				* Get address of meta tile
+	   SETO	*R2					* Select ROM bank
+* 	   Add meta tile
+	   CLR	R4
+	   MOVB	*R1+,R4	   			* Get width
+	   SWPB	R4
+	   CLR	R6
+	   MOVB	*R1+,R6	   			* Get height
+	   SWPB	R6
+	   MOV	R6,R13
+*	   Convert pattern table offset to map address
+	   MOV	R0,R8				* Get offset
+	   SRL	R8,3				* Base offset in map
+	   AI	R8,CURMAP-64		* Add map base - 2 top rows
+	   LI	R12,FOLIAG*256		* Map entry for foliage
+BLDMA2 MOV	R8,R0				* Get map address
+	   MOV	R4,R9	   			* Get width
+BLDMA3 MOVB	R12,*R0+
+	   DEC	R9
+	   JNE	BLDMA3
+	   AI	R8,SCRW				* Next row	
+	   DEC	R13
+	   JNE	BLDMA2
+*	   Next meta tile
+	   DEC	R5
+	   JNE	BLDMA1
+*	   Get orchid coordinates
+	   SETO	@BANK3				* Select ROM bank	   
+	   MOV	*R3,R0
+	   JEQ	BLDMA4
+*	   Add orchid to map
+	   MOV	R0,R1				* Make a copy of coordinates
+	   ANDI	R0,>FF00			* Isolate y
+	   SRL	R0,6				* Convert y pixels to tiles
+	   ANDI	R1,>00FF			* Isolate x
+	   SRL	R1,3				* Convert x pixels to tiles
+	   A	R1,R0				* Add to offset
+	   AI	R0,CURMAP-64		* Add map base - 2 top rows
+	   LI	R12,ORCHID*256
+	   MOVB	R12,*R0+			* First row
+	   MOVB	R12,*R0+
+	   MOVB	R12,*R0+
+	   AI	R0,32-3				* Second row
+	   MOVB	R12,*R0+		
+	   MOVB	R12,*R0+
+	   MOVB	R12,*R0+
+*	   Return
+BLDMA4 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// BLDMAP
+
+********************************************************************************
+*
+* Animate orchid 
+*
+ANIORC MOV  R11,*R10+			* Push return address onto the stack
+	   MOV	@ORCPOS,R0			* Get y and x coordinates in pixels
+	   JEQ	ANIOR5				* No orchid if zero
+	   MOV	@ORCFRM,R5			* Get frame
+	   JLT	ANIOR4				* No animation if negative
+	   MOV	@ORCCNT,R6			* Get counter
+	   JGT	ANIOR3				* Only show frame if zero
+*	   Display orchid
+	   BL	@DSPORC	   
+*	   Next frame
+	   MOV	@ORCFRM,R5
+	   INC	R5
+	   CI	R5,>000F
+	   JLT	ANIOR1
+	   SETO	R5					* End animation
+ANIOR1 MOV	R5,@ORCFRM
+	   LI	R6,8				* Reset counter
+	   CI	R5,8				* Check if full flower frame
+	   JNE	ANIOR2
+	   SLA	R6,5				* If yes then show for longer	   
+ANIOR2 MOV	R6,@ORCCNT
+	   JMP	ANIOR5
+*	   Decrement counter
+ANIOR3 DEC	@ORCCNT
+	   JMP	ANIOR5
+*	   Check if we should start new animation
+ANIOR4 MOV	@COND,R0
+	   CI	R0,CNDPAR
+	   JEQ	ANIOR5				* No new orchid if paralysed
+	   BL	@RAND
+	   CI	R0,32500
+	   JLT	ANIOR5
+	   CLR	@ORCFRM
+*	   Choose a random orchid
+	   LI	R1,5
+	   BL	@RANDL
+*	   LI	R0,CNDSPD			* Always same type for debugging
+	   MOV	R0,@ORCTYP
+	   SLA	R0,3
+	   AI	R0,ORCWHI
+	   LI	R1,ORCFR7	   
+	   MOV	*R0+,*R1+			* Copy orchid map to standard location
+	   MOV	*R0+,*R1+
+	   MOV	*R0+,*R1+
+	   MOV	*R0+,*R1+
+*	   Return
+ANIOR5 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// ANIORC
+
+********************************************************************************
+*
+* Display orchid 
+*
+* R0: y and x coordinates in pixels
+* R5: Frame to display (0-14)
+*
+DSPORC MOV  R11,*R10+			* Push return address onto the stack
+	   MOV	R0,R1				* Make a copy
+	   ANDI	R0,>FF00			* Isolate y
+	   SRL	R0,3				* Convert to pattern table offset
+	   ANDI	R1,>00FF			* Isolate x
+	   A	R1,R0				* Add to offset
+	   CLR	R1
+	   SLA	R5,3				* Offset to map or orchid
+	   AI	R5,ORCFR0			* Add base address
+	   LI	R15,VDPWD
+	   LI	R4,2				* Row counter
+	   SETO	@BANK4				* Select ROM bank
+*	   Patterns	   
+DSPOR1 BL	@VWAD				* Setup write address
+	   LI	R3,4				* Column counter
+DSPOR2 MOVB	*R5+,R1				* Get character number
+	   JLT	DSPOR3				* If negative we can skip char
+	   SRL	R1,5				* Convert to offset
+	   AI	R1,OPAT0			* Add base
+	   LI	R2,2
+	   BL	@VMBW4				* Write character
+	   CLR	R1
+DSPOR3 DEC	R3
+	   JNE	DSPOR2
+*	   Colors
+	   AI	R0,>2000			* Move to colors
+	   BL	@VWAD				* Setup write address
+	   AI	R5,-4				* Move map pointer back
+	   LI	R3,4				* Column counter
+DSPOR4 MOVB	*R5+,R1				* Get character number
+	   JLT	DSPOR5				* If negative we can skip char
+	   SRL	R1,5				* Convert to offset
+	   AI	R1,OCOL0			* Add base
+	   LI	R2,2
+	   BL	@VMBW4				* Write character
+	   CLR	R1
+DSPOR5 DEC	R3
+	   JNE	DSPOR4
+	   AI	R0,->2000+256		* Next row
+	   DEC	R4
+	   JNE	DSPOR1
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// DSPORC
+
+********************************************************************************
+*
+* Check for end of game
+*
+CHKEND MOV  R11,*R10+			* Push return address onto the stack
+*	   Check amulet collected
+	   MOV	@AMUCNT,R0
+	   CI	R0,4
+	   JNE	CHKEN1
+*	   Check right screen
+	   MOV	@SCRNX,R0
+	   CI	R0,8
+	   JNE	CHKEN1
+	   MOV	@SCRNY,R0
+	   CI	R0,8
+	   JNE	CHKEN1
+*	   Check position
+	   MOV	@YPOS0,R0
+	   SB	@ENDPOS,R0
+	   JGT	CHKEN1
+	   SWPB	R0
+	   SB	@ENDPOS+1,R0
+	   CB	R0,@B8
+	   JGT	CHKEN1
+	   CB	R0,@B248
+	   JLT	CHKEN1
+*	   End
+ENDGME 
+*	   Disable sprites
+	   LI	R0,SPRATB
+	   LI	R1,>D000
+	   BL	@VSBW
+*	   Display frame
+	   BL	@DSPFRM
+*	   Display text
+	   LI	R0,11
+	   LI	R1,6
+	   LI	R3,TXTGMO
+	   LI	R5,9
+	   BL	@BMTXT
+	   LI	R0,6
+	   LI	R1,8
+	   LI	R3,TXTCMP
+	   LI	R5,19
+	   BL	@BMTXT
+	   LI	R0,12
+	   LI	R1,14
+	   LI	R3,TXTEN1
+	   LI	R5,8
+	   BL	@BMTXT
+	   LI	R0,5
+	   LI	R1,15
+	   LI	R3,TXTEN2
+	   LI	R5,22
+	   BL	@BMTXT
+	   LI	R0,6
+	   LI	R1,16
+	   LI	R3,TXTEN3
+	   LI	R5,20
+	   BL	@BMTXT
+	   LI	R0,8
+	   LI	R1,17
+	   LI	R3,TXTEN4
+	   LI	R5,16
+	   BL	@BMTXT
+*	   Display underwurlde logo	
+	   SETO	@BANK4
+	   LI	R0,256*10+64
+	   LI	R1,UNWRLD
+	   BL	@DSPMTL
+*	   Play start sound
+	   LI	R0,SNDEND
+	   LI	R1,0
+	   BL	@PLYSND	   
+*	   Wait 2 sec
+	   LI	R4,120
+CHKEN2 BL	@VSYNC
+	   DEC	R4
+	   JNE	CHKEN2
+*	   Wait fire
+	   LI	R2,1200
+	   BL	@WTFIRE
+*	   Restart
+	   B	@NEWGME
+*	   Return
+CHKEN1 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+ENDPOS BYTE	>64,>78
+*// CHKEND
+
+********************************************************************************
+*
+* Display item 
+*
+* R0: y and x coordinates in pixels
+* R1: Item number to display (0-15)
+*
+DSPITM MOV  R11,*R10+			* Push return address onto the stack
+	   LI	R15,VDPWD			* Required by VDP copy routine
+	   SETO	@BANK4
+*	   VDP address
+	   MOV	R0,R2				* Make a copy
+	   ANDI	R0,>FF00			* Isolate y
+	   SRL	R0,3				* Convert to pattern table offset
+	   ANDI	R2,>00FF			* Isolate x
+	   A	R2,R0				* Add to offset
+*	   Source address
+	   SLA	R1,5				* Multiply by 32
+	   AI	R1,IPAT0			* Add base address
+	   LI	R3,2				* Row counter
+*	   Patterns
+DSPIT1 BL	@VWAD
+	   LI	R2,4				* 4x4 bytes
+	   BL	@VMBW4
+*	   Colors
+	   AI	R0,>2000
+	   BL	@VWAD
+	   AI	R1,ICOL0-IPAT0-16
+	   LI	R2,4				* 4x4 bytes
+	   BL	@VMBW4
+*	   Next row
+	   AI	R0,->2000+256
+	   AI	R1,IPAT0-ICOL0
+	   DEC	R3
+	   JNE	DSPIT1
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// DSPITM
+
+********************************************************************************
+*
+* Remove item 
+*
+* R0: y and x coordinates in pixels
+*
+REMITM MOV  R11,*R10+			* Push return address onto the stack
+	   LI	R15,VDPWD
+*	   VDP address
+	   MOV	R0,R2				* Make a copy
+	   ANDI	R0,>FF00			* Isolate y
+	   SRL	R0,3				* Convert to pattern table offset
+	   ANDI	R2,>00FF			* Isolate x
+	   A	R2,R0				* Add to offset
+	   LI	R3,2				* Row counter
+	   CLR	R1
+*	   Patterns
+REMIT1 BL	@VWAD
+	   LI	R2,4				* 4x4 bytes
+	   BL	@VSMW4
+*	   Colors
+	   AI	R0,>2000
+	   BL	@VWAD
+	   LI	R2,4				* 4x4 bytes
+	   BL	@VSMW4
+*	   Next row
+	   AI	R0,->2000+256
+	   DEC	R3
+	   JNE	REMIT1
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// REMITM
+
+********************************************************************************
+*
+* Initialize the item map
+*
+INIITM MOV  R11,*R10+			* Push return address onto the stack
+*	   Clear map
+	   LI	R0,ITMMAP
+	   LI	R2,ITMMAE-ITMMAP
+INIIT1 CLR	*R0+
+	   DECT	R2
+	   JNE	INIIT1
+*	   Place the four amulet pieces
+	   LI	R1,ITAMU1			* First amulet piece
+INIIT2 BL	@RAND
+	   MOV	R0,R2
+*	   Random x	   
+	   ANDI	R0,>0007
+	   MOV	R1,R3
+	   ANDI	R3,>0001
+	   SLA	R3,3
+	   A	R3,R0	   
+	   MOV	R0,@SCRNX
+*	   Random y   
+	   ANDI	R2,>0070
+	   SRL	R2,4
+	   MOV	R1,R3
+	   ANDI	R3,>0002
+	   SLA	R3,2
+	   A	R3,R2	   
+	   MOV	R2,@SCRNY
+*	   Check that it's not the first room
+	   CI	R0,8
+	   JNE	INIIT4
+	   CI	R2,10
+	   JEQ	INIIT2
+*	   Check room type
+INIIT4 SLA	R2,4
+	   A	R0,R2
+	   SLA	R2,1
+	   AI	R2,SCRMAP
+	   SETO	@BANK4				* Select ROM bank
+	   MOV 	*R2,R0
+	   CI	R0,SCR0F
+	   JEQ	INIIT3
+	   CI	R0,SCR13
+	   JEQ	INIIT3
+	   CI	R0,SCR16
+	   JEQ	INIIT3
+	   CI	R0,SCR18
+	   JEQ	INIIT3
+	   CI	R0,SCR19
+	   JEQ	INIIT3
+	   CI	R0,SCR1B
+	   JEQ	INIIT3
+	   CI	R0,SCR21
+	   JNE	INIIT2
+*	   Place item
+INIIT3 MOV  R1,*R10+			* Push item number onto the stack
+	   BL	@PLCITM				* Place item
+	   DECT R10					* Pop item number off the stack
+	   MOV  *R10,R1
+	   MOV	R0,R0
+	   JNE	INIIT2				* If R0 is not zero an item was already placed
+*	   Next item
+	   INC	R1
+	   CI	R1,16
+	   JNE	INIIT2
+*	   Final room should not have an item
+	   SETO	@ITMMAP+544			* (8 x 16 + 8) * 4 = 546 
+	   SETO	@ITMMAP+546			* Mark as collected
+*	   Reset flags
+	   CLR	@AMUPC1
+	   CLR	@AMUPC2
+	   CLR	@AMUPC3
+	   CLR	@AMUPC4
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// INIITM
+
+********************************************************************************
+*
+* Place item in item map for the screen at coordinates @SCRNX, @SCRNY
+*
+* R1: Item number to place (0-15)
+*
+* On return R0 is zero on success and -1 on failure
+*
+PLCITM MOV  R11,*R10+			* Push return address onto the stack
+*	   Calculate item map address
+	   MOV	@SCRNY,R0
+	   SLA	R0,4				* 16 screens per row
+	   A	@SCRNX,R0
+	   SLA	R0,2				* 4 bytes per map entry
+	   AI	R0,ITMMAP			* Add base address
+	   MOV	*R0,R3				* Check if occupied
+	   JEQ	PLCIT0
+	   SETO	R0					* Report failure
+	   JMP	PLCIT3				* Return
+PLCIT0 MOV	R0,*R10+			* Push map address
+	   MOV	R1,*R10+			* Push item
+*	   Build a map of the screen
+	   BL	@BLDMAP
+*	   Pick a random location and test that it's free
+PLCIT1 LI	R1,4				* Y min
+	   LI	R2,16				* Y max (exclusive)
+	   BL	@RANDI				* Returns number in R0
+	   MOV	R0,R4				* Store y in R4
+	   SLA	R0,5				* Convert to tiles 
+	   MOV	R0,R3				* Calculate address in R3
+	   LI	R1,4				* X min
+	   LI	R2,26				* X max (exclusive)
+	   BL	@RANDI				* Returns number in R0
+	   MOV	R0,R5				* Store x in R5
+	   A	R0,R3				* Add to offset
+	   AI	R3,CURMAP			* Add base address
+	   LI	R2,2				* Rows to check
+PLCIT2 MOVB	*R3+,R1				* Check that tile is free
+	   JNE	PLCIT1				* If not try again
+	   MOVB	*R3+,R1				* Check that tile is free
+	   JNE	PLCIT1				* If not try again
+	   AI	R3,SCRW-2			* Next row
+	   DEC	R2
+	   JNE	PLCIT2
+*	   Found a free spot
+	   INCT	R4					* Add top 2 rows to y
+	   SLA	R4,3				* Convert y to pixels
+	   SWPB	R4					* Move to MSB
+	   SLA	R5,3				* Convert x to pixels
+	   SOC	R4,R5				* Combine with y
+	   DECT R10					* Pop item off stack
+	   MOV  *R10,R1
+	   DECT R10					* Pop map address off stack
+	   MOV  *R10,R0
+*	   Update the map
+	   MOV	R5,*R0+				* Store coordinates
+	   MOV	R1,*R0				* Store item
+*	   Report success
+	   CLR	R0
+*	   Return
+PLCIT3 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// PLCITM
+	   	   
+********************************************************************************
+*
+* Add fire after a while
+*
+ADDFIR MOV  R11,*R10+			* Push return address onto the stack
+	   MOV	@FIREON,R0			* Check if fire already appeared
+	   JNE	ADDFI4
+	   MOV	@TICK,R0			* Check time
+	   CI	R0,600				* 10 sec
+	   JLT	ADDFI4
+	   LI	R4,ENMLST			* Pointer to enemy list
+*	   Find a sprite to turn into fire
+ADDFI1 MOV	*R4,R0				* Get attribute address
+	   JEQ	ADDFI4				* List ends with zero
+	   MOV	@ENSZ(R4),R0		* Get size
+	   CI	R0,SZ1632			* Check size
+	   JNE	ADDFI2				* Continue if wrong size
+	   MOV	@ENSTAT(R4),R0		* Get status
+	   JLT	ADDFI3				* OK if inactive
+ADDFI2 AI	R4,ENSIZE			* Next enemy
+	   JMP	ADDFI1
+*	   Found an enemy - change to fire
+ADDFI3 LI	R0,3				* Fire has index 3 in 16x32 sprite list
+	   BL	@INIENM				* Initialize enemy
+	   SETO	@FIREON				* Record as done
+*	   Return
+ADDFI4 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// ADDFIR
+
+********************************************************************************
+*
+* Initialize enemy sprite list
+*
+INIENL MOV  R11,*R10+			* Push return address onto the stack	   
+	   LI	R4,ENMLST			* R4: address of destination enemy list 
+	   MOV	@SPRLYO,R3			* R3: address of sprite layout for current screen
+	   MOV	*R3+,R9				* R9: number of enemies in layout
+INIEN1 MOV	@SDENL(R3),@ENLST(R4)
+	   MOV	@SDSZ(R3),@ENSZ(R4)
+	   MOVB	@SDPAT(R3),@ENPAT(R4)
+	   MOVB @B0,@ENPAT+1(R4)
+*	   Attribute index	   
+	   CLR	R0					* Calculate attribute address in R7
+	   MOVB	@SDATT(R3),@R0LB	* Get attribute index
+	   SLA	R0,2				* Convert to attribute offset
+	   AI	R0,SPRATT			* Add PAD attribute table base address
+	   MOV	R0,@ENATTR(R4)		* Store in enemy sprite list
+*	   Initialize enemy structure with random enemy
+	   SETO	R0					* Signal that we want random enemy
+	   BL	@INIENM				* Init enemy
+*	   Next enemy	   
+	   AI	R3,SDSIZE			* Next enemy in layout
+	   AI	R4,ENSIZE			* Next enemy in list
+	   DEC	R9					* Counter
+	   JNE	INIEN1
+*	   End of list
+	   CLR	*R4					* Zero marks of list
+*	   Disable sprites
+	   LI	R0,SPRATT+16
+	   LI	R2,20
+INIEN2 MOVB	@B192,*R0			* Disable sprite
+	   AI	R0,4
+	   DEC	R2
+	   JNE	INIEN2
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// INIENL
+
+********************************************************************************
+*
+* Initialize enemy structure with fixed or random enemy
+*
+* R0: Index of enemy to generate, or negative for random enemy
+* R4: Destination address of enemy in enemy list
+*
+INIENM MOV  R11,*R10+			* Push return address onto the stack	   
+	   MOV	@ENLST(R4),R6		* Address of sprite definition list
+	   MOV	*R6+,R1				* Get number of enemies in list
+	   MOV	R0,R0				* Check for preset enemy
+	   JGT	INIEN7
+	   JEQ	INIEN7
+	   BL	@RANDL				* Get number of a random enemy in R0	   
+INIEN7 LI	R1,EDSIZE			* Get structure size
+	   MPY	R1,R0				* Multiply by structure size
+	   A	R1,R6				* R6 now points to the chosen enemy definition
+* 	   Copy attributes from sprite definition to sprite list
+	   MOV	@EDHGT(R6),@ENHGT(R4)	* Also copies width
+	   MOV	@EDDY(R6),@ENDY0(R4)	* Also copies DX
+	   MOV	@EDTYPE(R6),@ENTYPE(R4) * Set type
+	   SETO @ENSTAT(R4)				* Set status to inactive
+*	   VDP pattern address
+	   CLR	R0					* Calculate VDP pattern table offset in R0
+	   MOVB	@ENPAT(R4),@R0LB
+	   SLA	R0,3				* Multiply by 8 to get pattern offset
+	   AI	R0,SPRPTB			* Add sprite pattern table base address
+	   BL	@VWAD				* Setup write address
+	   MOV	@EDPAT(R6),R1		* R1: points to actual patterns
+	   MOV	R1,R0				* Copy to R0
+	   LI	R15,VDPWD			* Required by copy routine
+*	   Setup patterns
+	   SETO	@BANK5				* Select ROM bank
+	   MOV	@ENSZ(R4),R5		* Get size
+	   CI	R5,SZ3232
+	   JEQ	INIEN5				* To 32x32
+	   CI	R5,SZ1632
+	   JEQ	INIEN4				* To 16x32
+	   CI	R5,SZ3216
+	   JEQ	INIEN3				* To 32x16
+*	   16x16	   
+	   LI	R2,16				* 16 x 4 bytes
+	   BL	@VMBW4				* Copy patterns
+	   MOV	R0,R1				* Restore source address
+	   BL	@MIRSPR				* Copy 1st mirrored pattern
+	   AI	R1,32				* Move source address
+	   BL	@MIRSPR				* Copy 2nd mirrored pattern
+	   JMP	INIEN6
+*	   32x16
+INIEN3 LI	R2,32				* 32 x 4 bytes
+	   BL	@VMBW4				* Copy patterns	
+	   MOV	R0,R1				* Restore source address
+	   BL	@MIRSPX				* Copy 1st mirrored pattern
+	   AI	R1,64				* Move source address
+	   BL	@MIRSPX				* Copy 2nd mirrored pattern	   
+	   JMP	INIEN6
+*	   16x32
+INIEN4 LI	R2,32				* 32 x 4 bytes
+	   BL	@VMBW4				* Copy patterns
+	   MOV	R0,R1				* Restore source address
+	   BL	@MIRSPR				* Copy 1st mirrored pattern
+	   AI	R1,32				* Move source address
+	   BL	@MIRSPR				* Copy 2nd mirrored pattern
+	   AI	R1,32				* Move source address
+	   BL	@MIRSPR				* Copy 3rd mirrored pattern
+	   AI	R1,32				* Move source address
+	   BL	@MIRSPR				* Copy 4th mirrored pattern	   
+	   JMP	INIEN6
+*	   32x32
+INIEN5 LI	R2,64				* 64 x 4 bytes
+	   BL	@VMBW4				* Copy patterns	   	   
+	   MOV	R0,R1				* Restore source address
+	   BL	@MIRSPX				* Copy 1st mirrored pattern
+	   AI	R1,64				* Move source address
+	   BL	@MIRSPX				* Copy 2nd mirrored pattern	   
+	   AI	R1,64				* Move source address
+	   BL	@MIRSPX				* Copy 3rd mirrored pattern	   
+	   AI	R1,64				* Move source address
+	   BL	@MIRSPX				* Copy 4th mirrored pattern	   
+*	   Return
+INIEN6 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// INIENM
+	   
+********************************************************************************
+*
+* Initialize sprites
+*
+INISPR MOV  R11,*R10+			* Push return address onto the stack
+*	   Copy patterns to VDP
+	   SETO	@BANK4				* Select ROM bank
+	   LI	R0,SPRPTB			* Sabreman
+	   LI	R1,SPRPAT
+	   LI	R2,2*32
+	   BL	@VMBW
+*	   Copy man attributes to PAD
+	   LI	R0,SPRATT
+	   LI	R1,MANATT
+	   LI	R2,12
+INISP1 MOVB	*R1+,*R0+
+	   DEC	R2
+	   JNE	INISP1
+*	   Init other attributes
+	   LI	R2,NSPRTS-3
+	   LI	R3,>0F00
+INISP2 MOVB	@B192,*R0+			* Y
+	   MOVB	@B0,*R0+			* X
+	   MOVB	@B0,*R0+			* Pattern
+	   MOVB	R3,*R0+
+	   DEC	R2
+	   JNE	INISP2
+*	   Copy attributes to VDP	   
+	   LI	R0,SPRATB
+	   LI	R1,SPRATT
+	   LI	R2,NSPRTS*4
+	   BL	@VMBW
+*	   Copy end marker to VDP
+	   LI	R0,NSPRTS*4+SPRATB
+	   LI	R1,>D000
+	   BL	@VSBW
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// INISPR
+
+*********************************************************************
+*
+* Copy 16x16 OR 32x16 sprite pattern to VDP RAM horizontally mirrored
+*
+* R1: Source address in CPU RAM
+* Destination address in VDP RAM must be set up in advance
+*
+* R0, R2 are changed
+*
+*	   Call here for 16x16
+MIRSPR LI	R0,2				* Column counter
+	   AI	R1,16				* Move source to beginning of second column
+	   JMP	MIRSP1
+*	   Call here for 32x16	   
+MIRSPX LI	R0,4				* Column counter
+	   AI	R1,48				* Move source to beginning of fourth column
+MIRSP1 MOV  R3,*R10+			* Push R3
+	   MOV  R4,*R10+			* Push R4
+	   MOV  R5,*R10+			* Push R5
+MIRSP2 LI	R2,16				* Byte counter
+MIRSP3 LI	R3,8				* Bit counter
+	   MOVB	*R1+,R4				* R4 MSB is source byte
+	   CLR	R5					* R5 will contain flipped destination byte
+MIRSP4 SLA	R4,1				* Set carry flag to MSBit	   
+	   JNC	MIRSP5
+	   ORI	R5,>8000			* Set dest MSBit
+MIRSP5 CI	R3,1
+	   JEQ	MIRSP6				* Don't shift last time
+	   SRL	R5,1
+MIRSP6 DEC	R3
+	   JNE	MIRSP4
+	   MOVB R5,@VDPWD			* Write byte to VDP RAM
+	   DEC	R2
+	   JNE	MIRSP3
+	   AI	R1,-32				* Move source back one column
+	   DEC	R0
+	   JNE	MIRSP2
+	   AI	R1,16				* Move source back to start address
+*	   Return
+	   DECT	R10
+	   MOV	*R10,R5				* Pop R5
+	   DECT	R10
+	   MOV	*R10,R4				* Pop R4
+	   DECT	R10
+	   MOV	*R10,R3				* Pop R3
+	   B	*R11
+*// MIRSPR
+
+********************************************************************************
+*
+* Display top 2 rows
+*
+DSPTOP MOV  R11,*R10+			* Push return address onto the stack
+	   LI	R0,NAMETB
+	   LI	R1,TOPMAP
+	   LI	R2,64
+	   BL	@VMBW
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+TOPMAP DATA >0000,>1E20,>3B00,>0000    ;
+       DATA >053F,>0000,>0000,>003C    ;
+       DATA >3D00,>0000,>001A,>1C00    ;
+       DATA >0000,>2C21,>3334,>0000    ;   
+       DATA >0010,>1010,>1010,>1000    ;
+       DATA >0000,>0000,>0010,>1011    ;
+       DATA >1010,>1000,>001B,>1D00    ;
+       DATA >0010,>1010,>1010,>1000    ;
+*// DSPTOP
+
+********************************************************************************
+*
+* Display amulet screen
+*
+AMUSCR MOV  R11,*R10+			* Push return address onto the stack
+*	   Disable sprites
+	   LI	R0,SPRATB
+	   LI	R1,>D000
+	   BL	@VSBW
+*	   Clear pattern table
+	   LI	R15,VDPWD
+	   LI	R0,PTRNTB+512
+	   BL	@VWAD
+	   CLR	R1
+	   LI	R2,>1600/4
+	   BL	@VSMW4
+*	   Clear color table
+	   LI	R0,COLRTB+512
+	   BL	@VWAD
+	   LI	R1,>F000			* White on black
+	   LI	R2,>1600/4
+	   BL	@VSMW4
+*	   Display amulet
+	   CLR	R9					* Piece counter
+	   MOV	@AMUPC1,R0
+	   JEQ	AMUSC1
+	   LI	R0,80+2048+PTRNTB
+	   LI	R1,AMULET
+	   LI	R4,AMUCOL
+	   BL	@DSPAMU
+AMUSC1 MOV	@AMUPC2,R0
+	   JEQ	AMUSC2
+	   LI	R0,48+80+2048+PTRNTB
+	   LI	R1,192+AMULET
+	   LI	R4,AMUCOL+24
+	   BL	@DSPAMU
+AMUSC2 MOV	@AMUPC3,R0
+	   JEQ	AMUSC3
+	   LI	R0,1024+80+2048+PTRNTB
+	   LI	R1,384+AMULET
+	   LI	R4,AMUCOL+48
+	   BL	@DSPAMU
+AMUSC3 MOV	@AMUPC4,R0
+	   JEQ	AMUSC4
+	   LI	R0,48+1024+80+2048+PTRNTB
+	   LI	R1,576+AMULET
+	   LI	R4,AMUCOL+72
+	   BL	@DSPAMU
+*	   Display text
+AMUSC4 MOV	@AMUCNT,R9
+	   CI	R9,1
+	   JNE	AMUSC5
+	   LI	R3,TXTA11			* Pointer to text
+	   JMP	AMUSC8
+AMUSC5 CI	R9,2
+	   JNE	AMUSC6
+	   LI	R3,TXTA21			* Pointer to text
+	   JMP	AMUSC8
+AMUSC6 CI	R9,3
+	   JNE	AMUSC7
+	   LI	R3,TXTA31			* Pointer to text
+	   JMP	AMUSC8
+AMUSC7 CI	R9,4
+	   JNE	AMUSCA
+	   LI	R3,TXTA41			* Pointer to text
+	   JMP	AMUSC8
+AMUSCA LI	R3,TXTA01			* Pointer to text
+AMUSC8 LI	R6,17				* Row
+	   LI	R7,4				* Line counter
+AMUSC9 CLR	R5
+	   MOVB	*R3+,@R5LB			* Get text length
+	   LI	R0,32				* Center text horizontally
+	   S	R5,R0				* 32 - length
+	   SRL	R0,1				* Divided by 2
+	   MOV	R6,R1
+	   BL	@BMTXT
+	   INCT	R6
+	   DEC	R7
+	   JNE	AMUSC9
+*	   Wait 1 sec
+	   LI	R4,60
+AMUSC0 BL	@VSYNC
+	   DEC	R4
+	   JNE	AMUSC0
+*	   Wait for fire button
+	   LI	R2,6000
+	   BL	@WTFIRE
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// AMUSCR
+
+********************************************************************************
+*
+* Display amulet part
+*
+* R0: VDP Destination address
+* R1: Source address
+* R4: Color attributes address
+* R15: @VDPWD
+*
+DSPAMU MOV  R11,*R10+			* Push return address onto the stack
+	   SETO	@BANK4				* Select ROM bank
+*	   Patterns
+	   LI	R3,4				* Row counter
+DSPAM1 BL	@VWAD				* Setup VDP write address
+	   LI	R2,12				* Copy 12*4 bytes
+	   BL	@VMBW4
+	   AI	R0,256				* Next row
+	   DEC	R3
+	   JNE	DSPAM1
+*	   Colors
+	   AI	R0,>2000-1024
+	   LI	R3,4				* Row counter
+DSPAM2 BL	@VWAD				* Setup VDP write address
+	   LI	R5,6				* Column counter
+DSPAM3 MOVB	*R4+,R1				* Get color attribute
+	   LI	R2,2				* Copy 2*4 bytes
+	   BL	@VSMW4
+	   DEC	R5
+	   JNE	DSPAM3
+	   AI	R0,256				* Next row
+	   DEC	R3
+	   JNE	DSPAM2
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// DSPAMU
+
+********************************************************************************
+*
+* Display start screen
+*
+DSPSTS MOV  R11,*R10+			* Push return address onto the stack
+*	   Display off
+DSPSTA LI   R0,>01A2			* Reg 1: 16K, display off, interrupt,
+	   BL   @VWTR				* size = 1, mag = 0.
+*	   Display frame
+	   BL	@DSPFRM
+*	   Init music
+	   BL	@MTESND
+	   SETO	@BANK5				* Select ROM bank
+	   LI	R1,PRELUD
+	   LI	R2,0
+	   BL	@stinit
+*	   Display text
+DSPST0 LI	R6,STSTXT
+	   LI	R7,6				* Number of lines to display
+DSPST1 MOV	*R6+,R0	 			* Setup parameters for BMTXT
+	   MOV	*R6+,R1
+	   MOV	*R6+,R3
+	   MOV	*R6+,R5
+	   MOV	*R6+,R8
+	   JEQ	DSPST2				* Only on F18A 
+	   MOV	@F18A,R8
+	   JEQ	DSPST3
+DSPST2 BL	@BMTXT
+DSPST3 DEC	R7
+	   JNE	DSPST1
+*	   Display on
+	   LI   R0,>01E2			* Reg 1: 16K, display on, interrupt,
+	   BL   @VWTR				* size = 1, mag = 0.
+**	   
+*	   Loop
+DSPST4 BL	@stplay				* Play music
+	   LWPI	WRKSP
+	   MOV	@songwp+14,R0		* Check if music is done
+	   JNE	DSPST9
+*	   Demo time
+	   BL	@DEMO
+	   JMP	DSPSTA	
+*	   Check 1
+DSPST9 LI	R0,>0500
+	   LI	R1,>000E
+	   BL	@CHKKEY
+	   JEQ	DSPST5
+*	   1 pressed   
+	   CLR	@KEYBRD	   
+	   MOVB	@SEL1,@TXTJOY
+	   MOVB	@DES2,@TXTKBD
+	   JMP	DSPST0
+*	   Check 2
+DSPST5 LI	R0,>0100
+	   LI	R1,>000E
+	   BL	@CHKKEY
+	   JEQ	DSPST6
+*	   2 pressed	   
+	   SETO	@KEYBRD
+	   MOVB	@SEL2,@TXTKBD
+	   MOVB	@DES1,@TXTJOY
+	   JMP	DSPST0
+*	   Check F18A
+DSPST6 MOV	@F18A,R8
+	   JEQ	DSPST8
+*	   Check 3
+	   LI	R0,>0200
+	   LI	R1,>000E
+	   BL	@CHKKEY
+	   JEQ	DSPST7
+*	   3 pressed (F18A)	   
+	   LI	R1,STDPAL
+	   BL	@SETPAL
+	   LI	R0,>1E00			* Set number of displayable sprites to jumper setting
+	   BL   @VWTR				* Write reg >1E	   
+	   JMP	DSPST8
+*	   Check 4
+DSPST7 LI	R0,>0300
+	   LI	R1,>000E
+	   BL	@CHKKEY
+	   JEQ	DSPST8
+*	   4 pressed (F18A)
+	   LI	R1,ENHPAL
+	   BL	@SETPAL
+	   LI	R0,>1E1F			* Set number of displayable sprites to 32
+	   BL   @VWTR				* Write reg >1E	   
+	   JMP	DSPST8
+*	   Check fire button
+DSPST8 LI	R2,2
+	   BL	@WTFIRE
+	   MOV	R0,R0
+	   JEQ	DSPST4
+*	   Return
+	   BL	@MTESND				* Mute sound
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+STSTXT DATA 11,6,TXTSBW,10,0
+	   DATA 6,9,TXTJOY,10,0
+	   DATA 6,11,TXTKBD,10,0
+	   DATA 6,13,TXTSTD,17,1
+	   DATA 6,15,TXTENH,17,1
+	   DATA 6,18,TXTFTS,19,0
+SEL1   BYTE	>3E
+DES1   BYTE >31
+SEL2   BYTE	>3F
+DES2   BYTE >32
+*// DSPSTS
+
+********************************************************************************
+*
+* Demo
+*
+DEMO   MOV  R11,*R10+			* Push return address onto the stack
+	   BL	@MTESND				* Mute sound
+	   BL	@INIITM
+*	   Restart music
+	   SETO	@BANK5				* Select ROM bank
+	   LI	R1,PRELUD
+	   LI	R2,0
+	   BL	@stinit
+DEMO1  BL	@RAND
+	   MOV	R0,R1
+	   ANDI	R0,>000F
+	   MOV	R0,@SCRNX
+	   ANDI	R1,>00F0
+	   SRL	R1,4
+	   MOV	R1,@SCRNY
+	   BL	@DSPSCR
+	   CLR	@TICK 
+	   SETO	@BANK5				* Select ROM bank
+DEMO2  BL	@stplay				* Play music
+	   LWPI	WRKSP
+	   MOV	@songwp+14,R0		* Check if music is done
+	   JEQ	DEMO4
+*	   Check fire button
+	   LI	R2,2
+	   BL	@WTFIRE
+	   MOV	R0,R0
+	   JNE	DEMO4
+*	   Timer
+	   INC	@TICK
+	   MOV	@TICK,R0
+	   CI	R0,384
+	   JNE  DEMO2
+	   BL	@MTESND				* Mute sound
+	   JMP	DEMO1
+*	   Return
+DEMO4  DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+
+********************************************************************************
+*
+* Display screen frame
+*
+DSPFRM MOV  R11,*R10+			* Push return address onto the stack
+	   LI	R15,VDPWD
+*	   Clear pattern table
+	   LI	R0,PTRNTB+512
+	   BL	@VWAD
+	   CLR	R1
+	   LI	R2,>1600/4
+	   BL	@VSMW4
+*	   Clear color table
+	   LI	R0,COLRTB+512
+	   BL	@VWAD
+	   LI	R1,>F000			* White on black
+	   LI	R2,>1600/4
+	   BL	@VSMW4
+*	   Display meta tiles
+	   LI	R3,FRMMTL
+	   LI	R5,14
+DSPFR1 MOV	*R3+,R0
+	   MOV	*R3+,R1
+	   SETO	@BANK2				* All these meta tiles are in bank 2
+	   BL	@DSPMTL
+	   DEC	R5
+	   JNE	DSPFR1
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+FRMMTL DATA	>0200,MTL13	   
+	   DATA	>0C00,MTL13
+	   DATA	>02E0,MTL13	   
+	   DATA	>0CE0,MTL13
+	   DATA	>0220,MTL0F
+	   DATA	>1420,MTL0F
+	   DATA	>0230,MTL18
+	   DATA	>1430,MTL18	   
+	   DATA	>0278,MTL0F
+	   DATA	>1478,MTL0F
+	   DATA	>0288,MTL18
+	   DATA	>1488,MTL18
+	   DATA	>02D0,MTL0F
+	   DATA	>14D0,MTL0F
+*// DSPFRM
+
+********************************************************************************
+*
+* Display bitmap mode text
+*
+* The character set is only stored in VDP RAM, so this is a VDP to VDP copy.
+*
+* R0: Column
+* R1: Row 
+* R3: Address of string to display
+* R5: Number of characters to display
+*
+BMTXT  MOV  R11,*R10+			* Push return address onto the stack
+	   SLA	R0,3				* Convert row to offset
+	   SWPB	R1					* Convert column to offset
+	   SOC	R1,R0				* Add to row offset
+	   MOV	R0,R4				* R4: VDP destination
+BMTXT1 CLR	R0
+	   MOVB	*R3,@R0LB			* Get character
+	   AI	R0,CHZERO-48		* Offset to ASCII character code
+	   SLA	R0,3				* Multiply by 8 for pattern offset
+	   LI	R1,PATBUF			* CPU RAM buffer
+	   LI	R2,8				* Read 8 bytes
+	   BL	@VMBR
+	   MOV	R4,R0				* Get destination address
+	   LI	R1,PATBUF			* CPU RAM buffer
+	   LI	R2,8				* Write 8 bytes
+	   BL	@VMBW
+*	   Colors	   
+	   CLR	R0
+	   MOVB	*R3+,@R0LB			* Get character
+	   AI	R0,CHZERO-48		* Offset to ASCII character code
+	   SLA	R0,3				* Multiply by 8 for pattern offset
+	   AI	R0,COLRTB			* Add color table base
+	   LI	R1,PATBUF			* CPU RAM buffer
+	   LI	R2,8				* Read 8 bytes
+	   BL	@VMBR
+	   MOV	R4,R0				* Get destination address
+	   AI	R0,COLRTB			* Add color table base
+	   LI	R1,PATBUF			* CPU RAM buffer
+	   LI	R2,8				* Write 8 bytes
+	   BL	@VMBW
+*	   Next char
+	   AI	R4,8				* Next destination address
+	   DEC	R5
+	   JNE	BMTXT1
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*	   Pattern buffer
+PATBUF BSS	8
+*// BMTEXT
+
+********************************************************************************
+*
+* Display loading screen
+*
+DSPLSC MOV  R11,*R10+			* Push return address onto the stack
+*	   Display off
+	   LI   R0,>01A2			* Reg 1: 16K, display off, interrupt,
+	   BL   @VWTR				* size = 1, mag = 0.
+*	   Load patterns
+	   SETO	@BANK6				* Select ROM bank
+	   LI	R0,PTRNTB
+	   LI	R1,LSCRPT
+	   LI	R2,>1800
+	   BL	@VMBW
+*	   Load colors
+	   SETO	@BANK7				* Select ROM bank
+	   LI	R0,COLRTB
+	   LI	R1,LSCRCL
+	   LI	R2,>1800
+	   BL	@VMBW
+*	   Display on
+	   LI   R0,>01E2			* Reg 1: 16K, display on, interrupt,
+	   BL   @VWTR				* size = 1, mag = 0.
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// DSPLSC
+
+********************************************************************************
+*
+* Load VDP data
+*
+LOAD   MOV  R11,*R10+			* Push return address onto the stack
+*	   Load sticks and puff patterns
+	   SETO	@BANK4				* Select ROM bank
+	   LI	R0,SPRPTB+>400
+	   LI	R1,STIC10
+	   LI	R2,>400
+	   BL	@VMBW  
+*	   Load static character set (patterns)
+	   SETO	@BANK5				* Select ROM bank
+	   LI	R0,PTRNTB
+	   LI	R1,PAT0
+	   LI	R2,>200
+	   BL	@VMBW  
+*	   Load static character set (colors)
+	   LI	R0,COLRTB
+	   LI	R1,COL0
+	   LI	R2,>200
+	   BL	@VMBW  
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// LOAD
+
+*********************************************************************
+*
+* Wait for fire button
+*
+* R2: Number of frames to wait before returning
+*
+WTFIRE MOV  R11,*R10+			* Push return address onto the stack
+	   MOV	R2,R4
+*	   Check fire button
+WTFIR1 LI	R0,>0600			* Column
+	   LI	R1,>0006			* Row
+	   BL	@CHKKEY
+	   JNE	WTFIR3
+*	   Check fire key (Q)
+	   LI	R0,>0500			* Column
+	   LI	R1,>0012			* Row
+	   BL	@CHKKEY
+	   JNE	WTFIR3
+*	   Check if Quit is pressed
+	   CLR	R0
+	   LI	R1,>0006
+	   BL	@CHKKEY
+	   JEQ	WTFIR2				* Check =
+	   TB	4
+	   JEQ	WTFIR2				* Check Fctn
+	   JMP	QUIT	   
+*	   Repeat until counter runs out	   
+WTFIR2 DEC	R4
+	   JEQ	WTFIR4
+	   BL	@VSYNC
+	   JMP	WTFIR1
+WTFIR3 SETO	R0
+	   JMP	WTFIR5
+WTFIR4 CLR	R0
+*	   Return
+WTFIR5 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*	   Quit
+QUIT   ABS	@F18A
+	   JEQ	QUIT1
+	   LI	R1,STDPAL
+	   BL	@SETPAL
+QUIT1  LWPI	>83E0
+	   LIMI	2					
+	   BLWP @>0000
+*// WTFIRE
+
+*********************************************************************
+*
+* Check key
+*
+* R0: Column in MSB: >0000 - >0600
+* R1: Row (R12 Address): >0006 - >0014
+*
+* On return NEQ	means key is pressed
+*
+CHKKEY LI   R12,>0024	  		* CRU address of the column decoder 
+	   LDCR R0,3		   		* Select column
+	   MOV	R1,R12				* Get row
+	   TB	0					* Test it
+	   B	*R11
+*// CHKKEY
+
+*********************************************************************
+*
+* Add to score
+*
+* R0: Address of low-endian 6 byte digit sequence to add
+*
+* R0-R4 are changed
+*
+ADDSCR MOV  R11,*R10+			* Push return address onto the stack
+	   LI	R1,SCORE			* Address of score byte sequence 
+	   LI	R2,6
+	   CLR	R3
+	   CLR	R4					* Carry
+ADDSC1 MOVB	*R1,R3				* Read digit
+	   AB	*R0+,R3				* Add digit
+	   A	R4,R3				* Add old carry
+	   CI	R3,>0A00			* Check for new carry
+	   JLT	ADDSC2
+	   LI	R4,>0100			* Set carry
+	   AI	R3,->0A00		
+	   JMP	ADDSC3
+ADDSC2 CLR	R4					* Reset carry
+ADDSC3 MOVB	R3,*R1+				* Write back   
+	   DEC	R2
+	   JNE	ADDSC1
+*	   Display score
+	   LI	R0,33				* Screen offset
+	   LI	R1,SCORE
+	   BL	@DSPSCO
+*	   Check for, and display, high score
+	   BL	@CHKHGH
+*	   Return
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// ADDSCR
+
+*********************************************************************
+*
+* Check if score is larger than high score and display it if so
+*
+CHKHGH MOV  R11,*R10+			* Push return address onto the stack
+	   LI	R0,SCORE+5
+	   LI	R1,HSCORE+5
+	   LI	R2,6
+CHKHG1 CB	*R0,*R1				* Check digit
+	   JGT	NEWHGH
+	   JLT	CHKHGE
+	   DEC	R0
+	   DEC	R1
+	   DEC	R2
+	   JNE	CHKHG1
+	   JMP	CHKHGE
+NEWHGH LI	R0,SCORE			* New high score
+	   LI	R1,HSCORE
+	   MOV	R2,3
+CHKHG2 MOV	*R0+,*R1+			* Copy score to high score
+	   DEC	R2
+	   JNE	CHKHG2
+	   LI	R0,45
+	   LI	R1,HSCORE
+	   BL	@DSPSCO				* Display high score
+*	   Return
+CHKHGE DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// CHKHGH
+
+*********************************************************************
+*
+* Display score
+*
+* R0: Screen offset (characters) for displayed score 
+* R1: Address of score data structure
+*
+DSPSCO MOV  R11,*R10+			* Push return address onto the stack
+	   AI	R1,5				* Begin at the end
+	   LI	R4,DSPBUF			* Buffer for displayable characters
+	   LI	R2,6
+DSPSC4 MOVB	*R1,R3				* Copy score digit
+	   AI	R3,CHZERO*256		* Add offset for zero character
+	   MOVB	R3,*R4+				* Copy to display buffer
+	   DEC	R1
+	   DEC	R2
+	   JNE	DSPSC4
+*	   Display score
+	   AI	R0,NAMETB
+	   BL	@VWAD
+	   LI	R1,DSPBUF
+	   LI	R3,VDPWD
+	   MOVB *R1+,*R3			* Write byte to VDP RAM
+	   MOVB *R1+,*R3			* Write byte to VDP RAM
+	   MOVB *R1+,*R3			* Write byte to VDP RAM
+	   MOVB *R1+,*R3			* Write byte to VDP RAM
+	   MOVB *R1+,*R3			* Write byte to VDP RAM
+	   MOVB *R1+,*R3			* Write byte to VDP RAM
+*	   Return	   
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// DSPSCO
+
+*********************************************************************
+*
+* Display lives
+*
+DSPLIV MOV  R11,*R10+			* Push return address onto the stack
+	   MOV	@LIVES,R3
+	   JLT	DSPLI4	   
+	   CI	R3,100
+	   JLT	DSPLI1
+	   LI	R3,99
+*	   Tens
+DSPLI1 CLR	R2
+	   DIV	@DEC10,R2
+	   MOV	R2,R1				* Get quotient
+	   JNE	DSPLI2
+	   CLR	R1
+	   JMP	DSPLI3
+*	   Display tens
+DSPLI2 INC	R1					* Char zero is 1
+	   SWPB	R1
+DSPLI3 LI	R0,NAMETB+7
+	   BL	@VSBW
+*	   Ones
+	   MOV	R3,R1
+	   INC	R1
+	   SWPB	R1
+	   LI	R0,NAMETB+8
+	   BL	@VSBW	
+	   JMP	DSPLI5
+DSPLI4 CLR	R1
+	   LI	R0,NAMETB+7
+	   BL	@VSBW
+	   LI	R0,NAMETB+8
+	   BL	@VSBW
+*	   Return	   
+DSPLI5 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+DEC10  DATA 10
+*// DSPLIV
+
+*********************************************************************
+*
+* Reset mini map
+*
+CLRMM  MOV  R11,*R10+			* Push return address onto the stack
+	   SETO	@BANK5
+	   LI	R0,MMAP
+	   LI	R1,PAT26
+	   LI	R2,32
+CLRMM1 MOV	*R1+,*R0+
+	   DECT	R2
+	   JNE	CLRMM1
+*	   Display map
+	   BL	@DSPMM
+*	   Return	   
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// CLRMM
+
+*********************************************************************
+*
+* Update mini map
+*
+UPDMM  MOV  R11,*R10+			* Push return address onto the stack
+	   MOV	@SCRNX,R0
+	   LI	R1,MMAP
+	   CI	R0,8				* Check if we are in 2nd column of map
+	   JLT	UPDMM1
+	   AI	R1,16				* Next column
+	   AI	R0,-8				* Adjust X
+UPDMM1 A	@SCRNY,R1
+	   LI	R3,>8000			* Bit mask
+	   MOV	R0,R0
+	   JEQ	UPDMM2	
+	   SRL	R3,0
+UPDMM2 SOCB	R3,*R1
+*	   Display map
+	   BL	@DSPMM
+*	   Return	   
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// UPDMM
+
+*********************************************************************
+*
+* Display position on mini map
+*
+POSMM  MOV  R11,*R10+			* Push return address onto the stack
+	   MOV	@TICK,R0
+	   ANDI	R0,>001F
+	   JNE	POSMM3
+	   MOV	@SCRNX,R0
+	   LI	R1,CHMMAP*8+PTRNTB
+	   CI	R0,8				* Check if we are in 2nd column of map
+	   JLT	POSMM1
+	   AI	R1,16				* Next column
+	   AI	R0,-8				* Adjust X
+POSMM1 A	@SCRNY,R1
+	   LI	R3,>8000			* Bit mask
+	   MOV	R0,R0
+	   JEQ	POSMM2	
+	   SRL	R3,0				* Scroll bit into position
+*	   Update VDP map
+POSMM2 MOV	R1,R0
+	   BL	@VSBR				* Read VDP byte
+	   XOR	R3,R1				* Invert bit
+	   BL	@VSBW	   			* Write VDP byte
+*	   Return	   
+POSMM3 DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// POSMM
+
+*********************************************************************
+*
+* Display mini map
+*
+DSPMM  MOV  R11,*R10+			* Push return address onto the stack
+	   LI	R0,CHMMAP*8+PTRNTB
+	   LI	R1,MMAP
+	   LI	R2,32
+	   BL	@VMBW
+*	   Return	   
+	   DECT R10					* Pop return address off the stack
+	   MOV  *R10,R11
+	   B	*R11
+*// DSPMM
+	   	   
+********************************************************************************
+*
+* *** Low memory ***
+*
+********************************************************************************
+
+********************************************************************************
+*
+* Item map
+*
+* One 4 byte structure for each of the 256 screens = 1KB.
+* Each structure consists of y,x coordinates in pixels of the item (bytes),
+* followed by one word specifying the item number.
+* If the coordinates are zero no item has been assigned to the room.
+* If the item number is negative the item has been collected.
+*
+ITMMAP EQU	>2000	
+ITMMAE EQU	>2400
+
+********************************************************************************
+*
+* Current screen map
+*
+* 22 x 32 bytes = 704 bytes
+*
+CURMAP EQU	>2400
+
+********************************************************************************
+*
+* Mini map
+*
+* 32 bytes = 256 bits
+*
+MMAP  EQU	>2700
+
+***************************************************************
+	   EVEN
+	   DATA	>FFFF
+	   CEND

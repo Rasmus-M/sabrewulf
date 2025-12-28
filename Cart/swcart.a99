@@ -1,0 +1,67 @@
+*********************************************************************
+*
+* Sabre Wulf
+* For the TI-99/4A home computer
+*
+* Rasmus Moustgaard <rasmus.moustgaard@gmail.com>
+*
+* Cartridge version 1.0.1, 24 October 2014
+* Cartridge Version 1.0.2, 26 October 2014: Fixed problem with man running through edge of screen in fast mode
+* Cartridge Version 1.0.3, 27 October 2014: Fixed similar issue as above but in the vertical direction
+* Cartridge Version 1.0.4, 28 October 2014: Palette keys 3 and 4 should not be checked on non-F18A console, one letter missing from amulet text
+* Cartridge Version 1.0.5, 30 October 2014: Fixed stack overflow after playing several games
+* Cartridge Version 1.1, 02 November 2014: Pause key, display percentage completed, call flicker routine when man dies
+* Cartridge version 1.2, 11 November 2014:
+* - The man moves slower when the sword is drawn
+* - After taking the red, blue or purple orchid, you cannot use your sword while the orchid lasts
+* - After taking the blue or purple orchid you're immune to enemy collision
+* - When taking the yellow orchid all enemies disappear
+* - You have one more life after the counter reaches zero
+* - Slightly slower appearance of enemies
+* - Man is blinking when orchid condition runs out
+* - Fire never appears until you have stayed on a screen for a while
+* - Natives only appear around huts
+* - Somewhat improved movement of wolf/Wulf
+* - Amulet pieces can no longer be located in unreachable areas
+* - Improved ending screen
+* Cartridge version 1.2.1, 13 November 2014: Minor adjustments
+* Cartridge version 1.3, 19 November 2014:
+* - Changed VSYNC from VDP status polling to CRU polling
+* - Amulet will never appear in the first room
+* - Added a small tune when died
+* - Mini map
+* - Key A to view collected amulet pieces
+* - Choosing enhanced colors on F18A will also set max sprites per line
+* - Demo shows screens from game after music played once
+* - Improved loading screen graphics
+* Cartridge version 1.3.1, 23 November 2014: Minor bug fixes
+*
+*********************************************************************
+	   IDT	'SABREWLF'
+
+**
+* Assemble options
+*
+MORTAL EQU	1					* Man can die
+SEEEND EQU	0					* See ending
+RFLICK EQU	1					* Reverse flicker routine
+NLIVES EQU	4					* Number of lives
+
+BANK0  EQU	>600E	   
+	   COPY	"BANK0.A99"			* Code >6100- -> RAM >A000->BEB4
+BANK1  EQU	>600C
+	   COPY	"BANK1.A99"			* COde and data >6100- -> RAM >C000->CC6E
+BANK2  EQU	>600A
+	   COPY	"BANK2.A99"			* Meta tiles >00->1D - >7f66
+BANK3  EQU	>6008
+	   COPY	"BANK3.A99"			* Meta tiles >1E->27, Screens 3902 bytes. Ends >7F4E
+BANK4  EQU	>6006
+	   COPY	"BANK4.A99"			* Screen map 512 bytes, Sabreman sprites, Sticks and puffs,
+*								* Amulet, Orchids, Collectable items, Underwurlde logo. Ends >7BA2
+BANK5  EQU	>6004
+	   COPY	"BANK5.A99"			* Enemy sprites, Character set (1K), Prelude music. Ends >7E7A
+BANK6  EQU	>6002
+	   COPY	"BANK6.A99"			* Loading screen patterns (6K). Ends >7900
+BANK7  EQU	>6000
+	   COPY	"BANK7.A99"			* Cartridge ROM to RAM loader, loading screeen colors (6K). Ends >7A00
+	   END
