@@ -1,151 +1,295 @@
-ITBOX  EQU	0
-ITWATR EQU	1
-ITSWRD EQU	2
-ITDIAL EQU	3
-ITRING EQU	4
-ITCASH EQU	5
-ITLOCK EQU	6
-ITGEM  EQU	7
-ITCHST EQU	8
-ITCHAL EQU	9
-ITTI   EQU	10
-ITLIFE EQU	11
-ITAMU1 EQU	12
-ITAMU2 EQU	13
-ITAMU3 EQU	14
-ITAMU4 EQU	15
+itbox:
+       equ  0
+itwatr:
+       equ  1
+itswrd:
+       equ  2
+itdial:
+       equ  3
+itring:
+       equ  4
+itcash:
+       equ  5
+itlock:
+       equ  6
+itgem:
+       equ  7
+itchst:
+       equ  8
+itchal:
+       equ  9
+itti:
+       equ  10
+itlife:
+       equ  11
+itamu1:
+       equ  12
+itamu2:
+       equ  13
+itamu3:
+       equ  14
+itamu4:
+       equ  15
 
 ****************************************
-* Colorset Definitions                  
+* Colorset Definitions
 ****************************************
-ICOL0  DATA >3131,>3131,>2121,>2121    ;
-ICOL1  DATA >F131,>3131,>2121,>21C1    ;
-ICOL2  DATA >21C1,>C1C1,>C1C1,>F1F1    ;
-ICOL3  DATA >C1C1,>C1C1,>C1C1,>C1C1    ;
-ICOL4  DATA >F1F1,>F1F1,>E1E1,>E1E1    ;
-ICOL5  DATA >E1E1,>E1E1,>E1E1,>E1E1    ;
-ICOL6  DATA >E1E1,>E1E1,>E1E1,>E171    ;
-ICOL7  DATA >E1E1,>E1E1,>E1E1,>7171    ;
-ICOL8  DATA >F1F1,>F1F1,>F1F1,>F1E1    ;
-ICOL9  DATA >E1E1,>E1F1,>E1E1,>E151    ;
-ICOL10 DATA >5141,>4141,>4141,>4141    ;
-ICOL11 DATA >4141,>F1F1,>F1F1,>F1F1    ;
-ICOL12 DATA >F151,>51E1,>5151,>5151    ;
-ICOL13 DATA >F151,>5151,>4141,>5141    ;
-ICOL14 DATA >4141,>4151,>41E1,>D1D1    ;
-ICOL15 DATA >4151,>5141,>D1D1,>D1F1    ;
-ICOL16 DATA >9181,>8181,>9181,>8161    ;
-ICOL17 DATA >F1F1,>E1B1,>B1B1,>B1B1    ;
-ICOL18 DATA >F1B1,>B1F1,>B1B1,>B1A1    ;
-ICOL19 DATA >A1A1,>A1A1,>A1A1,>A1A1    ;
-ICOL20 DATA >7171,>71F1,>E1E1,>E1E1    ;
-ICOL21 DATA >7171,>71F1,>7171,>7171    ;
-ICOL22 DATA >E1E1,>E1E1,>E1E1,>E171    ;
-ICOL23 DATA >7171,>7171,>7171,>7171    ;
-ICOL24 DATA >A1A1,>A1A1,>A1F1,>A1A1    ;
-ICOL25 DATA >A1A1,>A1A1,>A1A1,>A1A1    ;
-ICOL26 DATA >B1F1,>B1B1,>B1B1,>A1A1    ;
-ICOL27 DATA >A1A1,>A1A1,>A1A1,>A1A1    ;
-ICOL28 DATA >F131,>3131,>31F1,>3131    ;
-ICOL29 DATA >3131,>3131,>2121,>2121    ;
-ICOL30 DATA >2121,>2121,>2121,>2121    ;
-ICOL31 DATA >C1C1,>C131,>C1C1,>C1C1    ;
-ICOL32 DATA >F1F1,>6181,>6181,>6181    ;
-ICOL33 DATA >F161,>8161,>6181,>6181    ;
-ICOL34 DATA >9191,>9191,>9191,>91F1    ;
-ICOL35 DATA >6181,>6161,>8161,>81F1    ;
-ICOL36 DATA >B1F1,>B1B1,>B1F1,>B1B1    ;
-ICOL37 DATA >A1A1,>A1A1,>F1A1,>A1A1    ;
-ICOL38 DATA >B1B1,>B1B1,>B1B1,>B1A1    ;
-ICOL39 DATA >A1A1,>A1A1,>A1A1,>A1A1    ;
-ICOL40 DATA >F191,>9191,>9181,>8181    ;
-ICOL41 DATA >F1F1,>9191,>9191,>8181    ;
-ICOL42 DATA >8181,>6161,>61F1,>F1F1    ;
-ICOL43 DATA >8181,>8181,>6161,>6161    ;
-ICOL44 DATA >D1D1,>D1D1,>D1D1,>D1D1    ;
-ICOL45 DATA >6161,>6161,>6161,>6161    ;
-ICOL46 DATA >D1D1,>D1D1,>D1D1,>D1D1    ;
-ICOL47 DATA >6161,>6161,>61D1,>D1D1    ;
-ICOL48 DATA >1111,>1111,>7171,>7171    ;
-ICOL49 DATA >F1F1,>F1F1,>717F,>7111    ;
-ICOL50 DATA >7171,>7171,>7171,>7171    ;
-ICOL51 DATA >E151,>5151,>5151,>717F    ;
-ICOL52 DATA >F1F1,>7171,>7171,>11E1    ;
-ICOL53 DATA >1111,>7171,>7171,>7171    ;
-ICOL54 DATA >5F51,>5151,>577F,>7F7F    ;
-ICOL55 DATA >7171,>7171,>7171,>7171    ;
-ICOL56 DATA >7171,>7171,>7171,>7171    ;
-ICOL57 DATA >7171,>7171,>5151,>4141    ;
-ICOL58 DATA >7171,>7171,>7171,>1111    ;
-ICOL59 DATA >4141,>4111,>7F7F,>1111    ;
-ICOL60 DATA >7171,>7171,>5751,>5141    ;
-ICOL61 DATA >7171,>7171,>7171,>7171    ;
-ICOL62 DATA >4111,>1171,>7171,>7111    ;
-ICOL63 DATA >7171,>7171,>7F71,>1111    ;
+icol0:
+       data >3131,>3131,>2121,>2121    ;
+icol1:
+       data >f131,>3131,>2121,>21c1    ;
+icol2:
+       data >21c1,>c1c1,>c1c1,>f1f1    ;
+icol3:
+       data >c1c1,>c1c1,>c1c1,>c1c1    ;
+icol4:
+       data >f1f1,>f1f1,>e1e1,>e1e1    ;
+icol5:
+       data >e1e1,>e1e1,>e1e1,>e1e1    ;
+icol6:
+       data >e1e1,>e1e1,>e1e1,>e171    ;
+icol7:
+       data >e1e1,>e1e1,>e1e1,>7171    ;
+icol8:
+       data >f1f1,>f1f1,>f1f1,>f1e1    ;
+icol9:
+       data >e1e1,>e1f1,>e1e1,>e151    ;
+icol10:
+       data >5141,>4141,>4141,>4141    ;
+icol11:
+       data >4141,>f1f1,>f1f1,>f1f1    ;
+icol12:
+       data >f151,>51e1,>5151,>5151    ;
+icol13:
+       data >f151,>5151,>4141,>5141    ;
+icol14:
+       data >4141,>4151,>41e1,>d1d1    ;
+icol15:
+       data >4151,>5141,>d1d1,>d1f1    ;
+icol16:
+       data >9181,>8181,>9181,>8161    ;
+icol17:
+       data >f1f1,>e1b1,>b1b1,>b1b1    ;
+icol18:
+       data >f1b1,>b1f1,>b1b1,>b1a1    ;
+icol19:
+       data >a1a1,>a1a1,>a1a1,>a1a1    ;
+icol20:
+       data >7171,>71f1,>e1e1,>e1e1    ;
+icol21:
+       data >7171,>71f1,>7171,>7171    ;
+icol22:
+       data >e1e1,>e1e1,>e1e1,>e171    ;
+icol23:
+       data >7171,>7171,>7171,>7171    ;
+icol24:
+       data >a1a1,>a1a1,>a1f1,>a1a1    ;
+icol25:
+       data >a1a1,>a1a1,>a1a1,>a1a1    ;
+icol26:
+       data >b1f1,>b1b1,>b1b1,>a1a1    ;
+icol27:
+       data >a1a1,>a1a1,>a1a1,>a1a1    ;
+icol28:
+       data >f131,>3131,>31f1,>3131    ;
+icol29:
+       data >3131,>3131,>2121,>2121    ;
+icol30:
+       data >2121,>2121,>2121,>2121    ;
+icol31:
+       data >c1c1,>c131,>c1c1,>c1c1    ;
+icol32:
+       data >f1f1,>6181,>6181,>6181    ;
+icol33:
+       data >f161,>8161,>6181,>6181    ;
+icol34:
+       data >9191,>9191,>9191,>91f1    ;
+icol35:
+       data >6181,>6161,>8161,>81f1    ;
+icol36:
+       data >b1f1,>b1b1,>b1f1,>b1b1    ;
+icol37:
+       data >a1a1,>a1a1,>f1a1,>a1a1    ;
+icol38:
+       data >b1b1,>b1b1,>b1b1,>b1a1    ;
+icol39:
+       data >a1a1,>a1a1,>a1a1,>a1a1    ;
+icol40:
+       data >f191,>9191,>9181,>8181    ;
+icol41:
+       data >f1f1,>9191,>9191,>8181    ;
+icol42:
+       data >8181,>6161,>61f1,>f1f1    ;
+icol43:
+       data >8181,>8181,>6161,>6161    ;
+icol44:
+       data >d1d1,>d1d1,>d1d1,>d1d1    ;
+icol45:
+       data >6161,>6161,>6161,>6161    ;
+icol46:
+       data >d1d1,>d1d1,>d1d1,>d1d1    ;
+icol47:
+       data >6161,>6161,>61d1,>d1d1    ;
+icol48:
+       data >1111,>1111,>7171,>7171    ;
+icol49:
+       data >f1f1,>f1f1,>717f,>7111    ;
+icol50:
+       data >7171,>7171,>7171,>7171    ;
+icol51:
+       data >e151,>5151,>5151,>717f    ;
+icol52:
+       data >f1f1,>7171,>7171,>11e1    ;
+icol53:
+       data >1111,>7171,>7171,>7171    ;
+icol54:
+       data >5f51,>5151,>577f,>7f7f    ;
+icol55:
+       data >7171,>7171,>7171,>7171    ;
+icol56:
+       data >7171,>7171,>7171,>7171    ;
+icol57:
+       data >7171,>7171,>5151,>4141    ;
+icol58:
+       data >7171,>7171,>7171,>1111    ;
+icol59:
+       data >4141,>4111,>7f7f,>1111    ;
+icol60:
+       data >7171,>7171,>5751,>5141    ;
+icol61:
+       data >7171,>7171,>7171,>7171    ;
+icol62:
+       data >4111,>1171,>7171,>7111    ;
+icol63:
+       data >7171,>7171,>7f71,>1111    ;
 ****************************************
-* Character Patterns                    
+* Character Patterns
 ****************************************
-IPAT0  DATA >070E,>1D3B,>77EF,>9FC7    ;
-IPAT1  DATA >00C0,>F0FC,>EFDD,>BB77    ;
-IPAT2  DATA >DA5C,>FDDD,>0F0D,>0000    ;
-IPAT3  DATA >EEDD,>3AA8,>A8D0,>E0C0    ;
-IPAT4  DATA >0000,>071E,>3F7F,>7FFF    ;
-IPAT5  DATA >0CD2,>B27C,>B8D6,>EEEF    ;
-IPAT6  DATA >FFFF,>FF7F,>7F3F,>1F07    ;
-IPAT7  DATA >F7F7,>F7FE,>F6EE,>BCB0    ;
-IPAT8  DATA >0000,>0000,>0000,>0003    ;
-IPAT9  DATA >0102,>0418,>3870,>E0C0    ;
-IPAT10 DATA >072F,>371A,>2C76,>E0C0    ;
-IPAT11 DATA >8080,>0000,>0000,>0000    ;
-IPAT12 DATA >0013,>2F10,>1335,>363B    ;
-IPAT13 DATA >0098,>EC76,>36D6,>E6DC    ;
-IPAT14 DATA >3B5E,>613F,>1F00,>6363    ;
-IPAT15 DATA >BA72,>E3C3,>1030,>3000    ;
-IPAT16 DATA >061B,>3B77,>679E,>FE70    ;
-IPAT17 DATA >0078,>7C0E,>0607,>0303    ;
-IPAT18 DATA >0060,>6060,>303C,>1F07    ;
-IPAT19 DATA >0307,>060E,>1C78,>F0C0    ;
-IPAT20 DATA >0203,>0100,>0F1D,>1E36    ;
-IPAT21 DATA >5070,>EF00,>FCBE,>0EBE    ;
-IPAT22 DATA >3637,>3737,>3536,>7F70    ;
-IPAT23 DATA >BE1E,>AEAE,>AE1E,>BFFF    ;
-IPAT24 DATA >0308,>0807,>040E,>1F11    ;
-IPAT25 DATA >8C72,>0071,>6A0A,>121A    ;
-IPAT26 DATA >6EDB,>D1DB,>6E11,>1F0E    ;
-IPAT27 DATA >6969,>6569,>CA12,>1418    ;
-IPAT28 DATA >1737,>7BFB,>3C6B,>F7F7    ;
-IPAT29 DATA >E8E8,>DAD5,>2BDD,>F191    ;
-IPAT30 DATA >F7F5,>CA37,>F058,>2017    ;
-IPAT31 DATA >51B1,>EDC3,>2122,>18F8    ;
-IPAT32 DATA >0000,>0304,>1F43,>7DFE    ;
-IPAT33 DATA >00F8,>9CEE,>77BF,>D3CB    ;
-IPAT34 DATA >81FF,>DBDB,>C3FF,>FF00    ;
-IPAT35 DATA >2B67,>3F7E,>7870,>C000    ;
-IPAT36 DATA >0738,>4040,>7837,>3319    ;
-IPAT37 DATA >E01C,>0206,>1EFC,>FCF8    ;
-IPAT38 DATA >0D06,>0201,>010D,>1B0F    ;
-IPAT39 DATA >F0E0,>C080,>80B0,>98F0    ;
-IPAT40 DATA >0F0F,>0F0F,>0F0E,>FE7F    ;
-IPAT41 DATA >0030,>3087,>B733,>736F    ;
-IPAT42 DATA >3F3F,>0B01,>0000,>0000    ;
-IPAT43 DATA >6F07,>8EFC,>F8F8,>7030    ;
-IPAT44 DATA >0102,>0202,>0E1C,>191B    ;
-IPAT45 DATA >8040,>C0C0,>F0F8,>F8F8    ;
-IPAT46 DATA >1D1E,>1A02,>0202,>0E09    ;
-IPAT47 DATA >F8D8,>D8C0,>C0C0,>F0F0    ;
-IPAT48 DATA >0000,>0000,>030F,>0C18    ;
-IPAT49 DATA >0102,>0201,>F1FF,>0F00    ;
-IPAT50 DATA >1819,>1818,>1831,>3367    ;
-IPAT51 DATA >E078,>372F,>1FF9,>F9FF    ;
-IPAT52 DATA >8040,>5FBF,>F0E0,>003F    ;
-IPAT53 DATA >0000,>E0F8,>1C0C,>0C8C    ;
-IPAT54 DATA >FFFE,>FCF2,>F0FF,>FFFF    ;
-IPAT55 DATA >CC0C,>0C0C,>0C8C,>36E3    ;
-IPAT56 DATA >3AD8,>DFCC,>C8C8,>C0C0    ;
-IPAT57 DATA >BF3A,>F9CB,>878F,>3FB7    ;
-IPAT58 DATA >C0C0,>6070,>3F0F,>0000    ;
-IPAT59 DATA >E664,>1800,>FFFF,>0000    ;
-IPAT60 DATA >BF4F,>F3FD,>30FE,>DE9A    ;
-IPAT61 DATA >E3F3,>F3FB,>CBC3,>E363    ;
-IPAT62 DATA >1200,>0007,>EFFC,>3800    ;
-IPAT63 DATA >2303,>03F3,>FF0E,>0000    ;
+ipat0:
+       data >070e,>1d3b,>77ef,>9fc7    ;
+ipat1:
+       data >00c0,>f0fc,>efdd,>bb77    ;
+ipat2:
+       data >da5c,>fddd,>0f0d,>0000    ;
+ipat3:
+       data >eedd,>3aa8,>a8d0,>e0c0    ;
+ipat4:
+       data >0000,>071e,>3f7f,>7fff    ;
+ipat5:
+       data >0cd2,>b27c,>b8d6,>eeef    ;
+ipat6:
+       data >ffff,>ff7f,>7f3f,>1f07    ;
+ipat7:
+       data >f7f7,>f7fe,>f6ee,>bcb0    ;
+ipat8:
+       data >0000,>0000,>0000,>0003    ;
+ipat9:
+       data >0102,>0418,>3870,>e0c0    ;
+ipat10:
+       data >072f,>371a,>2c76,>e0c0    ;
+ipat11:
+       data >8080,>0000,>0000,>0000    ;
+ipat12:
+       data >0013,>2f10,>1335,>363b    ;
+ipat13:
+       data >0098,>ec76,>36d6,>e6dc    ;
+ipat14:
+       data >3b5e,>613f,>1f00,>6363    ;
+ipat15:
+       data >ba72,>e3c3,>1030,>3000    ;
+ipat16:
+       data >061b,>3b77,>679e,>fe70    ;
+ipat17:
+       data >0078,>7c0e,>0607,>0303    ;
+ipat18:
+       data >0060,>6060,>303c,>1f07    ;
+ipat19:
+       data >0307,>060e,>1c78,>f0c0    ;
+ipat20:
+       data >0203,>0100,>0f1d,>1e36    ;
+ipat21:
+       data >5070,>ef00,>fcbe,>0ebe    ;
+ipat22:
+       data >3637,>3737,>3536,>7f70    ;
+ipat23:
+       data >be1e,>aeae,>ae1e,>bfff    ;
+ipat24:
+       data >0308,>0807,>040e,>1f11    ;
+ipat25:
+       data >8c72,>0071,>6a0a,>121a    ;
+ipat26:
+       data >6edb,>d1db,>6e11,>1f0e    ;
+ipat27:
+       data >6969,>6569,>ca12,>1418    ;
+ipat28:
+       data >1737,>7bfb,>3c6b,>f7f7    ;
+ipat29:
+       data >e8e8,>dad5,>2bdd,>f191    ;
+ipat30:
+       data >f7f5,>ca37,>f058,>2017    ;
+ipat31:
+       data >51b1,>edc3,>2122,>18f8    ;
+ipat32:
+       data >0000,>0304,>1f43,>7dfe    ;
+ipat33:
+       data >00f8,>9cee,>77bf,>d3cb    ;
+ipat34:
+       data >81ff,>dbdb,>c3ff,>ff00    ;
+ipat35:
+       data >2b67,>3f7e,>7870,>c000    ;
+ipat36:
+       data >0738,>4040,>7837,>3319    ;
+ipat37:
+       data >e01c,>0206,>1efc,>fcf8    ;
+ipat38:
+       data >0d06,>0201,>010d,>1b0f    ;
+ipat39:
+       data >f0e0,>c080,>80b0,>98f0    ;
+ipat40:
+       data >0f0f,>0f0f,>0f0e,>fe7f    ;
+ipat41:
+       data >0030,>3087,>b733,>736f    ;
+ipat42:
+       data >3f3f,>0b01,>0000,>0000    ;
+ipat43:
+       data >6f07,>8efc,>f8f8,>7030    ;
+ipat44:
+       data >0102,>0202,>0e1c,>191b    ;
+ipat45:
+       data >8040,>c0c0,>f0f8,>f8f8    ;
+ipat46:
+       data >1d1e,>1a02,>0202,>0e09    ;
+ipat47:
+       data >f8d8,>d8c0,>c0c0,>f0f0    ;
+ipat48:
+       data >0000,>0000,>030f,>0c18    ;
+ipat49:
+       data >0102,>0201,>f1ff,>0f00    ;
+ipat50:
+       data >1819,>1818,>1831,>3367    ;
+ipat51:
+       data >e078,>372f,>1ff9,>f9ff    ;
+ipat52:
+       data >8040,>5fbf,>f0e0,>003f    ;
+ipat53:
+       data >0000,>e0f8,>1c0c,>0c8c    ;
+ipat54:
+       data >fffe,>fcf2,>f0ff,>ffff    ;
+ipat55:
+       data >cc0c,>0c0c,>0c8c,>36e3    ;
+ipat56:
+       data >3ad8,>dfcc,>c8c8,>c0c0    ;
+ipat57:
+       data >bf3a,>f9cb,>878f,>3fb7    ;
+ipat58:
+       data >c0c0,>6070,>3f0f,>0000    ;
+ipat59:
+       data >e664,>1800,>ffff,>0000    ;
+ipat60:
+       data >bf4f,>f3fd,>30fe,>de9a    ;
+ipat61:
+       data >e3f3,>f3fb,>cbc3,>e363    ;
+ipat62:
+       data >1200,>0007,>effc,>3800    ;
+ipat63:
+       data >2303,>03f3,>ff0e,>0000    ;

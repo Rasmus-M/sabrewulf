@@ -1,484 +1,596 @@
 ********************************************************************************
-*
+* 
 * Enemy sprite patterns
-*
+* 
 * First word is number of enemies, followed by a list of enemy definitions
 * Each enemy consists of a pointer to the pattern
 * followed by the original width and height of the sprite.
-*
-EDPAT  EQU	0						* Pattern pointer
-EDHGT  EQU	2						* Original height
-EDWDT  EQU	3						* Original width
-EDDY   EQU	4						* Initial Y movement direction
-EDDX   EQU	5						* Initial X movement direction
-EDTYPE EQU	6						* Enemy type
-EDSIZE EQU	8						* Structure size
+* 
+edpat:
+       equ  0                                  ; Pattern pointer
+edhgt:
+       equ  2                                  ; Original height
+edwdt:
+       equ  3                                  ; Original width
+eddy:
+       equ  4                                  ; Initial Y movement direction
+eddx:
+       equ  5                                  ; Initial X movement direction
+edtype:
+       equ  6                                  ; Enemy type
+edsize:
+       equ  8                                  ; Structure size
 
-ETBAT  EQU	0
-ETINSE EQU	1
-ETMANT EQU	2
-ETSPID EQU	3
-ETEARW EQU	4
-ETFROG EQU	5
-ETLIZA EQU	6
-ETSNAK EQU	7
-ETMONK EQU	8
-ETPARR EQU	9
-ETZULU EQU	10
-ETFIRE EQU	11
-ETSCOR EQU	12
-ETBOAR EQU	13
-ETRHIN EQU	14
-ETWOLF EQU	15
-ETGUAR EQU	16
+etbat:
+       equ  0
+etinse:
+       equ  1
+etmant:
+       equ  2
+etspid:
+       equ  3
+etearw:
+       equ  4
+etfrog:
+       equ  5
+etliza:
+       equ  6
+etsnak:
+       equ  7
+etmonk:
+       equ  8
+etparr:
+       equ  9
+etzulu:
+       equ  10
+etfire:
+       equ  11
+etscor:
+       equ  12
+etboar:
+       equ  13
+etrhin:
+       equ  14
+etwolf:
+       equ  15
+etguar:
+       equ  16
 
-*	   16x16
-EP1616 DATA	3						* Number of enemies
-*	   Bat
-	   DATA	BAT1					* Pattern pointer
-	   BYTE 16,16,1,1 				* Height, width, dy, dx
-	   DATA ETBAT
-*	   Insect
-	   DATA	INSEC1
-	   BYTE 16,16,1,-1
-	   DATA	ETINSE
-*	   Mantise
-	   DATA	MANTI1
-	   BYTE 16,16,-1,1
-	   DATA	ETMANT
-*	   32x16
-EP3216 DATA 5
-*	   Spider
-	   DATA	SPID10
-	   BYTE 16,24,-1,-1
-	   DATA	ETSPID
-*	   Earwig
-	   DATA	EARW10
-	   BYTE 16,24,1,1
-	   DATA	ETEARW
-*	   Frog
-	   DATA	FROG10
-	   BYTE 12,24,1,-1
-	   DATA	ETFROG
-*	   Lizard
-	   DATA	LIZA10
-	   BYTE 13,24,-1,1
-	   DATA	ETLIZA
-*	   Snake
-	   DATA	SNAK10
-	   BYTE 13,24,-1,-1
-	   DATA	ETSNAK
-*	   16x32
-EP1632 DATA	4
-*	   Monkey
-	   DATA MONK10
-	   BYTE 20,16,1,1
-	   DATA	ETMONK
-*	   Parrot
-	   DATA	PARR10
-	   BYTE 19,16,1,-1
-	   DATA	ETPARR
-*	   Zulu
-	   DATA	ZULU10
-	   BYTE 22,16,-1,1
-	   DATA	ETZULU
-*	   Fire
-	   DATA	FIRE20
-	   BYTE 20,16,-1,-1
-	   DATA	ETFIRE
-*	   32x32
-EP3232 DATA 3
-*	   Scorpion
-	   DATA	SCOR10
-	   BYTE 21,24,-1,-1
-	   DATA	ETSCOR
-*	   Wild boar
-	   DATA	BOAR10
-	   BYTE 18,32,0,1
-	   DATA	ETBOAR
-*	   Rhino
-	   DATA	RHIN10
-	   BYTE 19,32,0,-1
-	   DATA	ETRHIN
-EPWOLF DATA	1
-*	   Wolf/wulf
-	   DATA	WOLF10
-	   BYTE 23,32,0,1
-	   DATA	ETWOLF
-*	   32x32
-EPGUAR DATA 1
-*	   Guardian
-	   DATA	GUAR10
-	   BYTE 32,32,0,0
-	   DATA	ETGUAR
-	   
+* 16x16
+ep1616:
+       data 3                                  ; Number of enemies
+* Bat
+       data bat1                               ; Pattern pointer
+       byte 16,16,1,1                          ; Height, width, dy, dx
+       data etbat
+* Insect
+       data insec1
+       byte 16,16,1,-1
+       data etinse
+* Mantise
+       data manti1
+       byte 16,16,-1,1
+       data etmant
+* 32x16
+ep3216:
+       data 5
+* Spider
+       data spid10
+       byte 16,24,-1,-1
+       data etspid
+* Earwig
+       data earw10
+       byte 16,24,1,1
+       data etearw
+* Frog
+       data frog10
+       byte 12,24,1,-1
+       data etfrog
+* Lizard
+       data liza10
+       byte 13,24,-1,1
+       data etliza
+* Snake
+       data snak10
+       byte 13,24,-1,-1
+       data etsnak
+* 16x32
+ep1632:
+       data 4
+* Monkey
+       data monk10
+       byte 20,16,1,1
+       data etmonk
+* Parrot
+       data parr10
+       byte 19,16,1,-1
+       data etparr
+* Zulu
+       data zulu10
+       byte 22,16,-1,1
+       data etzulu
+* Fire
+       data fire20
+       byte 20,16,-1,-1
+       data etfire
+* 32x32
+ep3232:
+       data 3
+* Scorpion
+       data scor10
+       byte 21,24,-1,-1
+       data etscor
+* Wild boar
+       data boar10
+       byte 18,32,0,1
+       data etboar
+* Rhino
+       data rhin10
+       byte 19,32,0,-1
+       data etrhin
+epwolf:
+       data 1
+* Wolf/wulf
+       data wolf10
+       byte 23,32,0,1
+       data etwolf
+* 32x32
+epguar:
+       data 1
+* Guardian
+       data guar10
+       byte 32,32,0,0
+       data etguar
+
 ********************************************************************************
-*
+* 
 * 16x16 patterns
-*
-*	   Bat
-BAT1   DATA >0000,>0031,>1D77,>2F1F	* Color 15
-	   DATA >372D,>6E68,>F0F0,>C080
-	   DATA >1F7E,>FCC0,>3EF0,>7080
-	   DATA >F0F8,>FCE6,>6230,>1000
-BAT2   DATA >0000,>001D,>772F,>1F0F	* Color 15
-	   DATA >1B1D,>1E0E,>0F07,>0100
-	   DATA >0000,>70FC,>FE9F,>E0F8
-	   DATA >FCE6,>6230,>1000,>8000
-*	   Insect
-INSEC1 DATA >0000,>0071,>BA75,>0B77	* Color 15
-	   DATA >97A3,>A391,>4844,>2202
-	   DATA >0F31,>C106,>18E0,>00E0
-	   DATA >F8CC,>E4F2,>FA4E,>3C0C
-INSEC2 DATA >0000,>0070,>BB74,>0A77	* Color 15
-	   DATA >97A3,>A190,>4824,>2210
-	   DATA >0000,>0000,>0000,>C030
-	   DATA >0884,>E6FE,>F97F,>0F03
-*	   Mantis or grasshopper
-MANTI1 DATA >0000,>384E,>4FF3,>DDBE	* Color 15
-	   DATA >3017,>140A,>0B06,>1D00
-	   DATA >0000,>0000,>80E0,>E0F0
-	   DATA >789C,>EE1E,>3F9F,>C000
-MANTI2 DATA >384E,>4FFF,>E3DC,>3F31	* Color 15
-	   DATA >3316,>1309,>0402,>0200
-	   DATA >0000,>80E0,>E0F0,>783C
-	   DATA >DE7E,>3F9F,>8040,>2020
+* 
+* Bat
+bat1:
+       data >0000,>0031,>1d77,>2f1f            ; Color 15
+       data >372d,>6e68,>f0f0,>c080
+       data >1f7e,>fcc0,>3ef0,>7080
+       data >f0f8,>fce6,>6230,>1000
+bat2:
+       data >0000,>001d,>772f,>1f0f            ; Color 15
+       data >1b1d,>1e0e,>0f07,>0100
+       data >0000,>70fc,>fe9f,>e0f8
+       data >fce6,>6230,>1000,>8000
+* Insect
+insec1:
+       data >0000,>0071,>ba75,>0b77            ; Color 15
+       data >97a3,>a391,>4844,>2202
+       data >0f31,>c106,>18e0,>00e0
+       data >f8cc,>e4f2,>fa4e,>3c0c
+insec2:
+       data >0000,>0070,>bb74,>0a77            ; Color 15
+       data >97a3,>a190,>4824,>2210
+       data >0000,>0000,>0000,>c030
+       data >0884,>e6fe,>f97f,>0f03
+* Mantis or grasshopper
+manti1:
+       data >0000,>384e,>4ff3,>ddbe            ; Color 15
+       data >3017,>140a,>0b06,>1d00
+       data >0000,>0000,>80e0,>e0f0
+       data >789c,>ee1e,>3f9f,>c000
+manti2:
+       data >384e,>4fff,>e3dc,>3f31            ; Color 15
+       data >3316,>1309,>0402,>0200
+       data >0000,>80e0,>e0f0,>783c
+       data >de7e,>3f9f,>8040,>2020
 
 ********************************************************************************
-*
+* 
 * 32x16 patterns
 * 
 * Missing: rat
-*
-*	   Spider
-SPID10 DATA >0000,>0000,>0100,>070F	* Color 15
-	   DATA >0003,>0606,>0707,>0300
-	   DATA >0626,>76D9,>8D05,>F81E
-	   DATA >E6F8,>7F7F,>9D99,>F101
-SPID11 DATA >3F61,>C79F,>3FFF,>0FF0	* Color 15
-	   DATA >FF8F,>E178,>9CCC,>CC8C
-	   DATA >0080,>C0C0,>C0C0,>8000
-	   DATA >00C0,>C0E0,>6070,>3030
-SPID20 DATA >0000,>0000,>0001,>0302	* Color 15
-	   DATA >0604,>0306,>0607,>0703
-	   DATA >0606,>0606,>71CD,>E570
-	   DATA >1EE6,>F87D,>7D9D,>99F1
-SPID21 DATA >003F,>61C7,>9F3F,>FF0F	* Color 15
-	   DATA >E0F8,>8EF3,>7D8E,>8686
-	   DATA >0000,>80C0,>C0C0,>C080
-	   DATA >0000,>0080,>C0C0,>C040
-*	   Earwig
-EARW10 DATA >0000,>0000,>0000,>030D	* Color 15
-	   DATA >0707,>0D03,>0000,>0000
-	   DATA >2136,>5853,>2C18,>38BB
-	   DATA >FFDE,>AB38,>1824,>5358
-EARW11 DATA >0000,>00C0,>0000,>F8FD	* Color 15
-	   DATA >FB7B,>8DF8,>0000,>E000
-	   DATA >0000,>0000,>0000,>E090
-	   DATA >0000,>90E0,>0000,>0000
-EARW20 DATA >0000,>0300,>0003,>0507	* Color 15
-	   DATA >0705,>0300,>0003,>0000
-	   DATA >0003,>C428,>1F38,>BBFF
-	   DATA >DEAB,>381E,>29C4,>0300
-EARW21 DATA >4080,>00F0,>00F8,>FDFB	* Color 15
-	   DATA >7B8D,>F800,>F000,>8040
-	   DATA >0000,>0000,>00E0,>9000
-	   DATA >0090,>E000,>0000,>0000
-*	   Frog
-FROG10 DATA >0001,>0301,>0000,>0007	* Color 15
-	   DATA >0F03,>0000,>0000,>0000
-	   DATA >609E,>9FFF,>673F,>FBE7
-	   DATA >C000,>0000,>0000,>0000
-FROG11 DATA >0000,>80C0,>F0F8,>BFFF	* Color 15
-	   DATA >3F10,>0000,>0000,>0000
-	   DATA >0000,>0000,>0000,>80E0
-	   DATA >B0E0,>3010,>0000,>0000
-FROG20 DATA >0000,>0001,>0100,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >3030,>CCCF,>FF7E,>1E0D
-	   DATA >1B38,>7C00,>0000,>0000
-FROG21 DATA >0000,>00E0,>F80E,>FF6F	* Color 15
-	   DATA >B31D,>FE30,>0000,>0000
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >8080,>0000,>0000,>0000
-*	   Lizard or varan
-LIZA10 DATA >0000,>0304,>0C07,>0F00	* Color 15
-	   DATA >0700,>0000,>0000,>0000
-	   DATA >0206,>FEFF,>FFFF,>7FFF
-	   DATA >F70F,>1E1E,>1C00,>0000
-LIZA11 DATA >0040,>E4EC,>FDFF,>FFFF	* Color 15
-	   DATA >FFFE,>0F0F,>0700,>0000
-	   DATA >0000,>0080,>8080,>C0F0
-	   DATA >F000,>0000,>8000,>0000
-LIZA20 DATA >0000,>0003,>070C,>040F	* Color 15
-	   DATA >0707,>0000,>0000,>0000
-	   DATA >0206,>07FF,>FFFF,>FFFF
-	   DATA >F7E7,>0703,>0300,>0000
-LIZA21 DATA >40E4,>ECFD,>FFFF,>FFFF	* Color 15
-	   DATA >FE1C,>BCB8,>1800,>0000
-	   DATA >0000,>8080,>80C0,>E0E0
-	   DATA >F030,>0000,>0000,>0000
-*	   Snake
-SNAK10 DATA >0000,>0000,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >1E77,>3F07,>0E1E,>1C38
-	   DATA >383C,>3F1F,>0700,>0000
-SNAK11 DATA >0000,>0000,>0000,>0000	* Color 15
-	   DATA >007F,>FFF3,>8000,>0000
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >0000,>C0E0,>F000,>0000
-SNAK20 DATA >0001,>0306,>0F0D,>0100	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >00C0,>E0E0,>E0C0,>E0F0
-	   DATA >7C7F,>3F0F,>0000,>0000
-SNAK21 DATA >0000,>0000,>0000,>0000	* Color 15
-	   DATA >7FFF,>F380,>0000,>0000
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >00C0,>E070,>0000,>0000
+* 
+* Spider
+spid10:
+       data >0000,>0000,>0100,>070f            ; Color 15
+       data >0003,>0606,>0707,>0300
+       data >0626,>76d9,>8d05,>f81e
+       data >e6f8,>7f7f,>9d99,>f101
+spid11:
+       data >3f61,>c79f,>3fff,>0ff0            ; Color 15
+       data >ff8f,>e178,>9ccc,>cc8c
+       data >0080,>c0c0,>c0c0,>8000
+       data >00c0,>c0e0,>6070,>3030
+spid20:
+       data >0000,>0000,>0001,>0302            ; Color 15
+       data >0604,>0306,>0607,>0703
+       data >0606,>0606,>71cd,>e570
+       data >1ee6,>f87d,>7d9d,>99f1
+spid21:
+       data >003f,>61c7,>9f3f,>ff0f            ; Color 15
+       data >e0f8,>8ef3,>7d8e,>8686
+       data >0000,>80c0,>c0c0,>c080
+       data >0000,>0080,>c0c0,>c040
+* Earwig
+earw10:
+       data >0000,>0000,>0000,>030d            ; Color 15
+       data >0707,>0d03,>0000,>0000
+       data >2136,>5853,>2c18,>38bb
+       data >ffde,>ab38,>1824,>5358
+earw11:
+       data >0000,>00c0,>0000,>f8fd            ; Color 15
+       data >fb7b,>8df8,>0000,>e000
+       data >0000,>0000,>0000,>e090
+       data >0000,>90e0,>0000,>0000
+earw20:
+       data >0000,>0300,>0003,>0507            ; Color 15
+       data >0705,>0300,>0003,>0000
+       data >0003,>c428,>1f38,>bbff
+       data >deab,>381e,>29c4,>0300
+earw21:
+       data >4080,>00f0,>00f8,>fdfb            ; Color 15
+       data >7b8d,>f800,>f000,>8040
+       data >0000,>0000,>00e0,>9000
+       data >0090,>e000,>0000,>0000
+* Frog
+frog10:
+       data >0001,>0301,>0000,>0007            ; Color 15
+       data >0f03,>0000,>0000,>0000
+       data >609e,>9fff,>673f,>fbe7
+       data >c000,>0000,>0000,>0000
+frog11:
+       data >0000,>80c0,>f0f8,>bfff            ; Color 15
+       data >3f10,>0000,>0000,>0000
+       data >0000,>0000,>0000,>80e0
+       data >b0e0,>3010,>0000,>0000
+frog20:
+       data >0000,>0001,>0100,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >3030,>cccf,>ff7e,>1e0d
+       data >1b38,>7c00,>0000,>0000
+frog21:
+       data >0000,>00e0,>f80e,>ff6f            ; Color 15
+       data >b31d,>fe30,>0000,>0000
+       data >0000,>0000,>0000,>0000
+       data >8080,>0000,>0000,>0000
+* Lizard or varan
+liza10:
+       data >0000,>0304,>0c07,>0f00            ; Color 15
+       data >0700,>0000,>0000,>0000
+       data >0206,>feff,>ffff,>7fff
+       data >f70f,>1e1e,>1c00,>0000
+liza11:
+       data >0040,>e4ec,>fdff,>ffff            ; Color 15
+       data >fffe,>0f0f,>0700,>0000
+       data >0000,>0080,>8080,>c0f0
+       data >f000,>0000,>8000,>0000
+liza20:
+       data >0000,>0003,>070c,>040f            ; Color 15
+       data >0707,>0000,>0000,>0000
+       data >0206,>07ff,>ffff,>ffff
+       data >f7e7,>0703,>0300,>0000
+liza21:
+       data >40e4,>ecfd,>ffff,>ffff            ; Color 15
+       data >fe1c,>bcb8,>1800,>0000
+       data >0000,>8080,>80c0,>e0e0
+       data >f030,>0000,>0000,>0000
+* Snake
+snak10:
+       data >0000,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >1e77,>3f07,>0e1e,>1c38
+       data >383c,>3f1f,>0700,>0000
+snak11:
+       data >0000,>0000,>0000,>0000            ; Color 15
+       data >007f,>fff3,>8000,>0000
+       data >0000,>0000,>0000,>0000
+       data >0000,>c0e0,>f000,>0000
+snak20:
+       data >0001,>0306,>0f0d,>0100            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >00c0,>e0e0,>e0c0,>e0f0
+       data >7c7f,>3f0f,>0000,>0000
+snak21:
+       data >0000,>0000,>0000,>0000            ; Color 15
+       data >7fff,>f380,>0000,>0000
+       data >0000,>0000,>0000,>0000
+       data >00c0,>e070,>0000,>0000
 
 ********************************************************************************
-*
+* 
 * 16x32 patterns
-*
+* 
 * Missing: fire frames 1 and 4, zulu frame 3
-*
-*	   Monkey
-MONK10 DATA >1E27,>47FF,>1F7F,>0E0F	* Color 15
-	   DATA >0703,>3B7D,>E1FD,>7B0F
-	   DATA >0000,>0000,>80C0,>E070
-	   DATA >B8BC,>BE8E,>B7BF,>BE5C
-MONK11 DATA >0303,>0301,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >6820,>C0E0,>0000,>0000
-	   DATA >0000,>0000,>0000,>0000
-MONK20 DATA >0C1E,>2767,>FF1F,>7F0E	* Color 15
-	   DATA >0B6B,>FB3B,>F72E,>1D3B
-	   DATA >0000,>0000,>0080,>C0E0
-	   DATA >70B8,>BCBE,>4EF7,>F7BE
-MONK21 DATA >70C0,>F37B,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >DCE0,>E000,>0000,>0000
-	   DATA >0000,>0000,>0000,>0000
-*	   Parrot
-PARR10 DATA >0004,>0507,>0437,>74F4	* Color 15
-	   DATA >F7F7,>070E,>0C0C,>0E07
-	   DATA >8088,>98B0,>F070,>A2AC
-	   DATA >78F1,>2E38,>703B,>7CF0
-PARR11 DATA >70EF,>1F00,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >3CB8,>9000,>0000,>0000
-	   DATA >0000,>0000,>0000,>0000
-PARR20 DATA >0004,>0507,>0437,>74F4	* Color 15
-	   DATA >F7F7,>070F,>0F0E,>0F47
-	   DATA >8080,>98B0,>F070,>A2AC
-	   DATA >78F1,>2E38,>301B,>3CF0
-PARR21 DATA >F03D,>0D00,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >3CB8,>9000,>0000,>0000
-	   DATA >0000,>0000,>0000,>0000
-*	   Zulu
-ZULU10 DATA >0408,>0B08,>1210,>1320	* Color 15
-	   DATA >2737,>5F57,>5787,>C381
-	   DATA >88B0,>E07C,>A020,>6000
-	   DATA >7F6B,>63A2,>BEBE,>DCC8
-ZULU12 DATA >050D,>0D06,>0307,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >80B0,>F008,>0880,>0000
-	   DATA >0000,>0000,>0000,>0000
-ZULU20 DATA >0404,>080B,>0812,>1013	* Color 15
-	   DATA >2027,>3757,>5F57,>87C3
-	   DATA >8088,>B0E0,>7CA0,>2060
-	   DATA >6000,>7F6B,>6B63,>A2BE
-ZULU22 DATA >8206,>0505,>0200,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >9CC8,>8080,>C040,>0000
-	   DATA >0000,>0000,>0000,>0000	   
-*	   Fire (2 of 4 frames)
-FIRE20 DATA >0818,>1030,>051D,>3D2B	* Color 15
-	   DATA >5B7B,>7E6E,>6C60,>3038
-	   DATA >001A,>32F6,>E4C0,>4262
-	   DATA >6223,>3337,>3D79,>6322
-FIRE21 DATA >9CCE,>6633,>1805,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >66CD,>DBE6,>BC00,>0000
-	   DATA >0000,>0000,>0000,>0000
-FIRE30 DATA >0E07,>0343,>4161,>6163	* Color 15
-	   DATA >B6BE,>9CF8,>E161,>783E
-	   DATA >088C,>C6E4,>E869,>6262
-	   DATA >363E,>9E8E,>9E1E,>3C6C
-FIRE31 DATA >1758,>4C6E,>773B,>1D00	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >C890,>3060,>C080,>0000
-	   DATA >0000,>0000,>0000,>0000
-	   
+* 
+* Monkey
+monk10:
+       data >1e27,>47ff,>1f7f,>0e0f            ; Color 15
+       data >0703,>3b7d,>e1fd,>7b0f
+       data >0000,>0000,>80c0,>e070
+       data >b8bc,>be8e,>b7bf,>be5c
+monk11:
+       data >0303,>0301,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >6820,>c0e0,>0000,>0000
+       data >0000,>0000,>0000,>0000
+monk20:
+       data >0c1e,>2767,>ff1f,>7f0e            ; Color 15
+       data >0b6b,>fb3b,>f72e,>1d3b
+       data >0000,>0000,>0080,>c0e0
+       data >70b8,>bcbe,>4ef7,>f7be
+monk21:
+       data >70c0,>f37b,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >dce0,>e000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+* Parrot
+parr10:
+       data >0004,>0507,>0437,>74f4            ; Color 15
+       data >f7f7,>070e,>0c0c,>0e07
+       data >8088,>98b0,>f070,>a2ac
+       data >78f1,>2e38,>703b,>7cf0
+parr11:
+       data >70ef,>1f00,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >3cb8,>9000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+parr20:
+       data >0004,>0507,>0437,>74f4            ; Color 15
+       data >f7f7,>070f,>0f0e,>0f47
+       data >8080,>98b0,>f070,>a2ac
+       data >78f1,>2e38,>301b,>3cf0
+parr21:
+       data >f03d,>0d00,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >3cb8,>9000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+* Zulu
+zulu10:
+       data >0408,>0b08,>1210,>1320            ; Color 15
+       data >2737,>5f57,>5787,>c381
+       data >88b0,>e07c,>a020,>6000
+       data >7f6b,>63a2,>bebe,>dcc8
+zulu12:
+       data >050d,>0d06,>0307,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >80b0,>f008,>0880,>0000
+       data >0000,>0000,>0000,>0000
+zulu20:
+       data >0404,>080b,>0812,>1013            ; Color 15
+       data >2027,>3757,>5f57,>87c3
+       data >8088,>b0e0,>7ca0,>2060
+       data >6000,>7f6b,>6b63,>a2be
+zulu22:
+       data >8206,>0505,>0200,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >9cc8,>8080,>c040,>0000
+       data >0000,>0000,>0000,>0000
+* Fire (2 of 4 frames)
+fire20:
+       data >0818,>1030,>051d,>3d2b            ; Color 15
+       data >5b7b,>7e6e,>6c60,>3038
+       data >001a,>32f6,>e4c0,>4262
+       data >6223,>3337,>3d79,>6322
+fire21:
+       data >9cce,>6633,>1805,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >66cd,>dbe6,>bc00,>0000
+       data >0000,>0000,>0000,>0000
+fire30:
+       data >0e07,>0343,>4161,>6163            ; Color 15
+       data >b6be,>9cf8,>e161,>783e
+       data >088c,>c6e4,>e869,>6262
+       data >363e,>9e8e,>9e1e,>3c6c
+fire31:
+       data >1758,>4c6e,>773b,>1d00            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >c890,>3060,>c080,>0000
+       data >0000,>0000,>0000,>0000
+
 ********************************************************************************
-*
+* 
 * 32x32 patterns
-*
+* 
 * Missing: bird, hippo, skunk, sleeping boar, jumping wulf, sticks frames 5-6
-*
-*	   Scorpion
-SCOR10 DATA >0000,>0000,>0000,>0000	* Color 15
-	   DATA >0001,>0204,>0001,>0200
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >0EF2,>133F,>CF3B,>7DBE
-SCOR11 DATA >0E1F,>1E0C,>3900,>0101	* Color 15
-	   DATA >03EE,>F7FB,>FEF8,>EF9C
-	   DATA >0000,>80C0,>C000,>C0C0
-	   DATA >C0C0,>0080,>0000,>0080
-SCOR12 DATA >0101,>0000,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >EC38,>6000,>0000,>0000
-	   DATA >0000,>0000,>0000,>0000
-SCOR13 DATA >4242,>4280,>8000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >8040,>0000,>0000,>0000
-	   DATA >0000,>0000,>0000,>0000
-SCOR20 DATA >0000,>0000,>0000,>0000	* Color 15
-	   DATA >0001,>0201,>0204,>0001
-	   DATA >0000,>0000,>0000,>003C
-	   DATA >42FB,>37CF,>3B7D,>BEEC
-SCOR21 DATA >0E1F,>1E0B,>3900,>0103	* Color 15
-	   DATA >EEF7,>FBFE,>F8AE,>D924
-	   DATA >0000,>C0C0,>C000,>C0C0
-	   DATA >C000,>8000,>0000,>0080
-SCOR22 DATA >0100,>0000,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >3860,>0000,>0000,>0000
-	   DATA >0000,>0000,>0000,>0000
-SCOR23 DATA >2424,>2420,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >8000,>0000,>0000,>0000
-	   DATA >0000,>0000,>0000,>0000
-*	   Wild boar
-BOAR10 DATA >000F,>0703,>0304,>0B09	* Color 15
-	   DATA >9CDF,>7F1F,>7E30,>0000
-	   DATA >018F,>FFFF,>FFFF,>7F7F
-	   DATA >FCDD,>DD9D,>0F0E,>171B
-BOAR11 DATA >FEFF,>FFFF,>FFF7,>EFDF	* Color 15
-	   DATA >DFDF,>DFEF,>8E60,>078E
-	   DATA >00C0,>E0F0,>F4F2,>F2FC
-	   DATA >F0E0,>C000,>8080,>00C0
-BOAR12 DATA >0000,>0000,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >0D0D,>0000,>0000,>0000
-	   DATA >0000,>0000,>0000,>0000
-BOAR13 DATA >9DBB,>0000,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >8000,>0000,>0000,>0000
-	   DATA >0000,>0000,>0000,>0000
-BOAR20 DATA >000F,>0703,>040B,>0998	* Color 15
-	   DATA >DF7F,>1F7E,>3000,>0101
-	   DATA >008F,>FFFF,>FF7F,>7FFF
-	   DATA >FFDD,>9D3D,>7DF8,>E488
-BOAR21 DATA >0087,>FFFF,>FFFD,>FBF7	* Color 15
-	   DATA >F7F7,>F7F3,>8000,>0000
-	   DATA >00C0,>F0FA,>F9FD,>FFF8
-	   DATA >F8F8,>F8FC,>FC1E,>6E6C
-BOAR22 DATA >0303,>0000,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >B060,>0000,>0000,>0000
-	   DATA >0000,>0000,>0000,>0000
-BOAR23 DATA >0000,>0000,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >6CCC,>0000,>0000,>0000
-	   DATA >0000,>0000,>0000,>0000
-*	   Rhino
-RHIN10 DATA >80C0,>607D,>1E0E,>3F3B	* Color 15
-	   DATA >071F,>0000,>0000,>0003
-	   DATA >0030,>70F8,>7F7F,>FFFF
-	   DATA >FFDF,>0F1F,>3E7E,>FDF0
-RHIN11 DATA >0000,>033F,>FFFF,>FFFF	* Color 15
-	   DATA >FFFE,>FD7D,>FEFE,>F800
-	   DATA >0000,>E0F8,>FCFE,>FEFF
-	   DATA >FFFF,>FFFE,>FAFC,>7E3F
-RHIN12 DATA >0301,>0000,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >E0C0,>8000,>0000,>0000
-	   DATA >0000,>0000,>0000,>0000
-RHIN13 DATA >0000,>0000,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >1F0E,>0C00,>0000,>0000
-	   DATA >0000,>0000,>0000,>0000
-RHIN20 DATA >0080,>C060,>7D1E,>0E3F	* Color 15
-	   DATA >3B07,>1F00,>0000,>0000
-	   DATA >0000,>3377,>FF7F,>7FFF
-	   DATA >FFFF,>DF1F,>1F1F,>1F0F
-RHIN21 DATA >3FFF,>FFFF,>FFFF,>FFFF	* Color 15
-	   DATA >FFFF,>7F7F,>7F7E,>BDC3
-	   DATA >00C0,>F0F8,>FCFE,>FEFE
-	   DATA >FEFE,>7E7C,>7CF8,>F0E0
-RHIN22 DATA >0000,>0000,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >0703,>0300,>0000,>0000
-	   DATA >0000,>0000,>0000,>0000
-RHIN23 DATA >E783,>0100,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >C0C0,>8000,>0000,>0000
-	   DATA >0000,>0000,>0000,>0000
-*	   Wolf
-WOLF10 DATA >0001,>0303,>0F1F,>0727	* Color 15
-	   DATA >7F7D,>5B37,>0302,>0000
-	   DATA >0000,>0000,>20A8,>7A6A
-	   DATA >97BB,>FF71,>8FFB,>7B7A
-WOLF11 DATA >0000,>0000,>0000,>003F	* Color 15
-	   DATA >FFDF,>A9A7,>5FDF,>DF3E
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >C0E0,>B078,>F8FC,>BE1E
-WOLF12 DATA >0001,>0303,>0206,>0C0C	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >BCDC,>CC0E,>0701,>0303
-	   DATA >0000,>0000,>0000,>0000
-WOLF13 DATA >1E0F,>070E,>1C98,>7060	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >C777,>7565,>6161,>C0C0
-	   DATA >0000,>0000,>0000,>0000
-WOLF20 DATA >0001,>0303,>0F1F,>0727	* Color 15
-	   DATA >7FED,>5B37,>0302,>0000
-	   DATA >0000,>0020,>A8FA,>6A57
-	   DATA >FBFF,>718F,>FBBB,>3278
-WOLF21 DATA >0000,>0000,>0000,>3FFF	* Color 15
-	   DATA >DFA9,>A777,>B7EF,>6F0F
-	   DATA >0000,>0000,>0000,>0080
-	   DATA >C0A0,>70F8,>F8FC,>3C9E
-WOLF22 DATA >0000,>0000,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >7870,>7030,>3030,>6060
-	   DATA >0000,>0000,>0000,>0000
-WOLF23 DATA >0703,>0000,>0103,>0E0C	* Color 15
-	   DATA >0000,>0000,>0000,>0000
-	   DATA >97C7,>E5C5,>8101,>0000
-	   DATA >0000,>0000,>0000,>0000
-*	   Guardian
-GUAR10 DATA >0000,>0000,>0040,>4040	* Color 15
-	   DATA >E040,>6060,>1010,>0804
-	   DATA >1FE1,>81B9,>9D81,>8282
-	   DATA >4646,>4121,>2E16,>1169
-GUAR11 DATA >E0FC,>FC8C,>1CFC,>FCFC	* Color 15
-	   DATA >7878,>F8F0,>3060,>E0DE
-	   DATA >0000,>0000,>0002,>0202
-	   DATA >0702,>0606,>0808,>1020
-GUAR12 DATA >050A,>0A01,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0000,>0307
-	   DATA >F5FB,>DC0F,>8780,>475F
-	   DATA >2F57,>576B,>6804,>E2E2
-GUAR13 DATA >BF7F,>FAF0,>E101,>E2FA	* Color 15
-	   DATA >F4EA,>EAD6,>1027,>4740
-	   DATA >A050,>5080,>0000,>0000
-	   DATA >0000,>0000,>00C0,>E000
-GUAR20 DATA >0000,>0000,>0040,>4040	* Color 15
-	   DATA >E040,>6060,>1010,>0804
-	   DATA >073F,>3F31,>383F,>3F3F
-	   DATA >1E1E,>1F0F,>0C06,>077B
-GUAR21 DATA >F887,>819D,>B981,>4141	* Color 15
-	   DATA >6262,>8284,>7464,>8896
-	   DATA >0000,>0000,>0002,>0202
-	   DATA >0702,>0606,>0808,>1020
-GUAR22 DATA >050A,>0A01,>0000,>0000	* Color 15
-	   DATA >0000,>0000,>0003,>0700
-	   DATA >FDFE,>5F0F,>8780,>475F
-	   DATA >2F57,>576B,>08E4,>E202
-GUAR23 DATA >AFDF,>3BF0,>E101,>E2FA	* Color 15
-	   DATA >F4EA,>EAD6,>1620,>4747
-	   DATA >A050,>5080,>0000,>0000
-	   DATA >0000,>0000,>0000,>C0E0
+* 
+* Scorpion
+scor10:
+       data >0000,>0000,>0000,>0000            ; Color 15
+       data >0001,>0204,>0001,>0200
+       data >0000,>0000,>0000,>0000
+       data >0ef2,>133f,>cf3b,>7dbe
+scor11:
+       data >0e1f,>1e0c,>3900,>0101            ; Color 15
+       data >03ee,>f7fb,>fef8,>ef9c
+       data >0000,>80c0,>c000,>c0c0
+       data >c0c0,>0080,>0000,>0080
+scor12:
+       data >0101,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >ec38,>6000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+scor13:
+       data >4242,>4280,>8000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >8040,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+scor20:
+       data >0000,>0000,>0000,>0000            ; Color 15
+       data >0001,>0201,>0204,>0001
+       data >0000,>0000,>0000,>003c
+       data >42fb,>37cf,>3b7d,>beec
+scor21:
+       data >0e1f,>1e0b,>3900,>0103            ; Color 15
+       data >eef7,>fbfe,>f8ae,>d924
+       data >0000,>c0c0,>c000,>c0c0
+       data >c000,>8000,>0000,>0080
+scor22:
+       data >0100,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >3860,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+scor23:
+       data >2424,>2420,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >8000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+* Wild boar
+boar10:
+       data >000f,>0703,>0304,>0b09            ; Color 15
+       data >9cdf,>7f1f,>7e30,>0000
+       data >018f,>ffff,>ffff,>7f7f
+       data >fcdd,>dd9d,>0f0e,>171b
+boar11:
+       data >feff,>ffff,>fff7,>efdf            ; Color 15
+       data >dfdf,>dfef,>8e60,>078e
+       data >00c0,>e0f0,>f4f2,>f2fc
+       data >f0e0,>c000,>8080,>00c0
+boar12:
+       data >0000,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >0d0d,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+boar13:
+       data >9dbb,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >8000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+boar20:
+       data >000f,>0703,>040b,>0998            ; Color 15
+       data >df7f,>1f7e,>3000,>0101
+       data >008f,>ffff,>ff7f,>7fff
+       data >ffdd,>9d3d,>7df8,>e488
+boar21:
+       data >0087,>ffff,>fffd,>fbf7            ; Color 15
+       data >f7f7,>f7f3,>8000,>0000
+       data >00c0,>f0fa,>f9fd,>fff8
+       data >f8f8,>f8fc,>fc1e,>6e6c
+boar22:
+       data >0303,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >b060,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+boar23:
+       data >0000,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >6ccc,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+* Rhino
+rhin10:
+       data >80c0,>607d,>1e0e,>3f3b            ; Color 15
+       data >071f,>0000,>0000,>0003
+       data >0030,>70f8,>7f7f,>ffff
+       data >ffdf,>0f1f,>3e7e,>fdf0
+rhin11:
+       data >0000,>033f,>ffff,>ffff            ; Color 15
+       data >fffe,>fd7d,>fefe,>f800
+       data >0000,>e0f8,>fcfe,>feff
+       data >ffff,>fffe,>fafc,>7e3f
+rhin12:
+       data >0301,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >e0c0,>8000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+rhin13:
+       data >0000,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >1f0e,>0c00,>0000,>0000
+       data >0000,>0000,>0000,>0000
+rhin20:
+       data >0080,>c060,>7d1e,>0e3f            ; Color 15
+       data >3b07,>1f00,>0000,>0000
+       data >0000,>3377,>ff7f,>7fff
+       data >ffff,>df1f,>1f1f,>1f0f
+rhin21:
+       data >3fff,>ffff,>ffff,>ffff            ; Color 15
+       data >ffff,>7f7f,>7f7e,>bdc3
+       data >00c0,>f0f8,>fcfe,>fefe
+       data >fefe,>7e7c,>7cf8,>f0e0
+rhin22:
+       data >0000,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >0703,>0300,>0000,>0000
+       data >0000,>0000,>0000,>0000
+rhin23:
+       data >e783,>0100,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >c0c0,>8000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+* Wolf
+wolf10:
+       data >0001,>0303,>0f1f,>0727            ; Color 15
+       data >7f7d,>5b37,>0302,>0000
+       data >0000,>0000,>20a8,>7a6a
+       data >97bb,>ff71,>8ffb,>7b7a
+wolf11:
+       data >0000,>0000,>0000,>003f            ; Color 15
+       data >ffdf,>a9a7,>5fdf,>df3e
+       data >0000,>0000,>0000,>0000
+       data >c0e0,>b078,>f8fc,>be1e
+wolf12:
+       data >0001,>0303,>0206,>0c0c            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >bcdc,>cc0e,>0701,>0303
+       data >0000,>0000,>0000,>0000
+wolf13:
+       data >1e0f,>070e,>1c98,>7060            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >c777,>7565,>6161,>c0c0
+       data >0000,>0000,>0000,>0000
+wolf20:
+       data >0001,>0303,>0f1f,>0727            ; Color 15
+       data >7fed,>5b37,>0302,>0000
+       data >0000,>0020,>a8fa,>6a57
+       data >fbff,>718f,>fbbb,>3278
+wolf21:
+       data >0000,>0000,>0000,>3fff            ; Color 15
+       data >dfa9,>a777,>b7ef,>6f0f
+       data >0000,>0000,>0000,>0080
+       data >c0a0,>70f8,>f8fc,>3c9e
+wolf22:
+       data >0000,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >7870,>7030,>3030,>6060
+       data >0000,>0000,>0000,>0000
+wolf23:
+       data >0703,>0000,>0103,>0e0c            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >97c7,>e5c5,>8101,>0000
+       data >0000,>0000,>0000,>0000
+* Guardian
+guar10:
+       data >0000,>0000,>0040,>4040            ; Color 15
+       data >e040,>6060,>1010,>0804
+       data >1fe1,>81b9,>9d81,>8282
+       data >4646,>4121,>2e16,>1169
+guar11:
+       data >e0fc,>fc8c,>1cfc,>fcfc            ; Color 15
+       data >7878,>f8f0,>3060,>e0de
+       data >0000,>0000,>0002,>0202
+       data >0702,>0606,>0808,>1020
+guar12:
+       data >050a,>0a01,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0307
+       data >f5fb,>dc0f,>8780,>475f
+       data >2f57,>576b,>6804,>e2e2
+guar13:
+       data >bf7f,>faf0,>e101,>e2fa            ; Color 15
+       data >f4ea,>ead6,>1027,>4740
+       data >a050,>5080,>0000,>0000
+       data >0000,>0000,>00c0,>e000
+guar20:
+       data >0000,>0000,>0040,>4040            ; Color 15
+       data >e040,>6060,>1010,>0804
+       data >073f,>3f31,>383f,>3f3f
+       data >1e1e,>1f0f,>0c06,>077b
+guar21:
+       data >f887,>819d,>b981,>4141            ; Color 15
+       data >6262,>8284,>7464,>8896
+       data >0000,>0000,>0002,>0202
+       data >0702,>0606,>0808,>1020
+guar22:
+       data >050a,>0a01,>0000,>0000            ; Color 15
+       data >0000,>0000,>0003,>0700
+       data >fdfe,>5f0f,>8780,>475f
+       data >2f57,>576b,>08e4,>e202
+guar23:
+       data >afdf,>3bf0,>e101,>e2fa            ; Color 15
+       data >f4ea,>ead6,>1620,>4747
+       data >a050,>5080,>0000,>0000
+       data >0000,>0000,>0000,>c0e0

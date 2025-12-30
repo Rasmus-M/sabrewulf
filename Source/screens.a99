@@ -1,1105 +1,1150 @@
-*	   A screen starts with one word specifying the
-*	   number of metatiles n that the screen consists of.
-*	   This is followed by a list of n references to
-*	   the metatiles, each consisting of two words.
-*	   First word is the offset in the VDP pattern table
-*	   where the metatile should be displayed.
-*	   Second word is the address of the metatile
-*	   definition.
-*	   After the list of metatile references there
-*	   are two byte specifying the y and x position
-*	   of the orchid on the screen if any. If no 
-*	   orchid both coordinates are 0. 
-*	   Next is a word pointing to the sprite layout
-*	   definition for the screen.	   
-	   
-SCR00  DATA >0014
-	   DATA >0500,MTL00
-	   DATA >0238,MTL01
-	   DATA >02D0,MTL01
-	   DATA >0268,MTL02
-	   DATA >02B8,MTL02
-	   DATA >0200,MTL03
-	   DATA >0280,MTL03
-	   DATA >0850,MTL07
-	   DATA >08F0,MTL07
-	   DATA >0860,MTL08
-	   DATA >08C8,MTL08
-	   DATA >0888,MTL09
-	   DATA >1140,MTL0A
-	   DATA >11A8,MTL0A
-	   DATA >1170,MTL0B
-	   DATA >11D8,MTL0B
-	   DATA >1180,MTL0C
-	   DATA >11E8,MTL0D
-	   DATA >0880,MTL19
-	   DATA >08E8,MTL19
-	   BYTE 48,56				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
-	   
-SCR01  DATA >0016
-	   DATA >0238,MTL01
-	   DATA >02D0,MTL01
-	   DATA >0268,MTL02
-	   DATA >02B8,MTL02
-	   DATA >0200,MTL03
-	   DATA >0280,MTL03
-	   DATA >0868,MTL07
-	   DATA >0878,MTL07
-	   DATA >08F0,MTL07
-	   DATA >0800,MTL08
-	   DATA >0888,MTL08
-	   DATA >0828,MTL09
-	   DATA >08B0,MTL09
-	   DATA >1100,MTL0A
-	   DATA >1130,MTL0B
-	   DATA >1170,MTL0D
-	   DATA >11E8,MTL0D
-	   DATA >1140,MTL14
-	   DATA >1188,MTL14
-	   DATA >11B8,MTL14
-	   DATA >0820,MTL19
-	   DATA >08A8,MTL19
-	   BYTE >00,>00				* Orchid y,x
-	   DATA SPRLC				* Sprite layout
+* A screen starts with one word specifying the
+* number of metatiles n that the screen consists of.
+* This is followed by a list of n references to
+* the metatiles, each consisting of two words.
+* First word is the offset in the VDP pattern table
+* where the metatile should be displayed.
+* Second word is the address of the metatile
+* definition.
+* After the list of metatile references there
+* are two byte specifying the y and x position
+* of the orchid on the screen if any. If no
+* orchid both coordinates are 0.
+* Next is a word pointing to the sprite layout
+* definition for the screen.
 
-SCR02  DATA >0014
-	   DATA >0218,MTL01
-	   DATA >02D0,MTL01
-	   DATA >0200,MTL02
-	   DATA >0248,MTL02
-	   DATA >0260,MTL03
-	   DATA >0298,MTL03
-	   DATA >0800,MTL07
-	   DATA >08A0,MTL07
-	   DATA >08F0,MTL07
-	   DATA >0810,MTL08
-	   DATA >0878,MTL08
-	   DATA >0838,MTL09
-	   DATA >08B0,MTL09
-	   DATA >1130,MTL0A
-	   DATA >1160,MTL0B
-	   DATA >0D90,MTL12
-	   DATA >1100,MTL14
-	   DATA >11D0,MTL14
-	   DATA >0830,MTL19
-	   DATA >0898,MTL19
-	   BYTE 112,32				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr00:
+       data >0014
+       data >0500,mtl00
+       data >0238,mtl01
+       data >02d0,mtl01
+       data >0268,mtl02
+       data >02b8,mtl02
+       data >0200,mtl03
+       data >0280,mtl03
+       data >0850,mtl07
+       data >08f0,mtl07
+       data >0860,mtl08
+       data >08c8,mtl08
+       data >0888,mtl09
+       data >1140,mtl0a
+       data >11a8,mtl0a
+       data >1170,mtl0b
+       data >11d8,mtl0b
+       data >1180,mtl0c
+       data >11e8,mtl0d
+       data >0880,mtl19
+       data >08e8,mtl19
+       byte 48,56                              ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR03  DATA >000F
-	   DATA >0200,MTL01
-	   DATA >0298,MTL01
-	   DATA >0230,MTL02
-	   DATA >0280,MTL02
-	   DATA >0248,MTL03
-	   DATA >02C8,MTL03
-	   DATA >0840,MTL07
-	   DATA >0850,MTL07
-	   DATA >08A0,MTL08
-	   DATA >0800,MTL09
-	   DATA >08C0,MTL09
-	   DATA >0D30,MTL12
-	   DATA >0D90,MTL12
-	   DATA >1100,MTL14
-	   DATA >11D0,MTL14
-	   BYTE 48,72				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr01:
+       data >0016
+       data >0238,mtl01
+       data >02d0,mtl01
+       data >0268,mtl02
+       data >02b8,mtl02
+       data >0200,mtl03
+       data >0280,mtl03
+       data >0868,mtl07
+       data >0878,mtl07
+       data >08f0,mtl07
+       data >0800,mtl08
+       data >0888,mtl08
+       data >0828,mtl09
+       data >08b0,mtl09
+       data >1100,mtl0a
+       data >1130,mtl0b
+       data >1170,mtl0d
+       data >11e8,mtl0d
+       data >1140,mtl14
+       data >1188,mtl14
+       data >11b8,mtl14
+       data >0820,mtl19
+       data >08a8,mtl19
+       byte >00,>00                            ; Orchid y,x
+       data sprlc                              ; Sprite layout
 
-SCR04  DATA >0013
-	   DATA >0200,MTL01
-	   DATA >0230,MTL01
-	   DATA >0260,MTL02
-	   DATA >02B0,MTL02
-	   DATA >0278,MTL03
-	   DATA >02C8,MTL03
-	   DATA >0898,MTL08
-	   DATA >0800,MTL09
-	   DATA >0840,MTL09
-	   DATA >08C0,MTL09
-	   DATA >1190,MTL0A
-	   DATA >11C0,MTL0B
-	   DATA >1100,MTL0C
-	   DATA >1168,MTL0C
-	   DATA >05B0,MTL0E
-	   DATA >0598,MTL10
-	   DATA >0D28,MTL12
-	   DATA >11D0,MTL14
-	   DATA >08B8,MTL19
-	   BYTE 112,128				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr02:
+       data >0014
+       data >0218,mtl01
+       data >02d0,mtl01
+       data >0200,mtl02
+       data >0248,mtl02
+       data >0260,mtl03
+       data >0298,mtl03
+       data >0800,mtl07
+       data >08a0,mtl07
+       data >08f0,mtl07
+       data >0810,mtl08
+       data >0878,mtl08
+       data >0838,mtl09
+       data >08b0,mtl09
+       data >1130,mtl0a
+       data >1160,mtl0b
+       data >0d90,mtl12
+       data >1100,mtl14
+       data >11d0,mtl14
+       data >0830,mtl19
+       data >0898,mtl19
+       byte 112,32                             ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR05  DATA >0013
-	   DATA >05C8,MTL00
-	   DATA >0200,MTL01
-	   DATA >0230,MTL01
-	   DATA >0298,MTL02
-	   DATA >0260,MTL03
-	   DATA >02C8,MTL03
-	   DATA >0800,MTL07
-	   DATA >0890,MTL07
-	   DATA >0868,MTL08
-	   DATA >08A0,MTL08
-	   DATA >0810,MTL09
-	   DATA >1188,MTL0A
-	   DATA >11B8,MTL0B
-	   DATA >1100,MTL0C
-	   DATA >1140,MTL0C
-	   DATA >1128,MTL0D
-	   DATA >02B0,MTL10
-	   DATA >0888,MTL19
-	   DATA >08C0,MTL19
-	   BYTE 104,80				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr03:
+       data >000f
+       data >0200,mtl01
+       data >0298,mtl01
+       data >0230,mtl02
+       data >0280,mtl02
+       data >0248,mtl03
+       data >02c8,mtl03
+       data >0840,mtl07
+       data >0850,mtl07
+       data >08a0,mtl08
+       data >0800,mtl09
+       data >08c0,mtl09
+       data >0d30,mtl12
+       data >0d90,mtl12
+       data >1100,mtl14
+       data >11d0,mtl14
+       byte 48,72                              ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR06  DATA >0014
-	   DATA >0500,MTL00
-	   DATA >0200,MTL03
-	   DATA >0838,MTL07
-	   DATA >0848,MTL07
-	   DATA >08B0,MTL08
-	   DATA >08D8,MTL08
-	   DATA >0870,MTL09
-	   DATA >11C0,MTL0A
-	   DATA >11F0,MTL0B
-	   DATA >1138,MTL0C
-	   DATA >0238,MTL0E
-	   DATA >02B0,MTL0E
-	   DATA >0268,MTL0F
-	   DATA >0278,MTL10
-	   DATA >0290,MTL11
-	   DATA >02E0,MTL11
-	   DATA >0538,MTL11
-	   DATA >0D80,MTL12
-	   DATA >08D0,MTL19
-	   DATA >08F8,MTL19
-	   BYTE 64,88				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr04:
+       data >0013
+       data >0200,mtl01
+       data >0230,mtl01
+       data >0260,mtl02
+       data >02b0,mtl02
+       data >0278,mtl03
+       data >02c8,mtl03
+       data >0898,mtl08
+       data >0800,mtl09
+       data >0840,mtl09
+       data >08c0,mtl09
+       data >1190,mtl0a
+       data >11c0,mtl0b
+       data >1100,mtl0c
+       data >1168,mtl0c
+       data >05b0,mtl0e
+       data >0598,mtl10
+       data >0d28,mtl12
+       data >11d0,mtl14
+       data >08b8,mtl19
+       byte 112,128                            ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR07  DATA >0019
-	   DATA >0828,MTL07
-	   DATA >0860,MTL07
-	   DATA >08C8,MTL07
-	   DATA >0800,MTL08
-	   DATA >0838,MTL08
-	   DATA >08D8,MTL08
-	   DATA >0888,MTL09
-	   DATA >1100,MTL0A
-	   DATA >1130,MTL0B
-	   DATA >0218,MTL0E
-	   DATA >0588,MTL0E
-	   DATA >0248,MTL0F
-	   DATA >05D0,MTL0F
-	   DATA >0200,MTL10
-	   DATA >05B8,MTL10
-	   DATA >0258,MTL11
-	   DATA >02C0,MTL11
-	   DATA >02E0,MTL11
-	   DATA >0D90,MTL12
-	   DATA >1140,MTL14
-	   DATA >11D0,MTL14
-	   DATA >0278,MTL18
-	   DATA >0820,MTL19
-	   DATA >0858,MTL19
-	   DATA >08F8,MTL19
-	   BYTE 112,96				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr05:
+       data >0013
+       data >05c8,mtl00
+       data >0200,mtl01
+       data >0230,mtl01
+       data >0298,mtl02
+       data >0260,mtl03
+       data >02c8,mtl03
+       data >0800,mtl07
+       data >0890,mtl07
+       data >0868,mtl08
+       data >08a0,mtl08
+       data >0810,mtl09
+       data >1188,mtl0a
+       data >11b8,mtl0b
+       data >1100,mtl0c
+       data >1140,mtl0c
+       data >1128,mtl0d
+       data >02b0,mtl10
+       data >0888,mtl19
+       data >08c0,mtl19
+       byte 104,80                             ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR08  DATA >0019
-	   DATA >08B0,MTL07
-	   DATA >0800,MTL08
-	   DATA >0848,MTL08
-	   DATA >08D8,MTL08
-	   DATA >0870,MTL09
-	   DATA >11C0,MTL0A
-	   DATA >11F0,MTL0B
-	   DATA >0260,MTL0E
-	   DATA >0548,MTL0E
-	   DATA >0218,MTL0F
-	   DATA >0590,MTL0F
-	   DATA >0200,MTL10
-	   DATA >0248,MTL10
-	   DATA >02B0,MTL10
-	   DATA >02E8,MTL10
-	   DATA >0578,MTL10
-	   DATA >0290,MTL11
-	   DATA >02C8,MTL11
-	   DATA >0D30,MTL12
-	   DATA >0228,MTL13
-	   DATA >1100,MTL14
-	   DATA >1190,MTL14
-	   DATA >0820,MTL19
-	   DATA >0868,MTL19
-	   DATA >08F8,MTL19
-	   BYTE 112,192				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr06:
+       data >0014
+       data >0500,mtl00
+       data >0200,mtl03
+       data >0838,mtl07
+       data >0848,mtl07
+       data >08b0,mtl08
+       data >08d8,mtl08
+       data >0870,mtl09
+       data >11c0,mtl0a
+       data >11f0,mtl0b
+       data >1138,mtl0c
+       data >0238,mtl0e
+       data >02b0,mtl0e
+       data >0268,mtl0f
+       data >0278,mtl10
+       data >0290,mtl11
+       data >02e0,mtl11
+       data >0538,mtl11
+       data >0d80,mtl12
+       data >08d0,mtl19
+       data >08f8,mtl19
+       byte 64,88                              ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR09  DATA >0018
-	   DATA >0868,MTL07
-	   DATA >0800,MTL08
-	   DATA >0890,MTL08
-	   DATA >08D8,MTL08
-	   DATA >0828,MTL09
-	   DATA >1100,MTL0A
-	   DATA >1148,MTL0A
-	   DATA >1130,MTL0D
-	   DATA >1178,MTL0D
-	   DATA >0210,MTL0E
-	   DATA >0288,MTL0E
-	   DATA >0200,MTL0F
-	   DATA >02F0,MTL0F
-	   DATA >0590,MTL0F
-	   DATA >0240,MTL10
-	   DATA >02D8,MTL10
-	   DATA >05A0,MTL10
-	   DATA >0258,MTL11
-	   DATA >0D90,MTL12
-	   DATA >02B8,MTL13
-	   DATA >11D0,MTL14
-	   DATA >0820,MTL19
-	   DATA >08B0,MTL19
-	   DATA >08F8,MTL19
-	   BYTE >00,>00				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr07:
+       data >0019
+       data >0828,mtl07
+       data >0860,mtl07
+       data >08c8,mtl07
+       data >0800,mtl08
+       data >0838,mtl08
+       data >08d8,mtl08
+       data >0888,mtl09
+       data >1100,mtl0a
+       data >1130,mtl0b
+       data >0218,mtl0e
+       data >0588,mtl0e
+       data >0248,mtl0f
+       data >05d0,mtl0f
+       data >0200,mtl10
+       data >05b8,mtl10
+       data >0258,mtl11
+       data >02c0,mtl11
+       data >02e0,mtl11
+       data >0d90,mtl12
+       data >1140,mtl14
+       data >11d0,mtl14
+       data >0278,mtl18
+       data >0820,mtl19
+       data >0858,mtl19
+       data >08f8,mtl19
+       byte 112,96                             ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR0A  DATA >0019
-	   DATA >0800,MTL07
-	   DATA >0810,MTL07
-	   DATA >0820,MTL07
-	   DATA >08B0,MTL07
-	   DATA >0870,MTL09
-	   DATA >08C0,MTL09
-	   DATA >1100,MTL0A
-	   DATA >1190,MTL0A
-	   DATA >1130,MTL0B
-	   DATA >11C0,MTL0B
-	   DATA >02C8,MTL0F
-	   DATA >02F0,MTL0F
-	   DATA >0210,MTL10
-	   DATA >02D8,MTL10
-	   DATA >0288,MTL11
-	   DATA >02A8,MTL11
-	   DATA >0230,MTL13
-	   DATA >0250,MTL13
-	   DATA >1140,MTL14
-	   DATA >11D0,MTL14
-	   DATA >0D28,MTL15
-	   DATA >0D48,MTL15
-	   DATA >0270,MTL17
-	   DATA >0570,MTL17
-	   DATA >0E68,MTL17
-	   BYTE 112,192				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr08:
+       data >0019
+       data >08b0,mtl07
+       data >0800,mtl08
+       data >0848,mtl08
+       data >08d8,mtl08
+       data >0870,mtl09
+       data >11c0,mtl0a
+       data >11f0,mtl0b
+       data >0260,mtl0e
+       data >0548,mtl0e
+       data >0218,mtl0f
+       data >0590,mtl0f
+       data >0200,mtl10
+       data >0248,mtl10
+       data >02b0,mtl10
+       data >02e8,mtl10
+       data >0578,mtl10
+       data >0290,mtl11
+       data >02c8,mtl11
+       data >0d30,mtl12
+       data >0228,mtl13
+       data >1100,mtl14
+       data >1190,mtl14
+       data >0820,mtl19
+       data >0868,mtl19
+       data >08f8,mtl19
+       byte 112,192                            ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR0B  DATA >0017
-	   DATA >0858,MTL07
-	   DATA >0868,MTL07
-	   DATA >08A0,MTL07
-	   DATA >0CD0,MTL07
-	   DATA >0878,MTL08
-	   DATA >0800,MTL09
-	   DATA >1128,MTL0A
-	   DATA >1158,MTL0B
-	   DATA >1100,MTL0C
-	   DATA >1168,MTL0C
-	   DATA >11A8,MTL0C
-	   DATA >1190,MTL0D
-	   DATA >02A8,MTL0F
-	   DATA >02D0,MTL0F
-	   DATA >0248,MTL10
-	   DATA >02B8,MTL10
-	   DATA >05C8,MTL10
-	   DATA >02E0,MTL13
-	   DATA >11D0,MTL14
-	   DATA >0DE0,MTL15
-	   DATA >0200,MTL18
-	   DATA >0260,MTL18
-	   DATA >0898,MTL19
-	   BYTE 112,128				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr09:
+       data >0018
+       data >0868,mtl07
+       data >0800,mtl08
+       data >0890,mtl08
+       data >08d8,mtl08
+       data >0828,mtl09
+       data >1100,mtl0a
+       data >1148,mtl0a
+       data >1130,mtl0d
+       data >1178,mtl0d
+       data >0210,mtl0e
+       data >0288,mtl0e
+       data >0200,mtl0f
+       data >02f0,mtl0f
+       data >0590,mtl0f
+       data >0240,mtl10
+       data >02d8,mtl10
+       data >05a0,mtl10
+       data >0258,mtl11
+       data >0d90,mtl12
+       data >02b8,mtl13
+       data >11d0,mtl14
+       data >0820,mtl19
+       data >08b0,mtl19
+       data >08f8,mtl19
+       byte >00,>00                            ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR0C  DATA >0017
-	   DATA >0850,MTL07
-	   DATA >0888,MTL07
-	   DATA >08F0,MTL07
-	   DATA >0860,MTL08
-	   DATA >0898,MTL09
-	   DATA >1198,MTL0A
-	   DATA >11C8,MTL0B
-	   DATA >1130,MTL0C
-	   DATA >1170,MTL0C
-	   DATA >11D8,MTL0C
-	   DATA >1158,MTL0D
-	   DATA >0220,MTL0F
-	   DATA >02F0,MTL0F
-	   DATA >0E20,MTL0F
-	   DATA >0278,MTL10
-	   DATA >02D8,MTL10
-	   DATA >0520,MTL10
-	   DATA >0200,MTL13
-	   DATA >1100,MTL14
-	   DATA >0D00,MTL15
-	   DATA >0230,MTL18
-	   DATA >0290,MTL18
-	   DATA >0880,MTL19
-	   BYTE 112,104				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr0a:
+       data >0019
+       data >0800,mtl07
+       data >0810,mtl07
+       data >0820,mtl07
+       data >08b0,mtl07
+       data >0870,mtl09
+       data >08c0,mtl09
+       data >1100,mtl0a
+       data >1190,mtl0a
+       data >1130,mtl0b
+       data >11c0,mtl0b
+       data >02c8,mtl0f
+       data >02f0,mtl0f
+       data >0210,mtl10
+       data >02d8,mtl10
+       data >0288,mtl11
+       data >02a8,mtl11
+       data >0230,mtl13
+       data >0250,mtl13
+       data >1140,mtl14
+       data >11d0,mtl14
+       data >0d28,mtl15
+       data >0d48,mtl15
+       data >0270,mtl17
+       data >0570,mtl17
+       data >0e68,mtl17
+       byte 112,192                            ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR0D  DATA >0016
-	   DATA >0800,MTL07
-	   DATA >0838,MTL07
-	   DATA >08D0,MTL07
-	   DATA >08E0,MTL07
-	   DATA >08F0,MTL07
-	   DATA >0810,MTL08
-	   DATA >08A8,MTL08
-	   DATA >0848,MTL09
-	   DATA >1118,MTL0A
-	   DATA >1148,MTL0B
-	   DATA >1100,MTL0D
-	   DATA >1158,MTL0D
-	   DATA >0248,MTL0E
-	   DATA >02F0,MTL0F
-	   DATA >05A8,MTL11
-	   DATA >0D90,MTL12
-	   DATA >0288,MTL13
-	   DATA >11D0,MTL14
-	   DATA >0200,MTL18
-	   DATA >02A8,MTL18
-	   DATA >0830,MTL19
-	   DATA >08C8,MTL19
-	   BYTE 112,216				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr0b:
+       data >0017
+       data >0858,mtl07
+       data >0868,mtl07
+       data >08a0,mtl07
+       data >0cd0,mtl07
+       data >0878,mtl08
+       data >0800,mtl09
+       data >1128,mtl0a
+       data >1158,mtl0b
+       data >1100,mtl0c
+       data >1168,mtl0c
+       data >11a8,mtl0c
+       data >1190,mtl0d
+       data >02a8,mtl0f
+       data >02d0,mtl0f
+       data >0248,mtl10
+       data >02b8,mtl10
+       data >05c8,mtl10
+       data >02e0,mtl13
+       data >11d0,mtl14
+       data >0de0,mtl15
+       data >0200,mtl18
+       data >0260,mtl18
+       data >0898,mtl19
+       byte 112,128                            ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR0E  DATA >0016
-	   DATA >0800,MTL07
-	   DATA >0810,MTL07
-	   DATA >08C8,MTL07
-	   DATA >0820,MTL08
-	   DATA >08D8,MTL08
-	   DATA >0848,MTL09
-	   DATA >0888,MTL09
-	   DATA >1100,MTL0A
-	   DATA >1130,MTL0B
-	   DATA >1140,MTL0D
-	   DATA >11E8,MTL0D
-	   DATA >0280,MTL0E
-	   DATA >02B0,MTL0E
-	   DATA >0220,MTL10
-	   DATA >0200,MTL11
-	   DATA >02E0,MTL11
-	   DATA >1158,MTL14
-	   DATA >1188,MTL14
-	   DATA >11B8,MTL14
-	   DATA >0238,MTL18
-	   DATA >0840,MTL19
-	   DATA >08F8,MTL19
-	   BYTE 48,120				* Orchid y,x
-	   DATA SPRLB				* Sprite layout
+scr0c:
+       data >0017
+       data >0850,mtl07
+       data >0888,mtl07
+       data >08f0,mtl07
+       data >0860,mtl08
+       data >0898,mtl09
+       data >1198,mtl0a
+       data >11c8,mtl0b
+       data >1130,mtl0c
+       data >1170,mtl0c
+       data >11d8,mtl0c
+       data >1158,mtl0d
+       data >0220,mtl0f
+       data >02f0,mtl0f
+       data >0e20,mtl0f
+       data >0278,mtl10
+       data >02d8,mtl10
+       data >0520,mtl10
+       data >0200,mtl13
+       data >1100,mtl14
+       data >0d00,mtl15
+       data >0230,mtl18
+       data >0290,mtl18
+       data >0880,mtl19
+       byte 112,104                            ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR0F  DATA >0011
-	   DATA >0828,MTL07
-	   DATA >0800,MTL08
-	   DATA >08C0,MTL09
-	   DATA >1130,MTL0A
-	   DATA >1190,MTL0A
-	   DATA >1160,MTL0B
-	   DATA >11C0,MTL0B
-	   DATA >02D0,MTL0F
-	   DATA >02E0,MTL0F
-	   DATA >02F0,MTL0F
-	   DATA >0248,MTL10
-	   DATA >0260,MTL10
-	   DATA >1100,MTL14
-	   DATA >11D0,MTL14
-	   DATA >0200,MTL18
-	   DATA >0288,MTL18
-	   DATA >0820,MTL19
-	   BYTE 112,176				* Orchid y,x
-	   DATA SPRLA				** Sprite layout
+scr0d:
+       data >0016
+       data >0800,mtl07
+       data >0838,mtl07
+       data >08d0,mtl07
+       data >08e0,mtl07
+       data >08f0,mtl07
+       data >0810,mtl08
+       data >08a8,mtl08
+       data >0848,mtl09
+       data >1118,mtl0a
+       data >1148,mtl0b
+       data >1100,mtl0d
+       data >1158,mtl0d
+       data >0248,mtl0e
+       data >02f0,mtl0f
+       data >05a8,mtl11
+       data >0d90,mtl12
+       data >0288,mtl13
+       data >11d0,mtl14
+       data >0200,mtl18
+       data >02a8,mtl18
+       data >0830,mtl19
+       data >08c8,mtl19
+       byte 112,216                            ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR10  DATA >0017
-	   DATA >05C8,MTL00
-	   DATA >02C8,MTL03
-	   DATA >0800,MTL07
-	   DATA >0838,MTL07
-	   DATA >0890,MTL07
-	   DATA >08A0,MTL07
-	   DATA >0810,MTL08
-	   DATA >0868,MTL08
-	   DATA >1100,MTL0A
-	   DATA >1140,MTL0A
-	   DATA >1180,MTL0A
-	   DATA >1130,MTL0B
-	   DATA >1170,MTL0B
-	   DATA >11B0,MTL0B
-	   DATA >02A0,MTL0F
-	   DATA >0288,MTL10
-	   DATA >02B0,MTL10
-	   DATA >0248,MTL13
-	   DATA >0268,MTL17
-	   DATA >0280,MTL17
-	   DATA >0200,MTL18
-	   DATA >0830,MTL19
-	   DATA >0888,MTL19
-	   BYTE 112,48				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr0e:
+       data >0016
+       data >0800,mtl07
+       data >0810,mtl07
+       data >08c8,mtl07
+       data >0820,mtl08
+       data >08d8,mtl08
+       data >0848,mtl09
+       data >0888,mtl09
+       data >1100,mtl0a
+       data >1130,mtl0b
+       data >1140,mtl0d
+       data >11e8,mtl0d
+       data >0280,mtl0e
+       data >02b0,mtl0e
+       data >0220,mtl10
+       data >0200,mtl11
+       data >02e0,mtl11
+       data >1158,mtl14
+       data >1188,mtl14
+       data >11b8,mtl14
+       data >0238,mtl18
+       data >0840,mtl19
+       data >08f8,mtl19
+       byte 48,120                             ; Orchid y,x
+       data sprlb                              ; Sprite layout
 
-SCR11  DATA >0018
-	   DATA >0500,MTL00
-	   DATA >0200,MTL03
-	   DATA >08A0,MTL07
-	   DATA >08B0,MTL07
-	   DATA >08E0,MTL07
-	   DATA >08F0,MTL07
-	   DATA >0838,MTL08
-	   DATA >0878,MTL08
-	   DATA >11C0,MTL0A
-	   DATA >11F0,MTL0B
-	   DATA >1138,MTL0C
-	   DATA >0238,MTL0E
-	   DATA >0590,MTL0E
-	   DATA >02B0,MTL0F
-	   DATA >0298,MTL10
-	   DATA >0548,MTL10
-	   DATA >0578,MTL10
-	   DATA >0278,MTL11
-	   DATA >02E0,MTL11
-	   DATA >0D80,MTL12
-	   DATA >02C0,MTL13
-	   DATA >0D40,MTL15
-	   DATA >0858,MTL19
-	   DATA >0898,MTL19
-	   BYTE 112,216				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr0f:
+       data >0011
+       data >0828,mtl07
+       data >0800,mtl08
+       data >08c0,mtl09
+       data >1130,mtl0a
+       data >1190,mtl0a
+       data >1160,mtl0b
+       data >11c0,mtl0b
+       data >02d0,mtl0f
+       data >02e0,mtl0f
+       data >02f0,mtl0f
+       data >0248,mtl10
+       data >0260,mtl10
+       data >1100,mtl14
+       data >11d0,mtl14
+       data >0200,mtl18
+       data >0288,mtl18
+       data >0820,mtl19
+       byte 112,176                            ; Orchid y,x
+       data sprla                              ; Sprite layout
 
-SCR12  DATA >0014
-	   DATA >0878,MTL07
-	   DATA >08F0,MTL07
-	   DATA >08C8,MTL08
-	   DATA >0838,MTL09
-	   DATA >1100,MTL0A
-	   DATA >1130,MTL0B
-	   DATA >0230,MTL0E
-	   DATA >0220,MTL0F
-	   DATA >0260,MTL10
-	   DATA >02E8,MTL10
-	   DATA >05C8,MTL10
-	   DATA >02C8,MTL11
-	   DATA >0D90,MTL12
-	   DATA >0200,MTL13
-	   DATA >0288,MTL13
-	   DATA >02A8,MTL13
-	   DATA >1140,MTL14
-	   DATA >11D0,MTL14
-	   DATA >0D00,MTL15
-	   DATA >08E8,MTL19
-	   BYTE 48,32				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr10:
+       data >0017
+       data >05c8,mtl00
+       data >02c8,mtl03
+       data >0800,mtl07
+       data >0838,mtl07
+       data >0890,mtl07
+       data >08a0,mtl07
+       data >0810,mtl08
+       data >0868,mtl08
+       data >1100,mtl0a
+       data >1140,mtl0a
+       data >1180,mtl0a
+       data >1130,mtl0b
+       data >1170,mtl0b
+       data >11b0,mtl0b
+       data >02a0,mtl0f
+       data >0288,mtl10
+       data >02b0,mtl10
+       data >0248,mtl13
+       data >0268,mtl17
+       data >0280,mtl17
+       data >0200,mtl18
+       data >0830,mtl19
+       data >0888,mtl19
+       byte 112,48                             ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR13  DATA >000D
-	   DATA >0230,MTL0E
-	   DATA >0220,MTL0F
-	   DATA >05D0,MTL0F
-	   DATA >02C8,MTL10
-	   DATA >0520,MTL10
-	   DATA >02A8,MTL11
-	   DATA >0D00,MTL12
-	   DATA >0DC0,MTL12
-	   DATA >0200,MTL13
-	   DATA >02E0,MTL13
-	   DATA >1140,MTL14
-	   DATA >1190,MTL14
-	   DATA >0260,MTL18
-	   BYTE 80,120				* Orchid y,x
-	   DATA SPRLA				** Sprite layout
+scr11:
+       data >0018
+       data >0500,mtl00
+       data >0200,mtl03
+       data >08a0,mtl07
+       data >08b0,mtl07
+       data >08e0,mtl07
+       data >08f0,mtl07
+       data >0838,mtl08
+       data >0878,mtl08
+       data >11c0,mtl0a
+       data >11f0,mtl0b
+       data >1138,mtl0c
+       data >0238,mtl0e
+       data >0590,mtl0e
+       data >02b0,mtl0f
+       data >0298,mtl10
+       data >0548,mtl10
+       data >0578,mtl10
+       data >0278,mtl11
+       data >02e0,mtl11
+       data >0d80,mtl12
+       data >02c0,mtl13
+       data >0d40,mtl15
+       data >0858,mtl19
+       data >0898,mtl19
+       byte 112,216                            ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR14  DATA >0018
-	   DATA >08C8,MTL07
-	   DATA >0800,MTL08
-	   DATA >08D8,MTL08
-	   DATA >0828,MTL09
-	   DATA >11C0,MTL0A
-	   DATA >11F0,MTL0B
-	   DATA >0238,MTL0E
-	   DATA >02A8,MTL0E
-	   DATA >05D0,MTL0E
-	   DATA >0268,MTL0F
-	   DATA >02F0,MTL0F
-	   DATA >0568,MTL0F
-	   DATA >0200,MTL10
-	   DATA >02D8,MTL10
-	   DATA >0218,MTL11
-	   DATA >0288,MTL11
-	   DATA >0D30,MTL12
-	   DATA >1100,MTL14
-	   DATA >1190,MTL14
-	   DATA >0DE0,MTL15
-	   DATA >0868,MTL16
-	   DATA >0520,MTL18
-	   DATA >0820,MTL19
-	   DATA >08F8,MTL19
-	   BYTE 112,176				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr12:
+       data >0014
+       data >0878,mtl07
+       data >08f0,mtl07
+       data >08c8,mtl08
+       data >0838,mtl09
+       data >1100,mtl0a
+       data >1130,mtl0b
+       data >0230,mtl0e
+       data >0220,mtl0f
+       data >0260,mtl10
+       data >02e8,mtl10
+       data >05c8,mtl10
+       data >02c8,mtl11
+       data >0d90,mtl12
+       data >0200,mtl13
+       data >0288,mtl13
+       data >02a8,mtl13
+       data >1140,mtl14
+       data >11d0,mtl14
+       data >0d00,mtl15
+       data >08e8,mtl19
+       byte 48,32                              ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR15  DATA >0010
-	   DATA >05C8,MTL00
-	   DATA >02C8,MTL03
-	   DATA >0800,MTL07
-	   DATA >0850,MTL07
-	   DATA >0860,MTL07
-	   DATA >0810,MTL09
-	   DATA >1100,MTL0C
-	   DATA >1140,MTL0C
-	   DATA >1128,MTL0D
-	   DATA >0200,MTL0E
-	   DATA >0250,MTL10
-	   DATA >0230,MTL11
-	   DATA >0268,MTL11
-	   DATA >0D88,MTL12
-	   DATA >0288,MTL13
-	   DATA >02A8,MTL13
-	   BYTE 112,32				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr13:
+       data >000d
+       data >0230,mtl0e
+       data >0220,mtl0f
+       data >05d0,mtl0f
+       data >02c8,mtl10
+       data >0520,mtl10
+       data >02a8,mtl11
+       data >0d00,mtl12
+       data >0dc0,mtl12
+       data >0200,mtl13
+       data >02e0,mtl13
+       data >1140,mtl14
+       data >1190,mtl14
+       data >0260,mtl18
+       byte 80,120                             ; Orchid y,x
+       data sprla                              ; Sprite layout
 
-SCR16  DATA >0018
-	   DATA >05D0,MTL07
-	   DATA >1130,MTL0A
-	   DATA >11C0,MTL0A
-	   DATA >1160,MTL0B
-	   DATA >11F0,MTL0B
-	   DATA >1100,MTL0D
-	   DATA >1118,MTL0D
-	   DATA >1190,MTL0D
-	   DATA >11A8,MTL0D
-	   DATA >0268,MTL0F
-	   DATA >02A0,MTL0F
-	   DATA >05C0,MTL0F
-	   DATA >0E20,MTL0F
-	   DATA >0288,MTL10
-	   DATA >02B0,MTL10
-	   DATA >02C8,MTL10
-	   DATA >0520,MTL10
-	   DATA >0EC8,MTL10
-	   DATA >0200,MTL13
-	   DATA >02E0,MTL13
-	   DATA >0D00,MTL15
-	   DATA >0DE0,MTL15
-	   DATA >0220,MTL18
-	   DATA >0868,MTL1A
-	   BYTE 112,168				* Orchid y,x
-	   DATA SPRLA				** Sprite layout
+scr14:
+       data >0018
+       data >08c8,mtl07
+       data >0800,mtl08
+       data >08d8,mtl08
+       data >0828,mtl09
+       data >11c0,mtl0a
+       data >11f0,mtl0b
+       data >0238,mtl0e
+       data >02a8,mtl0e
+       data >05d0,mtl0e
+       data >0268,mtl0f
+       data >02f0,mtl0f
+       data >0568,mtl0f
+       data >0200,mtl10
+       data >02d8,mtl10
+       data >0218,mtl11
+       data >0288,mtl11
+       data >0d30,mtl12
+       data >1100,mtl14
+       data >1190,mtl14
+       data >0de0,mtl15
+       data >0868,mtl16
+       data >0520,mtl18
+       data >0820,mtl19
+       data >08f8,mtl19
+       byte 112,176                            ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR17  DATA >0018
-	   DATA >0800,MTL07
-	   DATA >0810,MTL07
-	   DATA >0848,MTL07
-	   DATA >0890,MTL07
-	   DATA >08E0,MTL07
-	   DATA >08F0,MTL07
-	   DATA >0820,MTL08
-	   DATA >08A0,MTL09
-	   DATA >1170,MTL0D
-	   DATA >11B8,MTL0D
-	   DATA >0218,MTL0E
-	   DATA >0288,MTL0E
-	   DATA >0248,MTL0F
-	   DATA >02F0,MTL0F
-	   DATA >0200,MTL10
-	   DATA >02D8,MTL10
-	   DATA >02B8,MTL11
-	   DATA >0538,MTL11
-	   DATA >0D30,MTL12
-	   DATA >0258,MTL13
-	   DATA >1100,MTL14
-	   DATA >1188,MTL14
-	   DATA >11D0,MTL14
-	   DATA >0840,MTL19
-	   BYTE 112,200				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr15:
+       data >0010
+       data >05c8,mtl00
+       data >02c8,mtl03
+       data >0800,mtl07
+       data >0850,mtl07
+       data >0860,mtl07
+       data >0810,mtl09
+       data >1100,mtl0c
+       data >1140,mtl0c
+       data >1128,mtl0d
+       data >0200,mtl0e
+       data >0250,mtl10
+       data >0230,mtl11
+       data >0268,mtl11
+       data >0d88,mtl12
+       data >0288,mtl13
+       data >02a8,mtl13
+       byte 112,32                             ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR18  DATA >0017
-	   DATA >05D0,MTL07
-	   DATA >1118,MTL0A
-	   DATA >1148,MTL0B
-	   DATA >1100,MTL0D
-	   DATA >11E8,MTL0D
-	   DATA >02A0,MTL0E
-	   DATA >0290,MTL0F
-	   DATA >02D0,MTL0F
-	   DATA >0520,MTL0F
-	   DATA >0E20,MTL0F
-	   DATA >0240,MTL10
-	   DATA >05B8,MTL10
-	   DATA >0EC8,MTL10
-	   DATA >0220,MTL11
-	   DATA >0258,MTL11
-	   DATA >0200,MTL13
-	   DATA >02E0,MTL13
-	   DATA >1158,MTL14
-	   DATA >1188,MTL14
-	   DATA >11B8,MTL14
-	   DATA >0D00,MTL15
-	   DATA >0DE0,MTL15
-	   DATA >0858,MTL16
-	   BYTE 48,120				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr16:
+       data >0018
+       data >05d0,mtl07
+       data >1130,mtl0a
+       data >11c0,mtl0a
+       data >1160,mtl0b
+       data >11f0,mtl0b
+       data >1100,mtl0d
+       data >1118,mtl0d
+       data >1190,mtl0d
+       data >11a8,mtl0d
+       data >0268,mtl0f
+       data >02a0,mtl0f
+       data >05c0,mtl0f
+       data >0e20,mtl0f
+       data >0288,mtl10
+       data >02b0,mtl10
+       data >02c8,mtl10
+       data >0520,mtl10
+       data >0ec8,mtl10
+       data >0200,mtl13
+       data >02e0,mtl13
+       data >0d00,mtl15
+       data >0de0,mtl15
+       data >0220,mtl18
+       data >0868,mtl1a
+       byte 112,168                            ; Orchid y,x
+       data sprla                              ; Sprite layout
 
-SCR19  DATA >0012
-	   DATA >0800,MTL08
-	   DATA >1118,MTL0A
-	   DATA >11C0,MTL0A
-	   DATA >1148,MTL0B
-	   DATA >11F0,MTL0B
-	   DATA >1100,MTL0D
-	   DATA >1158,MTL0D
-	   DATA >0248,MTL0E
-	   DATA >05D0,MTL0F
-	   DATA >02A8,MTL10
-	   DATA >02C0,MTL10
-	   DATA >0288,MTL11
-	   DATA >02E0,MTL13
-	   DATA >1190,MTL14
-	   DATA >0DE0,MTL15
-	   DATA >02D8,MTL17
-	   DATA >0200,MTL18
-	   DATA >0820,MTL19
-	   BYTE 112,80				* Orchid y,x
-	   DATA SPRLA				** Sprite layout
+scr17:
+       data >0018
+       data >0800,mtl07
+       data >0810,mtl07
+       data >0848,mtl07
+       data >0890,mtl07
+       data >08e0,mtl07
+       data >08f0,mtl07
+       data >0820,mtl08
+       data >08a0,mtl09
+       data >1170,mtl0d
+       data >11b8,mtl0d
+       data >0218,mtl0e
+       data >0288,mtl0e
+       data >0248,mtl0f
+       data >02f0,mtl0f
+       data >0200,mtl10
+       data >02d8,mtl10
+       data >02b8,mtl11
+       data >0538,mtl11
+       data >0d30,mtl12
+       data >0258,mtl13
+       data >1100,mtl14
+       data >1188,mtl14
+       data >11d0,mtl14
+       data >0840,mtl19
+       byte 112,200                            ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR1A  DATA >0010
-	   DATA >0500,MTL00
-	   DATA >0200,MTL03
-	   DATA >0898,MTL08
-	   DATA >08C0,MTL09
-	   DATA >11A8,MTL0A
-	   DATA >11D8,MTL0B
-	   DATA >1138,MTL0C
-	   DATA >1180,MTL0C
-	   DATA >11E8,MTL0D
-	   DATA >0238,MTL0E
-	   DATA >0290,MTL0E
-	   DATA >02D0,MTL0E
-	   DATA >02C0,MTL0F
-	   DATA >0278,MTL10
-	   DATA >0850,MTL16
-	   DATA >08B8,MTL19
-	   BYTE 112,152				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr18:
+       data >0017
+       data >05d0,mtl07
+       data >1118,mtl0a
+       data >1148,mtl0b
+       data >1100,mtl0d
+       data >11e8,mtl0d
+       data >02a0,mtl0e
+       data >0290,mtl0f
+       data >02d0,mtl0f
+       data >0520,mtl0f
+       data >0e20,mtl0f
+       data >0240,mtl10
+       data >05b8,mtl10
+       data >0ec8,mtl10
+       data >0220,mtl11
+       data >0258,mtl11
+       data >0200,mtl13
+       data >02e0,mtl13
+       data >1158,mtl14
+       data >1188,mtl14
+       data >11b8,mtl14
+       data >0d00,mtl15
+       data >0de0,mtl15
+       data >0858,mtl16
+       byte 48,120                             ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-*	   This is the starting screen
-SCR1B  DATA >0015
-	   DATA >0520,MTL07
-	   DATA >0CD0,MTL07
-	   DATA >1158,MTL0A
-	   DATA >11C0,MTL0A
-	   DATA >1188,MTL0B
-	   DATA >11F0,MTL0B
-	   DATA >1118,MTL0C
-	   DATA >1198,MTL0C
-	   DATA >1100,MTL0D
-	   DATA >1140,MTL0D
-	   DATA >0220,MTL0F
-	   DATA >0288,MTL0F
-	   DATA >0530,MTL0F
-	   DATA >05C8,MTL10
-	   DATA >0E20,MTL10
-	   DATA >0200,MTL13
-	   DATA >02E0,MTL13
-	   DATA >0D00,MTL15
-	   DATA >0DE0,MTL15
-	   DATA >0230,MTL18
-	   DATA >0298,MTL18
-	   BYTE 80,120				* Orchid y,x
-	   DATA SPRLA				** Sprite layout
+scr19:
+       data >0012
+       data >0800,mtl08
+       data >1118,mtl0a
+       data >11c0,mtl0a
+       data >1148,mtl0b
+       data >11f0,mtl0b
+       data >1100,mtl0d
+       data >1158,mtl0d
+       data >0248,mtl0e
+       data >05d0,mtl0f
+       data >02a8,mtl10
+       data >02c0,mtl10
+       data >0288,mtl11
+       data >02e0,mtl13
+       data >1190,mtl14
+       data >0de0,mtl15
+       data >02d8,mtl17
+       data >0200,mtl18
+       data >0820,mtl19
+       byte 112,80                             ; Orchid y,x
+       data sprla                              ; Sprite layout
 
-SCR1C  DATA >0015
-	   DATA >0800,MTL07
-	   DATA >0810,MTL07
-	   DATA >08C8,MTL07
-	   DATA >0820,MTL08
-	   DATA >08D8,MTL08
-	   DATA >0848,MTL09
-	   DATA >0888,MTL09
-	   DATA >1100,MTL0A
-	   DATA >11C0,MTL0A
-	   DATA >1130,MTL0B
-	   DATA >11F0,MTL0B
-	   DATA >0280,MTL0E
-	   DATA >02B0,MTL0E
-	   DATA >0220,MTL10
-	   DATA >0200,MTL11
-	   DATA >02E0,MTL11
-	   DATA >1140,MTL14
-	   DATA >1190,MTL14
-	   DATA >0238,MTL18
-	   DATA >0840,MTL19
-	   DATA >08F8,MTL19
-	   BYTE 48,120				* Orchid y,x
-	   DATA SPRLB				* Sprite layout
+scr1a:
+       data >0010
+       data >0500,mtl00
+       data >0200,mtl03
+       data >0898,mtl08
+       data >08c0,mtl09
+       data >11a8,mtl0a
+       data >11d8,mtl0b
+       data >1138,mtl0c
+       data >1180,mtl0c
+       data >11e8,mtl0d
+       data >0238,mtl0e
+       data >0290,mtl0e
+       data >02d0,mtl0e
+       data >02c0,mtl0f
+       data >0278,mtl10
+       data >0850,mtl16
+       data >08b8,mtl19
+       byte 112,152                            ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR1D  DATA >0016
-	   DATA >0800,MTL07
-	   DATA >0810,MTL07
-	   DATA >0858,MTL07
-	   DATA >0868,MTL07
-	   DATA >0878,MTL08
-	   DATA >08D8,MTL08
-	   DATA >0288,MTL0E
-	   DATA >0240,MTL0F
-	   DATA >0268,MTL0F
-	   DATA >0250,MTL10
-	   DATA >02E0,MTL10
-	   DATA >0200,MTL11
-	   DATA >0220,MTL13
-	   DATA >02B8,MTL13
-	   DATA >0898,MTL19
-	   DATA >08F8,MTL19
-	   DATA >1100,MTL1C
-	   DATA >11E0,MTL1C
-	   DATA >1120,MTL1D
-	   DATA >11C0,MTL1D
-	   DATA >1140,MTL1E
-	   DATA >1188,MTL1F
-	   BYTE 112,120				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+* This is the starting screen
+scr1b:
+       data >0015
+       data >0520,mtl07
+       data >0cd0,mtl07
+       data >1158,mtl0a
+       data >11c0,mtl0a
+       data >1188,mtl0b
+       data >11f0,mtl0b
+       data >1118,mtl0c
+       data >1198,mtl0c
+       data >1100,mtl0d
+       data >1140,mtl0d
+       data >0220,mtl0f
+       data >0288,mtl0f
+       data >0530,mtl0f
+       data >05c8,mtl10
+       data >0e20,mtl10
+       data >0200,mtl13
+       data >02e0,mtl13
+       data >0d00,mtl15
+       data >0de0,mtl15
+       data >0230,mtl18
+       data >0298,mtl18
+       byte 80,120                             ; Orchid y,x
+       data sprla                              ; Sprite layout
 
-SCR1E  DATA >0014
-	   DATA >0800,MTL08
-	   DATA >08D8,MTL08
-	   DATA >0840,MTL09
-	   DATA >0898,MTL09
-	   DATA >0220,MTL0F
-	   DATA >02D0,MTL10
-	   DATA >02E8,MTL10
-	   DATA >0200,MTL11
-	   DATA >0230,MTL18
-	   DATA >0288,MTL18
-	   DATA >0820,MTL19
-	   DATA >08F8,MTL19
-	   DATA >1100,MTL1D
-	   DATA >1120,MTL1D
-	   DATA >1140,MTL1D
-	   DATA >1160,MTL1D
-	   DATA >1180,MTL1D
-	   DATA >11A0,MTL1D
-	   DATA >11C0,MTL1D
-	   DATA >11E0,MTL1D
-	   BYTE 112,128				* Orchid y,x
-	   DATA SPRLC				* Sprite layout
+scr1c:
+       data >0015
+       data >0800,mtl07
+       data >0810,mtl07
+       data >08c8,mtl07
+       data >0820,mtl08
+       data >08d8,mtl08
+       data >0848,mtl09
+       data >0888,mtl09
+       data >1100,mtl0a
+       data >11c0,mtl0a
+       data >1130,mtl0b
+       data >11f0,mtl0b
+       data >0280,mtl0e
+       data >02b0,mtl0e
+       data >0220,mtl10
+       data >0200,mtl11
+       data >02e0,mtl11
+       data >1140,mtl14
+       data >1190,mtl14
+       data >0238,mtl18
+       data >0840,mtl19
+       data >08f8,mtl19
+       byte 48,120                             ; Orchid y,x
+       data sprlb                              ; Sprite layout
 
-SCR1F  DATA >0015
-	   DATA >05C8,MTL00
-	   DATA >02C8,MTL03
-	   DATA >0828,MTL07
-	   DATA >0860,MTL07
-	   DATA >08A8,MTL07
-	   DATA >08B8,MTL07
-	   DATA >0800,MTL08
-	   DATA >0838,MTL08
-	   DATA >1100,MTL0A
-	   DATA >1130,MTL0B
-	   DATA >1140,MTL0C
-	   DATA >0228,MTL0E
-	   DATA >0218,MTL0F
-	   DATA >0200,MTL10
-	   DATA >0258,MTL10
-	   DATA >02A8,MTL10
-	   DATA >0D88,MTL12
-	   DATA >0288,MTL13
-	   DATA >0280,MTL17
-	   DATA >0820,MTL19
-	   DATA >0858,MTL19
-	   BYTE 112,112				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr1d:
+       data >0016
+       data >0800,mtl07
+       data >0810,mtl07
+       data >0858,mtl07
+       data >0868,mtl07
+       data >0878,mtl08
+       data >08d8,mtl08
+       data >0288,mtl0e
+       data >0240,mtl0f
+       data >0268,mtl0f
+       data >0250,mtl10
+       data >02e0,mtl10
+       data >0200,mtl11
+       data >0220,mtl13
+       data >02b8,mtl13
+       data >0898,mtl19
+       data >08f8,mtl19
+       data >1100,mtl1c
+       data >11e0,mtl1c
+       data >1120,mtl1d
+       data >11c0,mtl1d
+       data >1140,mtl1e
+       data >1188,mtl1f
+       byte 112,120                            ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR20  DATA >0012
-	   DATA >0500,MTL00
-	   DATA >0238,MTL02
-	   DATA >0200,MTL03
-	   DATA >08A0,MTL07
-	   DATA >08B0,MTL07
-	   DATA >0878,MTL08
-	   DATA >0838,MTL09
-	   DATA >08C0,MTL09
-	   DATA >1138,MTL0C
-	   DATA >11D8,MTL0C
-	   DATA >1180,MTL0D
-	   DATA >0278,MTL0E
-	   DATA >02B8,MTL0E
-	   DATA >02A8,MTL0F
-	   DATA >0250,MTL10
-	   DATA >02E8,MTL10
-	   DATA >0D98,MTL12
-	   DATA >0898,MTL19
-	   BYTE 112,64				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr1e:
+       data >0014
+       data >0800,mtl08
+       data >08d8,mtl08
+       data >0840,mtl09
+       data >0898,mtl09
+       data >0220,mtl0f
+       data >02d0,mtl10
+       data >02e8,mtl10
+       data >0200,mtl11
+       data >0230,mtl18
+       data >0288,mtl18
+       data >0820,mtl19
+       data >08f8,mtl19
+       data >1100,mtl1d
+       data >1120,mtl1d
+       data >1140,mtl1d
+       data >1160,mtl1d
+       data >1180,mtl1d
+       data >11a0,mtl1d
+       data >11c0,mtl1d
+       data >11e0,mtl1d
+       byte 112,128                            ; Orchid y,x
+       data sprlc                              ; Sprite layout
 
-SCR21  DATA >0012
-	   DATA >1100,MTL1C
-	   DATA >11E0,MTL1C
-	   DATA >1120,MTL1D
-	   DATA >1140,MTL1D
-	   DATA >1160,MTL1D
-	   DATA >1180,MTL1D
-	   DATA >11A0,MTL1D
-	   DATA >11C0,MTL1D
-	   DATA >0200,MTL20
-	   DATA >0220,MTL21
-	   DATA >02A0,MTL21
-	   DATA >0260,MTL22
-	   DATA >0288,MTL23
-	   DATA >02E0,MTL24
-	   DATA >0500,MTL25
-	   DATA >0B00,MTL25
-	   DATA >05E0,MTL26
-	   DATA >0BE0,MTL26
-	   BYTE 112,192				* Orchid y,x
-	   DATA SPRLA				** Sprite layout
+scr1f:
+       data >0015
+       data >05c8,mtl00
+       data >02c8,mtl03
+       data >0828,mtl07
+       data >0860,mtl07
+       data >08a8,mtl07
+       data >08b8,mtl07
+       data >0800,mtl08
+       data >0838,mtl08
+       data >1100,mtl0a
+       data >1130,mtl0b
+       data >1140,mtl0c
+       data >0228,mtl0e
+       data >0218,mtl0f
+       data >0200,mtl10
+       data >0258,mtl10
+       data >02a8,mtl10
+       data >0d88,mtl12
+       data >0288,mtl13
+       data >0280,mtl17
+       data >0820,mtl19
+       data >0858,mtl19
+       byte 112,112                            ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-*	   This is the final screen
-SCR22  DATA >0012
-	   DATA >0948,MTL15
-	   DATA >0998,MTL15
-	   DATA >0868,MTL1B
-	   DATA >1100,MTL1C
-	   DATA >11E0,MTL1C
-	   DATA >1120,MTL1D
-	   DATA >11C0,MTL1D
-	   DATA >1140,MTL1E
-	   DATA >1188,MTL1F
-	   DATA >0200,MTL20
-	   DATA >0220,MTL21
-	   DATA >0260,MTL21
-	   DATA >02A0,MTL21
-	   DATA >02E0,MTL24
-	   DATA >0500,MTL25
-	   DATA >0B00,MTL25
-	   DATA >05E0,MTL26
-	   DATA >0BE0,MTL26
-	   BYTE 56,48				* Orchid y,x
-	   DATA SPRLF				* Sprite layout
+scr20:
+       data >0012
+       data >0500,mtl00
+       data >0238,mtl02
+       data >0200,mtl03
+       data >08a0,mtl07
+       data >08b0,mtl07
+       data >0878,mtl08
+       data >0838,mtl09
+       data >08c0,mtl09
+       data >1138,mtl0c
+       data >11d8,mtl0c
+       data >1180,mtl0d
+       data >0278,mtl0e
+       data >02b8,mtl0e
+       data >02a8,mtl0f
+       data >0250,mtl10
+       data >02e8,mtl10
+       data >0d98,mtl12
+       data >0898,mtl19
+       byte 112,64                             ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR23  DATA >0011
-	   DATA >05C8,MTL00
-	   DATA >02C8,MTL03
-	   DATA >0800,MTL07
-	   DATA >0890,MTL07
-	   DATA >0870,MTL08
-	   DATA >0810,MTL09
-	   DATA >1188,MTL0A
-	   DATA >11B8,MTL0B
-	   DATA >1100,MTL0C
-	   DATA >0200,MTL0E
-	   DATA >0520,MTL0E
-	   DATA >02B8,MTL0F
-	   DATA >02A0,MTL10
-	   DATA >0230,MTL11
-	   DATA >0280,MTL11
-	   DATA >0D28,MTL12
-	   DATA >0250,MTL13
-	   BYTE >00,>00				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr21:
+       data >0012
+       data >1100,mtl1c
+       data >11e0,mtl1c
+       data >1120,mtl1d
+       data >1140,mtl1d
+       data >1160,mtl1d
+       data >1180,mtl1d
+       data >11a0,mtl1d
+       data >11c0,mtl1d
+       data >0200,mtl20
+       data >0220,mtl21
+       data >02a0,mtl21
+       data >0260,mtl22
+       data >0288,mtl23
+       data >02e0,mtl24
+       data >0500,mtl25
+       data >0b00,mtl25
+       data >05e0,mtl26
+       data >0be0,mtl26
+       byte 112,192                            ; Orchid y,x
+       data sprla                              ; Sprite layout
 
-SCR24  DATA >0014
-	   DATA >0840,MTL07
-	   DATA >08E0,MTL07
-	   DATA >08F0,MTL07
-	   DATA >0850,MTL08
-	   DATA >08B8,MTL08
-	   DATA >0800,MTL09
-	   DATA >0878,MTL09
-	   DATA >1140,MTL0A
-	   DATA >1170,MTL0B
-	   DATA >1118,MTL0C
-	   DATA >11B0,MTL0C
-	   DATA >11D8,MTL0C
-	   DATA >1100,MTL0D
-	   DATA >1180,MTL14
-	   DATA >0870,MTL19
-	   DATA >08D8,MTL19
-	   DATA >0200,MTL21
-	   DATA >0240,MTL21
-	   DATA >0280,MTL21
-	   DATA >02C0,MTL21
-	   BYTE 48,56				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+* This is the final screen
+scr22:
+       data >0012
+       data >0948,mtl15
+       data >0998,mtl15
+       data >0868,mtl1b
+       data >1100,mtl1c
+       data >11e0,mtl1c
+       data >1120,mtl1d
+       data >11c0,mtl1d
+       data >1140,mtl1e
+       data >1188,mtl1f
+       data >0200,mtl20
+       data >0220,mtl21
+       data >0260,mtl21
+       data >02a0,mtl21
+       data >02e0,mtl24
+       data >0500,mtl25
+       data >0b00,mtl25
+       data >05e0,mtl26
+       data >0be0,mtl26
+       byte 56,48                              ; Orchid y,x
+       data sprlf                              ; Sprite layout
 
-SCR25  DATA >0017
-	   DATA >0868,MTL07
-	   DATA >0878,MTL07
-	   DATA >08B0,MTL07
-	   DATA >0800,MTL08
-	   DATA >0888,MTL08
-	   DATA >0828,MTL09
-	   DATA >08C0,MTL09
-	   DATA >11C0,MTL0A
-	   DATA >11F0,MTL0B
-	   DATA >1148,MTL0C
-	   DATA >1100,MTL0D
-	   DATA >1118,MTL0D
-	   DATA >1130,MTL0D
-	   DATA >1190,MTL0D
-	   DATA >11A8,MTL0D
-	   DATA >0820,MTL19
-	   DATA >08A8,MTL19
-	   DATA >0220,MTL21
-	   DATA >02A0,MTL21
-	   DATA >0260,MTL22
-	   DATA >0288,MTL23
-	   DATA >0200,MTL27
-	   DATA >02E0,MTL27
-	   BYTE 112,216				* Orchid y,x
-	   DATA SPRLC				* Sprite layout
+scr23:
+       data >0011
+       data >05c8,mtl00
+       data >02c8,mtl03
+       data >0800,mtl07
+       data >0890,mtl07
+       data >0870,mtl08
+       data >0810,mtl09
+       data >1188,mtl0a
+       data >11b8,mtl0b
+       data >1100,mtl0c
+       data >0200,mtl0e
+       data >0520,mtl0e
+       data >02b8,mtl0f
+       data >02a0,mtl10
+       data >0230,mtl11
+       data >0280,mtl11
+       data >0d28,mtl12
+       data >0250,mtl13
+       byte >00,>00                            ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR26  DATA >0014
-	   DATA >0800,MTL08
-	   DATA >1118,MTL0A
-	   DATA >11C0,MTL0A
-	   DATA >1148,MTL0B
-	   DATA >11F0,MTL0B
-	   DATA >1100,MTL0D
-	   DATA >1158,MTL0D
-	   DATA >0248,MTL0E
-	   DATA >05D0,MTL0F
-	   DATA >02A8,MTL10
-	   DATA >02C0,MTL10
-	   DATA >0288,MTL11
-	   DATA >02E0,MTL13
-	   DATA >1190,MTL14
-	   DATA >0D28,MTL15
-	   DATA >0DE0,MTL15
-	   DATA >0828,MTL16
-	   DATA >02D8,MTL17
-	   DATA >0200,MTL18
-	   DATA >0820,MTL19
-	   BYTE 48,64				* Orchid y,x
-	   DATA SPRLA				** Sprite layout
+scr24:
+       data >0014
+       data >0840,mtl07
+       data >08e0,mtl07
+       data >08f0,mtl07
+       data >0850,mtl08
+       data >08b8,mtl08
+       data >0800,mtl09
+       data >0878,mtl09
+       data >1140,mtl0a
+       data >1170,mtl0b
+       data >1118,mtl0c
+       data >11b0,mtl0c
+       data >11d8,mtl0c
+       data >1100,mtl0d
+       data >1180,mtl14
+       data >0870,mtl19
+       data >08d8,mtl19
+       data >0200,mtl21
+       data >0240,mtl21
+       data >0280,mtl21
+       data >02c0,mtl21
+       byte 48,56                              ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR27  DATA >0011
-	   DATA >0500,MTL00
-	   DATA >0200,MTL03
-	   DATA >0850,MTL08
-	   DATA >08B8,MTL09
-	   DATA >1138,MTL0A
-	   DATA >1168,MTL0B
-	   DATA >1178,MTL0C
-	   DATA >0238,MTL0E
-	   DATA >05B8,MTL0E
-	   DATA >02F0,MTL0F
-	   DATA >05F0,MTL0F
-	   DATA >02D8,MTL10
-	   DATA >02B8,MTL11
-	   DATA >0DC0,MTL12
-	   DATA >0278,MTL13
-	   DATA >0298,MTL13
-	   DATA >0870,MTL19
-	   BYTE 112,160				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr25:
+       data >0017
+       data >0868,mtl07
+       data >0878,mtl07
+       data >08b0,mtl07
+       data >0800,mtl08
+       data >0888,mtl08
+       data >0828,mtl09
+       data >08c0,mtl09
+       data >11c0,mtl0a
+       data >11f0,mtl0b
+       data >1148,mtl0c
+       data >1100,mtl0d
+       data >1118,mtl0d
+       data >1130,mtl0d
+       data >1190,mtl0d
+       data >11a8,mtl0d
+       data >0820,mtl19
+       data >08a8,mtl19
+       data >0220,mtl21
+       data >02a0,mtl21
+       data >0260,mtl22
+       data >0288,mtl23
+       data >0200,mtl27
+       data >02e0,mtl27
+       byte 112,216                            ; Orchid y,x
+       data sprlc                              ; Sprite layout
 
-SCR28  DATA >000F
-	   DATA >0500,MTL00
-	   DATA >0200,MTL03
-	   DATA >1438,MTL04
-	   DATA >1140,MTL05
-	   DATA >1180,MTL05
-	   DATA >11C0,MTL05
-	   DATA >0838,MTL07
-	   DATA >0848,MTL07
-	   DATA >08F0,MTL07
-	   DATA >0858,MTL09
-	   DATA >0898,MTL09
-	   DATA >0298,MTL0F
-	   DATA >0238,MTL10
-	   DATA >0250,MTL18
-	   DATA >02B8,MTL18
-	   BYTE 112,80				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr26:
+       data >0014
+       data >0800,mtl08
+       data >1118,mtl0a
+       data >11c0,mtl0a
+       data >1148,mtl0b
+       data >11f0,mtl0b
+       data >1100,mtl0d
+       data >1158,mtl0d
+       data >0248,mtl0e
+       data >05d0,mtl0f
+       data >02a8,mtl10
+       data >02c0,mtl10
+       data >0288,mtl11
+       data >02e0,mtl13
+       data >1190,mtl14
+       data >0d28,mtl15
+       data >0de0,mtl15
+       data >0828,mtl16
+       data >02d8,mtl17
+       data >0200,mtl18
+       data >0820,mtl19
+       byte 48,64                              ; Orchid y,x
+       data sprla                              ; Sprite layout
 
-SCR29  DATA >000F
-	   DATA >1100,MTL05
-	   DATA >1140,MTL05
-	   DATA >1180,MTL05
-	   DATA >11C0,MTL05
-	   DATA >08F0,MTL07
-	   DATA >08C8,MTL08
-	   DATA >0800,MTL09
-	   DATA >0888,MTL09
-	   DATA >0248,MTL0E
-	   DATA >0278,MTL11
-	   DATA >02E0,MTL11
-	   DATA >0840,MTL16
-	   DATA >0200,MTL18
-	   DATA >0298,MTL18
-	   DATA >08E8,MTL19
-	   BYTE 112,192				* Orchid y,x
-	   DATA SPRLE				* Sprite layout
+scr27:
+       data >0011
+       data >0500,mtl00
+       data >0200,mtl03
+       data >0850,mtl08
+       data >08b8,mtl09
+       data >1138,mtl0a
+       data >1168,mtl0b
+       data >1178,mtl0c
+       data >0238,mtl0e
+       data >05b8,mtl0e
+       data >02f0,mtl0f
+       data >05f0,mtl0f
+       data >02d8,mtl10
+       data >02b8,mtl11
+       data >0dc0,mtl12
+       data >0278,mtl13
+       data >0298,mtl13
+       data >0870,mtl19
+       byte 112,160                            ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR2A  DATA >0012
-	   DATA >1100,MTL05
-	   DATA >1140,MTL05
-	   DATA >1180,MTL05
-	   DATA >11C0,MTL05
-	   DATA >0800,MTL07
-	   DATA >0810,MTL08
-	   DATA >0838,MTL08
-	   DATA >0880,MTL09
-	   DATA >08C0,MTL09
-	   DATA >0200,MTL0E
-	   DATA >0230,MTL0E
-	   DATA >0580,MTL0E
-	   DATA >0280,MTL10
-	   DATA >02E0,MTL11
-	   DATA >0260,MTL13
-	   DATA >0298,MTL18
-	   DATA >0830,MTL19
-	   DATA >0858,MTL19
-	   BYTE >00,>00				* Orchid y,x
-	   DATA SPRLE				* Sprite layout
+scr28:
+       data >000f
+       data >0500,mtl00
+       data >0200,mtl03
+       data >1438,mtl04
+       data >1140,mtl05
+       data >1180,mtl05
+       data >11c0,mtl05
+       data >0838,mtl07
+       data >0848,mtl07
+       data >08f0,mtl07
+       data >0858,mtl09
+       data >0898,mtl09
+       data >0298,mtl0f
+       data >0238,mtl10
+       data >0250,mtl18
+       data >02b8,mtl18
+       byte 112,80                             ; Orchid y,x
+       data sprld                              ; Sprite layout
 
-SCR2B  DATA >0012
-	   DATA >1100,MTL05
-	   DATA >1140,MTL05
-	   DATA >1180,MTL05
-	   DATA >11C0,MTL05
-	   DATA >0800,MTL07
-	   DATA >08B8,MTL07
-	   DATA >08F0,MTL07
-	   DATA >0850,MTL08
-	   DATA >08C8,MTL08
-	   DATA >0810,MTL09
-	   DATA >0878,MTL09
-	   DATA >0248,MTL0E
-	   DATA >02D0,MTL10
-	   DATA >02E8,MTL10
-	   DATA >0200,MTL18
-	   DATA >0288,MTL18
-	   DATA >0870,MTL19
-	   DATA >08E8,MTL19
-	   BYTE 112,200				* Orchid y,x
-	   DATA SPRLE				* Sprite layout
+scr29:
+       data >000f
+       data >1100,mtl05
+       data >1140,mtl05
+       data >1180,mtl05
+       data >11c0,mtl05
+       data >08f0,mtl07
+       data >08c8,mtl08
+       data >0800,mtl09
+       data >0888,mtl09
+       data >0248,mtl0e
+       data >0278,mtl11
+       data >02e0,mtl11
+       data >0840,mtl16
+       data >0200,mtl18
+       data >0298,mtl18
+       data >08e8,mtl19
+       byte 112,192                            ; Orchid y,x
+       data sprle                              ; Sprite layout
 
-SCR2C  DATA >0015
-	   DATA >05C8,MTL00
-	   DATA >02A8,MTL02			* Added 24-Oct-2014 (bugfix)
-	   DATA >02C0,MTL03
-	   DATA >1100,MTL05
-	   DATA >1140,MTL05
-	   DATA >1180,MTL05
-	   DATA >14C0,MTL06
-	   DATA >0828,MTL07
-	   DATA >0838,MTL07
-	   DATA >0800,MTL08
-	   DATA >0888,MTL08
-	   DATA >0848,MTL09
-	   DATA >0520,MTL0E
-	   DATA >0248,MTL0F
-	   DATA >0258,MTL0F
-	   DATA >0268,MTL0F
-	   DATA >02A0,MTL0F
-	   DATA >0288,MTL10
-	   DATA >0200,MTL18
-	   DATA >0820,MTL19
-	   DATA >08A8,MTL19
-	   BYTE >00,>00				* Orchid y,x
-	   DATA SPRLD				* Sprite layout
+scr2a:
+       data >0012
+       data >1100,mtl05
+       data >1140,mtl05
+       data >1180,mtl05
+       data >11c0,mtl05
+       data >0800,mtl07
+       data >0810,mtl08
+       data >0838,mtl08
+       data >0880,mtl09
+       data >08c0,mtl09
+       data >0200,mtl0e
+       data >0230,mtl0e
+       data >0580,mtl0e
+       data >0280,mtl10
+       data >02e0,mtl11
+       data >0260,mtl13
+       data >0298,mtl18
+       data >0830,mtl19
+       data >0858,mtl19
+       byte >00,>00                            ; Orchid y,x
+       data sprle                              ; Sprite layout
+
+scr2b:
+       data >0012
+       data >1100,mtl05
+       data >1140,mtl05
+       data >1180,mtl05
+       data >11c0,mtl05
+       data >0800,mtl07
+       data >08b8,mtl07
+       data >08f0,mtl07
+       data >0850,mtl08
+       data >08c8,mtl08
+       data >0810,mtl09
+       data >0878,mtl09
+       data >0248,mtl0e
+       data >02d0,mtl10
+       data >02e8,mtl10
+       data >0200,mtl18
+       data >0288,mtl18
+       data >0870,mtl19
+       data >08e8,mtl19
+       byte 112,200                            ; Orchid y,x
+       data sprle                              ; Sprite layout
+
+scr2c:
+       data >0015
+       data >05c8,mtl00
+       data >02a8,mtl02                        ; Added 24-Oct-2014 (bugfix)
+       data >02c0,mtl03
+       data >1100,mtl05
+       data >1140,mtl05
+       data >1180,mtl05
+       data >14c0,mtl06
+       data >0828,mtl07
+       data >0838,mtl07
+       data >0800,mtl08
+       data >0888,mtl08
+       data >0848,mtl09
+       data >0520,mtl0e
+       data >0248,mtl0f
+       data >0258,mtl0f
+       data >0268,mtl0f
+       data >02a0,mtl0f
+       data >0288,mtl10
+       data >0200,mtl18
+       data >0820,mtl19
+       data >08a8,mtl19
+       byte >00,>00                            ; Orchid y,x
+       data sprld                              ; Sprite layout

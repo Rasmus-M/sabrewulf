@@ -1,1350 +1,1390 @@
-*	   A metatile start with two bytes specifying
-*	   the width w and the height h of the metatile in characters.
-*	   This is followed by h rows of w characters.
-*	   Each row contains w pattern definitions follow by w color attributes.
-*	   A pattern definition is 8 bytes long, and a color attribute is one byte.
-*	   The color attribute is in ordinary bitmap format, but spans the full
-*	   character. 
+* A metatile start with two bytes specifying
+* the width w and the height h of the metatile in characters.
+* This is followed by h rows of w characters.
+* Each row contains w pattern definitions follow by w color attributes.
+* A pattern definition is 8 bytes long, and a color attribute is one byte.
+* The color attribute is in ordinary bitmap format, but spans the full
+* character.
 
-MTL00  BYTE >07,>13
-	   BYTE >03,>06,>0C,>18,>30,>00,>00,>01
-	   BYTE >D8,>D0,>40,>40,>00,>00,>7C,>FE
-	   BYTE >80,>40,>20,>11,>03,>03,>03,>07
-	   BYTE >00,>00,>00,>00,>20,>E0,>F0,>F8
-	   BYTE >00,>00,>00,>02,>26,>3E,>7F,>7F
-	   BYTE >0C,>00,>00,>00,>04,>0D,>1F,>3F
-	   BYTE >00,>00,>20,>60,>E0,>F0,>F0,>F2
-	   BYTE >E1,>E1,>E1,>E1,>E1,>D1,>D1		* Colors
-	   BYTE >03,>07,>0F,>1F,>1F,>1F,>3F,>7F
-	   BYTE >F7,>FF,>FF,>FF,>F8,>F6,>A2,>80
-	   BYTE >07,>0E,>1E,>3C,>00,>10,>7A,>FE
-	   BYTE >FC,>FC,>FC,>6C,>6C,>44,>00,>00
-	   BYTE >83,>00,>00,>08,>1A,>7F,>7F,>FF
-	   BYTE >80,>C0,>00,>00,>40,>40,>C0,>C0
-	   BYTE >FE,>FC,>DC,>5C,>4C,>02,>00,>00
-	   BYTE >D1,>D1,>E1,>D1,>E1,>E1,>D1		* Colors
-	   BYTE >7D,>3C,>30,>20,>00,>00,>00,>01
-	   BYTE >00,>01,>03,>07,>07,>0F,>9F,>9F
-	   BYTE >FE,>FE,>FE,>F3,>F8,>B8,>80,>80
-	   BYTE >81,>83,>C3,>C3,>E3,>E7,>D7,>C7
-	   BYTE >FF,>FF,>73,>49,>40,>00,>00,>00
-	   BYTE >C0,>E0,>E0,>F0,>F0,>F0,>B0,>18
-	   BYTE >00,>00,>20,>7C,>FC,>FE,>FE,>FA
-	   BYTE >D1,>E1,>ED,>D1,>ED,>D1,>E1		* Colors
-	   BYTE >03,>03,>07,>07,>0F,>1C,>70,>00
-	   BYTE >DD,>FC,>FC,>74,>10,>00,>00,>00
-	   BYTE >FF,>EE,>E6,>E0,>F0,>F0,>F0,>38
-	   BYTE >00,>00,>00,>00,>00,>04,>0E,>7E
-	   BYTE >00,>00,>00,>00,>00,>00,>05,>1F
-	   BYTE >00,>01,>01,>10,>70,>F0,>F6,>FE
-	   BYTE >DA,>88,>08,>00,>00,>00,>00,>00
-	   BYTE >E1,>ED,>D1,>E1,>E1,>E1,>E1		* Colors
-	   BYTE >00,>00,>01,>03,>03,>07,>07,>07
-	   BYTE >7F,>0E,>88,>C8,>E0,>F0,>F1,>FE
-	   BYTE >00,>01,>01,>03,>07,>07,>1F,>1F
-	   BYTE >FF,>FC,>F8,>FC,>CE,>C0,>60,>30
-	   BYTE >1E,>BF,>9F,>8F,>C7,>E3,>F8,>FE
-	   BYTE >FF,>7E,>38,>10,>10,>00,>00,>00
-	   BYTE >00,>80,>E0,>F8,>E0,>F0,>FC,>FE
-	   BYTE >E1,>D1,>E1,>ED,>D1,>ED,>D1		* Colors
-	   BYTE >07,>07,>0F,>2F,>3F,>3F,>7F,>FF
-	   BYTE >00,>80,>80,>C0,>C0,>E0,>F0,>08
-	   BYTE >3F,>36,>44,>0C,>08,>00,>00,>00
-	   BYTE >FF,>FF,>FC,>5C,>5C,>0C,>0C,>04
-	   BYTE >00,>00,>00,>00,>00,>05,>0F,>0F
-	   BYTE >00,>00,>00,>40,>E0,>F3,>FF,>FF
-	   BYTE >E0,>60,>20,>00,>00,>00,>00,>00
-	   BYTE >E1,>ED,>E1,>D1,>E1,>E1,>D1		* Colors
-	   BYTE >FE,>4C,>48,>08,>00,>00,>00,>0C
-	   BYTE >FF,>FE,>6E,>67,>41,>00,>00,>01
-	   BYTE >00,>00,>00,>07,>0F,>3F,>FF,>FF
-	   BYTE >00,>00,>00,>00,>80,>80,>C0,>C0
-	   BYTE >1F,>17,>37,>37,>7B,>79,>7D,>FF
-	   BYTE >FF,>FC,>F8,>F8,>F0,>98,>88,>88
-	   BYTE >80,>80,>80,>80,>80,>C0,>D0,>F0
-	   BYTE >E1,>D1,>E1,>E1,>ED,>ED,>D1		* Colors
-	   BYTE >1E,>3E,>3F,>77,>75,>B0,>20,>20
-	   BYTE >03,>07,>0F,>1F,>3F,>3F,>3F,>7F
-	   BYTE >FF,>FE,>FE,>98,>98,>40,>02,>00
-	   BYTE >C0,>C1,>E1,>F3,>FF,>FF,>C3,>80
-	   BYTE >FF,>FF,>73,>70,>38,>18,>08,>00
-	   BYTE >FF,>F7,>F7,>F3,>F3,>F1,>F1,>F1
-	   BYTE >FF,>FF,>FF,>F8,>F8,>F8,>FC,>FC
-	   BYTE >D1,>E1,>ED,>D1,>ED,>D1,>D1		* Colors
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >70,>F0,>80,>86,>0F,>1F,>3F,>7F
-	   BYTE >F0,>7B,>6B,>21,>00,>00,>80,>C0
-	   BYTE >00,>03,>07,>0F,>1F,>3F,>7F,>FB
-	   BYTE >0F,>C7,>F3,>F8,>FC,>FF,>FF,>FB
-	   BYTE >F1,>E1,>61,>61,>00,>80,>81,>81
-	   BYTE >FE,>FE,>FE,>FE,>EE,>C6,>C2,>C0
-	   BYTE >01,>E1,>D1,>E1,>D1,>D1,>D1		* Colors
-	   BYTE >00,>01,>01,>03,>03,>07,>07,>07
-	   BYTE >FF,>FF,>FC,>FC,>FE,>E6,>F2,>C0
-	   BYTE >C1,>E3,>F7,>F3,>F9,>FD,>FC,>FE
-	   BYTE >F8,>7C,>2E,>06,>20,>20,>10,>00
-	   BYTE >FB,>FB,>F9,>F8,>F8,>B8,>BC,>BC
-	   BYTE >80,>C0,>C0,>E0,>E0,>70,>70,>30
-	   BYTE >C0,>80,>00,>00,>00,>00,>00,>00
-	   BYTE >E1,>ED,>D1,>ED,>D1,>D1,>D1		* Colors
-	   BYTE >0F,>0F,>0F,>0F,>1F,>1F,>3F,>7F
-	   BYTE >E0,>E0,>F4,>32,>01,>01,>00,>00
-	   BYTE >FE,>EF,>EF,>F7,>F7,>F3,>FB,>F9
-	   BYTE >7F,>7F,>3F,>89,>80,>C0,>F0,>FC
-	   BYTE >3E,>3E,>3C,>2C,>04,>00,>00,>00
-	   BYTE >30,>18,>18,>08,>0C,>06,>03,>00
-	   BYTE >00,>00,>00,>00,>00,>00,>80,>E0
-	   BYTE >E1,>ED,>D1,>D1,>D1,>D1,>D1		* Colors
-	   BYTE >7C,>1E,>07,>00,>00,>00,>00,>00
-	   BYTE >FF,>FE,>CE,>86,>02,>00,>00,>00
-	   BYTE >F8,>78,>3C,>1C,>06,>02,>00,>00
-	   BYTE >1E,>01,>00,>00,>00,>00,>00,>00
-	   BYTE >03,>07,>0F,>0F,>1F,>3F,>7F,>FF
-	   BYTE >80,>80,>C0,>E0,>E0,>E0,>F8,>F8
-	   BYTE >01,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >E1,>D1,>D1,>D1,>E1,>E1,>E1		* Colors
-	   BYTE >00,>00,>00,>00,>00,>00,>01,>01
-	   BYTE >07,>1F,>7F,>7F,>FF,>FF,>FF,>FF
-	   BYTE >E0,>F0,>F8,>BC,>DC,>DE,>EE,>EF
-	   BYTE >00,>00,>01,>03,>07,>0F,>1F,>3F
-	   BYTE >FF,>FF,>FE,>FE,>FC,>FC,>F8,>F8
-	   BYTE >FE,>4E,>06,>40,>24,>10,>08,>00
-	   BYTE >00,>80,>E0,>F0,>F0,>F8,>F8,>F8
-	   BYTE >E1,>E1,>D1,>E1,>ED,>ED,>D1		* Colors
-	   BYTE >03,>07,>0F,>1F,>1F,>3D,>38,>78
-	   BYTE >FF,>7F,>2E,>04,>10,>10,>08,>00
-	   BYTE >EC,>F9,>F3,>E7,>CF,>9F,>BF,>3F
-	   BYTE >FF,>FF,>3E,>04,>00,>00,>00,>00
-	   BYTE >F8,>6C,>60,>20,>02,>21,>1C,>00
-	   BYTE >FF,>7F,>3E,>3E,>3E,>9E,>8F,>87
-	   BYTE >F8,>FC,>FE,>7E,>0E,>02,>00,>00
-	   BYTE >D1,>ED,>D1,>ED,>ED,>D1,>D1		* Colors
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >FF,>9A,>08,>01,>00,>00,>00,>00
-	   BYTE >7E,>B8,>A0,>00,>00,>00,>00,>00
-	   BYTE >FF,>47,>03,>02,>00,>00,>00,>00
-	   BYTE >7F,>0E,>02,>00,>00,>00,>00,>01
-	   BYTE >00,>00,>00,>60,>EC,>FE,>FE,>FF
-	   BYTE >00,>30,>78,>7C,>FC,>24,>22,>00
-	   BYTE >01,>D1,>D1,>D1,>D1,>E1,>E1		* Colors
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >01,>03,>0F,>1F,>3F,>7F,>FF,>FF
-	   BYTE >80,>C0,>C0,>C0,>E1,>E3,>F4,>F8
-	   BYTE >18,>78,>7C,>FE,>EC,>64,>41,>03
-	   BYTE >07,>1F,>7F,>FF,>FF,>FF,>FF,>DF
-	   BYTE >FF,>FF,>F9,>F0,>F0,>F8,>F8,>FC
-	   BYTE >00,>80,>C0,>C0,>E0,>E0,>F0,>F8
-	   BYTE >01,>E1,>D1,>E1,>E1,>ED,>D1		* Colors
-	   BYTE >01,>01,>03,>07,>0F,>1F,>3F,>73
-	   BYTE >FF,>B7,>17,>12,>00,>00,>00,>00
-	   BYTE >EC,>EE,>E7,>F3,>F8,>E0,>C3,>0F
-	   BYTE >07,>0F,>1F,>3F,>7F,>FF,>F7,>CF
-	   BYTE >CF,>C6,>44,>20,>20,>00,>00,>00
-	   BYTE >0C,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >DC,>DC,>EE,>EE,>FE,>F6,>76,>7B
-	   BYTE >D1,>ED,>D1,>D1,>ED,>ED,>D1		* Colors
-	   BYTE >E3,>02,>00,>01,>1F,>07,>00,>00
-	   BYTE >3E,>18,>01,>CF,>FE,>F8,>00,>03
-	   BYTE >3E,>78,>C3,>8F,>1F,>3F,>F7,>EF
-	   BYTE >3F,>FF,>FF,>FF,>FF,>FC,>F8,>F8
-	   BYTE >FF,>FF,>FF,>FC,>F8,>30,>60,>60
-	   BYTE >BF,>1E,>04,>10,>10,>18,>1C,>0E
-	   BYTE >3B,>3B,>1B,>13,>01,>05,>04,>00
-	   BYTE >D1,>D1,>D1,>D1,>D1,>D1,>D1		* Colors
-	   BYTE >00,>03,>01,>00,>00,>00,>00,>00
-	   BYTE >0F,>FE,>F8,>00,>01,>00,>00,>00
-	   BYTE >DE,>3C,>7C,>C0,>00,>00,>00,>00
-	   BYTE >30,>10,>00,>00,>00,>00,>00,>00
-	   BYTE >00,>1C,>3C,>3E,>7E,>7F,>8D,>04
-	   BYTE >1F,>1F,>0F,>00,>00,>00,>00,>00
-	   BYTE >04,>02,>18,>00,>00,>00,>00,>00
-	   BYTE >D1,>D1,>D1,>D1,>E1,>D1,>D1		* Colors
-MTL01  BYTE >06,>03
-	   BYTE >00,>00,>00,>00,>00,>01,>01,>03
-	   BYTE >00,>00,>00,>30,>78,>C8,>A4,>94
-	   BYTE >03,>07,>2E,>3E,>79,>69,>72,>72
-	   BYTE >00,>8C,>9E,>5D,>5A,>2A,>2A,>22
-	   BYTE >00,>00,>00,>00,>80,>80,>80,>40
-	   BYTE >00,>00,>00,>00,>00,>00,>80,>E0
-	   BYTE >E1,>E1,>D1,>D1,>D1,>D1		* Colors
-	   BYTE >03,>03,>0A,>1A,>1A,>3C,>3C,>70
-	   BYTE >92,>8A,>10,>10,>0C,>04,>08,>0F
-	   BYTE >E4,>E3,>62,>44,>49,>21,>02,>07
-	   BYTE >11,>11,>D3,>06,>CC,>2E,>1C,>0C
-	   BYTE >41,>43,>47,>8F,>5C,>40,>40,>22
-	   BYTE >D0,>88,>08,>88,>64,>54,>84,>06
-	   BYTE >D1,>D1,>D1,>D1,>D1,>D1		* Colors
-	   BYTE >F8,>C0,>80,>00,>01,>0E,>00,>00
-	   BYTE >10,>60,>80,>40,>80,>03,>3C,>00
-	   BYTE >0F,>1F,>3F,>30,>C0,>00,>00,>00
-	   BYTE >84,>02,>02,>80,>40,>00,>00,>00
-	   BYTE >23,>26,>14,>18,>06,>01,>00,>00
-	   BYTE >80,>41,>20,>20,>10,>8C,>00,>00
-	   BYTE >D1,>D1,>D1,>D1,>D1,>D1		* Colors
-MTL02  BYTE >03,>03
-	   BYTE >00,>00,>00,>00,>00,>03,>03,>67
-	   BYTE >00,>30,>30,>78,>E8,>84,>24,>24
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>70
-	   BYTE >E1,>E1,>D1		* Colors
-	   BYTE >77,>77,>E1,>E1,>C9,>C9,>C4,>82
-	   BYTE >32,>79,>39,>33,>27,>27,>AF,>0F
-	   BYTE >F8,>C8,>C4,>C4,>82,>82,>90,>98
-	   BYTE >D1,>D1,>D1		* Colors
-	   BYTE >80,>86,>1F,>3C,>40,>00,>00,>00
-	   BYTE >1D,>1C,>38,>F0,>40,>0C,>10,>00
-	   BYTE >84,>84,>C2,>C0,>48,>40,>00,>00
-	   BYTE >D1,>D1,>D1		* Colors
-MTL03  BYTE >07,>03
-	   BYTE >00,>00,>38,>38,>7C,>73,>68,>E4
-	   BYTE >00,>00,>00,>00,>00,>04,>8C,>9C
-	   BYTE >00,>1A,>3F,>3B,>70,>E0,>F0,>81
-	   BYTE >00,>00,>04,>0C,>8C,>0F,>1E,>18
-	   BYTE >00,>00,>01,>03,>1B,>3F,>B8,>60
-	   BYTE >C0,>E3,>E7,>FF,>AF,>4D,>1C,>44
-	   BYTE >00,>40,>C0,>E0,>A0,>B0,>90,>08
-	   BYTE >D1,>E1,>E1,>D1,>D1,>D1,>D1		* Colors
-	   BYTE >E2,>E4,>A0,>A0,>02,>07,>0F,>0F
-	   BYTE >1E,>3E,>3F,>79,>E1,>F4,>F4,>B4
-	   BYTE >81,>03,>07,>08,>10,>82,>87,>47
-	   BYTE >B8,>F8,>DC,>CC,>84,>00,>20,>E0
-	   BYTE >24,>0E,>1F,>10,>3E,>7B,>69,>81
-	   BYTE >40,>48,>27,>80,>80,>40,>24,>06
-	   BYTE >48,>24,>14,>82,>42,>30,>08,>00
-	   BYTE >D1,>D1,>D1,>D1,>E1,>D1,>D1		* Colors
-	   BYTE >1E,>1F,>3D,>20,>40,>00,>00,>01
-	   BYTE >43,>10,>60,>08,>58,>FC,>FE,>C5
-	   BYTE >0F,>1E,>3E,>32,>50,>48,>00,>80
-	   BYTE >70,>30,>09,>09,>04,>24,>64,>80
-	   BYTE >A0,>90,>18,>10,>11,>03,>07,>08
-	   BYTE >0E,>5F,>BF,>FE,>FC,>F8,>20,>10
-	   BYTE >80,>80,>C0,>C0,>C0,>60,>10,>00
-	   BYTE >D1,>D1,>D1,>D1,>D1,>D1,>D1		* Colors
-MTL04  BYTE >01,>04
-	   BYTE >01,>07,>1F,>3F,>7F,>FF,>1F,>0F
-	   BYTE >D1		* Colors
-	   BYTE >0F,>1F,>1F,>3F,>0F,>03,>00,>00
-	   BYTE >D1		* Colors
-	   BYTE >01,>07,>0F,>1F,>1F,>3F,>77,>01
-	   BYTE >D1		* Colors
-	   BYTE >00,>00,>00,>00,>00,>09,>1F,>7F
-	   BYTE >D1		* Colors
-MTL05  BYTE >08,>07
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >00,>00,>00,>01,>01,>03,>07,>07
-	   BYTE >0C,>9E,>FF,>FF,>FF,>FF,>FF,>FF
-	   BYTE >00,>00,>00,>00,>80,>80,>80,>80
-	   BYTE >00,>00,>00,>07,>0F,>1F,>3F,>FF
-	   BYTE >00,>00,>00,>00,>C0,>E0,>F0,>F8
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >01,>E1,>E1,>E1,>E1,>E1,>01,>01		* Colors
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>01
-	   BYTE >0F,>0F,>0F,>3F,>7F,>FF,>FF,>F7
-	   BYTE >FF,>FF,>F5,>E0,>E4,>E2,>61,>30
-	   BYTE >C1,>C1,>C3,>C7,>E0,>E6,>FE,>7F
-	   BYTE >FD,>F0,>B0,>14,>02,>02,>00,>00
-	   BYTE >C0,>C0,>43,>03,>07,>07,>03,>1B
-	   BYTE >10,>38,>78,>7C,>BC,>DC,>DC,>FE
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >E1,>E1,>ED,>D1,>ED,>ED,>E1,>01		* Colors
-	   BYTE >03,>03,>07,>07,>0F,>1F,>3F,>7F
-	   BYTE >F7,>F1,>F0,>F0,>90,>80,>80,>00
-	   BYTE >FF,>FF,>FF,>FF,>7F,>7E,>66,>A0
-	   BYTE >BF,>CF,>F7,>FB,>7D,>3F,>39,>18
-	   BYTE >3E,>8C,>84,>C0,>C0,>C0,>C1,>E1
-	   BYTE >3F,>7F,>7F,>FF,>F7,>FB,>F9,>FD
-	   BYTE >FE,>FE,>FE,>FD,>E5,>FB,>F3,>37
-	   BYTE >00,>00,>40,>A0,>F0,>B8,>DC,>DE
-	   BYTE >E1,>ED,>D1,>D1,>D1,>E1,>ED,>E1		* Colors
-	   BYTE >FF,>FB,>E1,>00,>00,>00,>00,>00
-	   BYTE >FF,>FC,>F8,>F8,>FC,>FE,>80,>80
-	   BYTE >00,>00,>00,>00,>30,>78,>78,>FF
-	   BYTE >00,>00,>00,>30,>7C,>7F,>FF,>FF
-	   BYTE >03,>0F,>03,>07,>07,>07,>8F,>EF
-	   BYTE >FC,>FE,>FE,>F7,>F9,>F8,>FC,>F4
-	   BYTE >0F,>0F,>1F,>1F,>3F,>3F,>7F,>FD
-	   BYTE >E0,>E0,>F0,>F0,>98,>C0,>C0,>C0
-	   BYTE >ED,>D1,>E1,>E1,>E1,>ED,>ED,>ED		* Colors
-	   BYTE >00,>00,>01,>0F,>1F,>3F,>7F,>87
-	   BYTE >0F,>7F,>FF,>FF,>E7,>E3,>30,>00
-	   BYTE >C3,>81,>00,>00,>00,>CE,>E3,>21
-	   BYTE >FC,>F0,>60,>30,>00,>04,>04,>04
-	   BYTE >0F,>0F,>1F,>1E,>3E,>7C,>0C,>01
-	   BYTE >E1,>C7,>8F,>1F,>3F,>7F,>63,>C0
-	   BYTE >FE,>FE,>EE,>82,>10,>08,>08,>04
-	   BYTE >E0,>20,>20,>00,>00,>10,>10,>08
-	   BYTE >ED,>ED,>ED,>ED,>ED,>ED,>ED,>ED		* Colors
-	   BYTE >03,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >FF,>FF,>EF,>E7,>E3,>E3,>61,>20
-	   BYTE >00,>00,>01,>03,>07,>0F,>1F,>7F
-	   BYTE >82,>00,>C0,>E0,>F8,>FC,>FE,>FF
-	   BYTE >03,>06,>1C,>38,>60,>00,>00,>01
-	   BYTE >C4,>04,>08,>0C,>18,>30,>60,>80
-	   BYTE >06,>00,>07,>0F,>3E,>7C,>FC,>FC
-	   BYTE >04,>04,>00,>80,>E0,>70,>78,>7E
-	   BYTE >ED,>D1,>ED,>ED,>ED,>ED,>ED,>ED		* Colors
-	   BYTE >FE,>EC,>E0,>40,>0F,>FF,>FF,>FF
-	   BYTE >01,>07,>7F,>FF,>FF,>FF,>FF,>FF
-	   BYTE >FF,>FF,>FF,>DF,>4F,>46,>02,>00
-	   BYTE >FF,>F8,>F8,>D8,>CC,>46,>00,>00
-	   BYTE >C0,>20,>00,>06,>07,>07,>00,>00
-	   BYTE >01,>03,>03,>07,>DF,>FF,>FF,>1F
-	   BYTE >FF,>FE,>FE,>F6,>F9,>F8,>C8,>C0
-	   BYTE >C0,>E0,>60,>10,>00,>00,>00,>00
-	   BYTE >D1,>D1,>ED,>ED,>ED,>ED,>ED,>ED		* Colors
-MTL06  BYTE >01,>04
-	   BYTE >80,>C0,>C0,>C0,>C0,>E0,>E0,>E0
-	   BYTE >D1		* Colors
-	   BYTE >E0,>F8,>F8,>FC,>FC,>FC,>FE,>FE
-	   BYTE >D1		* Colors
-	   BYTE >FE,>FF,>FF,>FF,>FD,>FC,>E0,>00
-	   BYTE >D1		* Colors
-	   BYTE >80,>C0,>F0,>FF,>FE,>F0,>F0,>E0
-	   BYTE >D1		* Colors
-MTL07  BYTE >02,>05
-	   BYTE >00,>00,>1C,>7E,>7E,>7E,>3E,>1C
-	   BYTE >00,>70,>FE,>FE,>FE,>FE,>FC,>70
-	   BYTE >71,>E1		* Colors
-	   BYTE >02,>02,>02,>01,>01,>01,>07,>13
-	   BYTE >40,>5C,>9E,>BC,>FE,>DE,>8C,>80
-	   BYTE >21,>71		* Colors
-	   BYTE >0D,>37,>1B,>4D,>67,>33,>19,>6D
-	   BYTE >A0,>C8,>D8,>B0,>E4,>CC,>98,>B0
-	   BYTE >21,>C1		* Colors
-	   BYTE >37,>3B,>1D,>CF,>77,>7B,>3D,>1F
-	   BYTE >F6,>EC,>9C,>B9,>F7,>CE,>9C,>B9
-	   BYTE >21,>C1		* Colors
-	   BYTE >CF,>F7,>F9,>7F,>3F,>1F,>07,>01
-	   BYTE >F3,>E7,>CF,>9E,>BC,>F8,>F0,>C0
-	   BYTE >21,>C1		* Colors
-MTL08  BYTE >04,>05
-	   BYTE >1C,>06,>1D,>7E,>C1,>3F,>7C,>E0
-	   BYTE >C7,>DF,>3F,>A0,>BF,>FF,>EF,>61
-	   BYTE >E0,>FC,>84,>00,>C0,>F0,>FC,>FE
-	   BYTE >00,>00,>40,>C2,>C6,>CE,>4C,>50
-	   BYTE >21,>21,>21,>E1		* Colors
-	   BYTE >03,>07,>0A,>1C,>1C,>28,>30,>38
-	   BYTE >00,>04,>72,>FA,>70,>19,>3E,>07
-	   BYTE >20,>42,>DC,>F0,>CC,>BE,>F3,>E0
-	   BYTE >51,>53,>67,>4F,>4F,>BF,>BF,>7E
-	   BYTE >61,>D1,>D1,>21		* Colors
-	   BYTE >30,>48,>70,>70,>30,>48,>78,>78
-	   BYTE >3B,>FD,>0D,>07,>F7,>7B,>1F,>0F
-	   BYTE >DC,>BE,>E0,>98,>7C,>FE,>FF,>87
-	   BYTE >7E,>7C,>FC,>F9,>FB,>F7,>FE,>DE
-	   BYTE >61,>D1,>D1,>21		* Colors
-	   BYTE >7C,>38,>46,>4F,>7F,>3F,>3E,>3C
-	   BYTE >0D,>15,>17,>15,>2B,>2D,>57,>A9
-	   BYTE >BB,>DD,>EF,>F6,>3A,>CF,>F7,>1B
-	   BYTE >BC,>79,>77,>EC,>E3,>DF,>B8,>60
-	   BYTE >61,>A1,>C1,>21		* Colors
-	   BYTE >11,>06,>1D,>3B,>76,>6D,>DB,>DB
-	   BYTE >57,>AA,>5A,>56,>B4,>AC,>68,>68
-	   BYTE >EF,>F7,>1B,>EE,>F7,>3F,>0F,>07
-	   BYTE >CF,>BF,>7F,>E1,>C0,>80,>00,>00
-	   BYTE >A1,>A1,>C1,>21		* Colors
-MTL09  BYTE >08,>05
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >04,>06,>02,>03,>03,>19,>0D,>0F
-	   BYTE >0F,>2F,>67,>C1,>DE,>CF,>87,>F0
-	   BYTE >84,>EC,>F1,>F7,>EE,>59,>87,>DF
-	   BYTE >00,>F8,>E0,>80,>7E,>C2,>BC,>0E
-	   BYTE >00,>00,>00,>20,>70,>F0,>F9,>FB
-	   BYTE >00,>00,>00,>00,>00,>7C,>F8,>F0
-	   BYTE >01,>01,>21,>C1,>21,>21,>21,>A1		* Colors
-	   BYTE >04,>07,>0F,>0F,>0F,>0F,>0F,>0F
-	   BYTE >00,>00,>80,>C0,>C2,>E6,>ED,>ED
-	   BYTE >07,>03,>03,>39,>1F,>0F,>07,>01
-	   BYTE >E7,>6F,>83,>FB,>F2,>E0,>C0,>CE
-	   BYTE >E0,>70,>38,>3C,>14,>1E,>1E,>0D
-	   BYTE >07,>03,>7C,>37,>1F,>0F,>33,>7C
-	   BYTE >37,>CC,>EB,>27,>CC,>F3,>F7,>07
-	   BYTE >0E,>FC,>F8,>00,>F0,>FC,>FF,>FE
-	   BYTE >21,>21,>21,>C1,>61,>21,>21,>21		* Colors
-	   BYTE >0F,>07,>27,>33,>3D,>6E,>6F,>6F
-	   BYTE >DD,>D5,>B9,>BC,>BD,>AB,>33,>BB
-	   BYTE >80,>82,>46,>CA,>DA,>BA,>AF,>6F
-	   BYTE >FC,>F8,>F0,>F7,>EE,>FC,>78,>70
-	   BYTE >03,>0F,>07,>07,>07,>07,>00,>03
-	   BYTE >00,>80,>80,>C1,>83,>47,>EA,>DD
-	   BYTE >3C,>78,>F0,>61,>8D,>87,>03,>03
-	   BYTE >F0,>E8,>52,>24,>6D,>DB,>F7,>F3
-	   BYTE >21,>21,>71,>C1,>61,>61,>61,>C1		* Colors
-	   BYTE >75,>45,>75,>79,>39,>3D,>40,>1F
-	   BYTE >BB,>AA,>B2,>BA,>BD,>D5,>B9,>5D
-	   BYTE >67,>AF,>AF,>AE,>C2,>DE,>BC,>BC
-	   BYTE >67,>7C,>78,>F0,>CF,>FA,>FC,>38
-	   BYTE >03,>03,>03,>00,>03,>03,>22,>22
-	   BYTE >DE,>DE,>A2,>7C,>7C,>38,>C4,>FC
-	   BYTE >05,>0B,>16,>2F,>59,>7F,>E6,>FF
-	   BYTE >A0,>F0,>6C,>FC,>9A,>FE,>67,>FF
-*	   Changed from A1 to B1	   
-	   BYTE >21,>21,>71,>C1,>61,>61,>B1,>A1		* Colors
-	   BYTE >1F,>00,>FF,>FF,>7F,>3F,>0F,>01
-	   BYTE >ED,>ED,>2D,>C5,>F5,>F8,>FD,>FF
-	   BYTE >F9,>67,>5F,>BF,>7E,>FC,>E0,>C0
-	   BYTE >A1,>A6,>BC,>78,>F2,>E2,>C1,>C1
-	   BYTE >42,>50,>56,>67,>A7,>C7,>CB,>DC
-	   BYTE >FC,>FC,>F8,>06,>7E,>7E,>BF,>BF
-	   BYTE >D9,>BF,>66,>5F,>39,>37,>16,>0F
-	   BYTE >99,>FF,>67,>FE,>9A,>FC,>68,>F0
-*	   Changed from A1 to B1	   
-	   BYTE >21,>21,>71,>C1,>61,>61,>B1,>A1		* Colors
-MTL0A  BYTE >06,>07
-	   BYTE >00,>00,>00,>00,>0F,>7F,>07,>00
-	   BYTE >18,>3C,>3E,>3F,>3E,>DF,>E6,>FA
-	   BYTE >00,>0C,>3C,>7C,>8C,>6C,>EC,>EB
-	   BYTE >00,>00,>00,>00,>00,>00,>F8,>FE
-	   BYTE >00,>00,>30,>7C,>60,>78,>62,>23
-	   BYTE >00,>00,>00,>80,>80,>C0,>C0,>80
-	   BYTE >A1,>A1,>21,>21,>E1,>E1		* Colors
-	   BYTE >1E,>7F,>FF,>37,>0F,>0C,>00,>00
-	   BYTE >7C,>BE,>CE,>F7,>FB,>FD,>FE,>07
-	   BYTE >F7,>EC,>C3,>0F,>9F,>BF,>0E,>01
-	   BYTE >FF,>00,>FF,>FE,>F8,>C0,>39,>FD
-	   BYTE >37,>3C,>E0,>40,>80,>80,>01,>02
-	   BYTE >00,>7E,>C9,>DD,>7E,>81,>7E,>00
-	   BYTE >A1,>A1,>21,>21,>E1,>A1		* Colors
-	   BYTE >00,>00,>00,>00,>00,>02,>03,>07
-	   BYTE >07,>07,>07,>09,>F0,>0D,>0F,>0D
-	   BYTE >EC,>F7,>FB,>FD,>7E,>7F,>3F,>3F
-	   BYTE >02,>02,>C2,>E4,>F4,>78,>7D,>7D
-	   BYTE >24,>28,>70,>70,>40,>C0,>C0,>C1
-	   BYTE >00,>11,>11,>31,>61,>E5,>C5,>C5
-	   BYTE >21,>61,>C1,>C1,>21,>21		* Colors
-	   BYTE >07,>47,>67,>77,>3B,>1D,>06,>19
-	   BYTE >0F,>11,>1F,>1A,>1A,>1A,>2E,>B2
-	   BYTE >1F,>0F,>07,>13,>18,>2C,>6E,>7E
-	   BYTE >13,>17,>17,>2F,>2F,>3E,>1E,>3C
-	   BYTE >81,>83,>87,>07,>0F,>1F,>3E,>7E
-	   BYTE >C5,>8D,>8D,>9D,>1D,>39,>38,>78
-	   BYTE >21,>61,>C1,>21,>21,>21		* Colors
-	   BYTE >3B,>7B,>77,>77,>E6,>CE,>8C,>05
-	   BYTE >BA,>B4,>74,>74,>7C,>F4,>68,>88
-	   BYTE >7F,>3F,>1F,>87,>FF,>7F,>3F,>9F
-	   BYTE >3C,>79,>79,>73,>73,>E7,>E7,>EE
-	   BYTE >FC,>F9,>F7,>EF,>DF,>BE,>7C,>F8
-	   BYTE >F0,>E2,>C2,>86,>0E,>1C,>3C,>79
-	   BYTE >21,>61,>C1,>21,>21,>21		* Colors
-	   BYTE >01,>03,>03,>07,>07,>0B,>0B,>19
-	   BYTE >7A,>6A,>F2,>96,>D7,>B7,>E7,>2D
-	   BYTE >7F,>7E,>1B,>EB,>7F,>1F,>0F,>07
-	   BYTE >ED,>EB,>DB,>D7,>DC,>EB,>D7,>EE
-	   BYTE >F3,>CF,>BF,>78,>E7,>DF,>3C,>F3
-	   BYTE >F3,>E7,>00,>FF,>FF,>80,>01,>FC
-	   BYTE >61,>61,>C1,>21,>21,>21		* Colors
-	   BYTE >3C,>7E,>7A,>7D,>74,>3A,>1F,>00
-	   BYTE >4B,>4F,>8F,>1F,>9F,>8E,>00,>00
-	   BYTE >DF,>6F,>B7,>DF,>6F,>3F,>1F,>07
-	   BYTE >F8,>F7,>EC,>FB,>F7,>FE,>FC,>F8
-	   BYTE >CF,>3C,>F0,>C7,>03,>01,>00,>00
-	   BYTE >FF,>0F,>20,>DF,>EF,>F7,>7B,>00
-	   BYTE >61,>61,>C1,>21,>21,>C1		* Colors
-MTL0B  BYTE >02,>07
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >01,>01		* Colors
-	   BYTE >00,>06,>07,>07,>07,>03,>01,>01
-	   BYTE >60,>F0,>F0,>F0,>E0,>E0,>80,>00
-	   BYTE >21,>C1		* Colors
-	   BYTE >81,>C0,>C2,>E6,>EE,>EA,>EB,>DB
-	   BYTE >00,>10,>30,>E0,>F0,>F0,>70,>70
-	   BYTE >21,>C1		* Colors
-	   BYTE >DB,>B7,>B7,>76,>75,>73,>77,>D7
-	   BYTE >70,>70,>B0,>B0,>B0,>B0,>B0,>B0
-	   BYTE >21,>C1		* Colors
-	   BYTE >E2,>F5,>F3,>B7,>D7,>E7,>F7,>77
-	   BYTE >B0,>A0,>A0,>A0,>86,>8E,>9E,>9E
-	   BYTE >21,>C1		* Colors
-	   BYTE >77,>7F,>1F,>C7,>F3,>79,>8E,>31
-	   BYTE >BE,>BE,>7E,>FC,>FC,>F8,>F8,>F0
-	   BYTE >21,>C1		* Colors
-	   BYTE >1D,>DB,>3B,>F7,>F6,>DD,>C2,>00
-	   BYTE >EF,>DE,>BC,>78,>F0,>C0,>00,>00
-	   BYTE >C1,>C1		* Colors
-MTL0C  BYTE >05,>07
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >00,>00,>04,>02,>02,>03,>01,>01
-	   BYTE >00,>08,>08,>08,>08,>09,>19,>19
-	   BYTE >00,>00,>00,>00,>04,>0C,>08,>18
-	   BYTE >01,>01,>21,>A1,>A1		* Colors
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >01,>00,>01,>05,>0A,>2B,>35,>37
-	   BYTE >11,>A0,>40,>D0,>E0,>98,>B0,>C0
-	   BYTE >9D,>9D,>9D,>DD,>DD,>DD,>6D,>6D
-	   BYTE >98,>98,>B0,>B0,>B0,>64,>64,>6C
-	   BYTE >01,>21,>21,>A1,>A1		* Colors
-	   BYTE >00,>00,>00,>02,>03,>03,>13,>18
-	   BYTE >BB,>DB,>DF,>6C,>7F,>33,>BE,>BF
-	   BYTE >18,>70,>C0,>00,>C4,>E6,>03,>03
-	   BYTE >6D,>75,>75,>75,>37,>37,>3B,>BB
-	   BYTE >5C,>5E,>5A,>DA,>B3,>B1,>A1,>60
-	   BYTE >21,>21,>21,>A1,>A1		* Colors
-	   BYTE >1D,>1E,>0F,>0F,>07,>E7,>7B,>3D
-	   BYTE >E7,>FC,>7F,>C1,>DE,>FF,>FE,>D3
-	   BYTE >81,>C1,>00,>80,>00,>0E,>07,>83
-	   BYTE >DB,>DB,>CE,>44,>11,>33,>76,>FE
-	   BYTE >60,>40,>C0,>40,>00,>38,>70,>F0
-	   BYTE >21,>21,>21,>21,>21		* Colors
-	   BYTE >3E,>1E,>0F,>07,>00,>7E,>FF,>3F
-	   BYTE >3F,>DE,>FD,>F3,>E7,>6F,>FE,>FC
-	   BYTE >01,>01,>81,>91,>31,>70,>F0,>F3
-	   BYTE >00,>00,>00,>00,>00,>00,>FC,>FF
-	   BYTE >E0,>C0,>C0,>C0,>C0,>80,>80,>80
-	   BYTE >21,>21,>21,>A2,>21		* Colors
-	   BYTE >0F,>00,>3F,>7F,>1F,>00,>1F,>7F
-	   BYTE >19,>1D,>FD,>FF,>EF,>07,>CE,>FF
-	   BYTE >1E,>1C,>38,>30,>60,>60,>61,>43
-	   BYTE >7F,>7F,>7F,>7F,>FF,>E3,>83,>03
-	   BYTE >C0,>E0,>F0,>F0,>F8,>F8,>F8,>F8
-	   BYTE >21,>21,>A2,>A2,>A1		* Colors
-	   BYTE >1F,>03,>00,>1F,>7F,>3F,>0F,>03
-	   BYTE >FF,>FB,>01,>F1,>FD,>FF,>FF,>FD
-	   BYTE >46,>0C,>18,>18,>10,>11,>03,>1F
-	   BYTE >07,>0F,>1F,>3F,>7F,>FF,>FF,>FF
-	   BYTE >F8,>F8,>F8,>F0,>F0,>E0,>C0,>00
-	   BYTE >21,>21,>A2,>A2,>A1		* Colors
-MTL0D  BYTE >03,>07
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>04
-	   BYTE >00,>18,>3C,>7E,>7F,>FF,>DD,>8A
-	   BYTE >00,>00,>00,>00,>00,>00,>80,>80
-*	   Changed from >D1 to >41
-	   BYTE >D1,>51,>D1		* Colors
-	   BYTE >02,>03,>01,>00,>0C,>07,>07,>03
-	   BYTE >66,>67,>EE,>FF,>FF,>77,>AB,>AA
-	   BYTE >A0,>60,>C0,>C0,>90,>30,>60,>C0
-	   BYTE >D1,>D1,>D1		* Colors
-	   BYTE >01,>01,>00,>00,>00,>00,>00,>80
-	   BYTE >6D,>7D,>FF,>FF,>FF,>FF,>FF,>FF
-	   BYTE >C0,>80,>00,>00,>00,>00,>00,>08
-	   BYTE >D1,>61,>D1		* Colors
-	   BYTE >E1,>39,>0E,>07,>07,>03,>01,>31
-	   BYTE >FF,>FE,>FC,>78,>30,>10,>10,>00
-	   BYTE >B8,>E0,>C1,>82,>94,>AC,>D8,>D8
-	   BYTE >A1,>62,>C1		* Colors
-	   BYTE >3E,>1F,>1F,>0F,>4E,>67,>3B,>1D
-	   BYTE >FF,>FD,>3D,>9A,>AA,>BA,>DF,>D9
-	   BYTE >B0,>8E,>F8,>F0,>E0,>C0,>C7,>9E
-	   BYTE >A1,>21,>C1		* Colors
-	   BYTE >07,>07,>73,>3D,>0E,>07,>03,>01
-	   BYTE >75,>AB,>FB,>F6,>F4,>FA,>B5,>FB
-	   BYTE >78,>F0,>60,>CE,>BC,>F8,>F0,>E8
-	   BYTE >A1,>21,>C1		* Colors
-	   BYTE >03,>0F,>1C,>03,>0F,>08,>00,>00
-	   BYTE >DD,>CF,>D7,>DF,>7F,>DE,>CC,>00
-	   BYTE >9E,>F0,>E8,>FC,>E2,>D8,>20,>00
-	   BYTE >A1,>21,>C1		* Colors
-MTL0E  BYTE >06,>03
-	   BYTE >18,>1C,>0E,>0E,>0E,>06,>3B,>FD
-	   BYTE >18,>38,>70,>F1,>E7,>DF,>BF,>F8
-	   BYTE >02,>03,>03,>83,>E1,>DC,>1E,>0F
-	   BYTE >20,>3C,>A0,>98,>7C,>C0,>38,>78
-	   BYTE >00,>00,>00,>07,>3E,>78,>F0,>EF
-	   BYTE >00,>00,>00,>C0,>30,>00,>00,>80
-	   BYTE >21,>21,>21,>21,>C1,>C1		* Colors
-	   BYTE >FF,>01,>07,>0F,>1F,>1E,>1C,>30
-	   BYTE >E0,>70,>68,>18,>38,>34,>0C,>3C
-	   BYTE >07,>01,>00,>7C,>7E,>3F,>0F,>01
-	   BYTE >EB,>9B,>3B,>78,>72,>6E,>5E,>3C
-	   BYTE >DF,>B0,>6C,>DF,>3F,>7F,>E1,>C0
-	   BYTE >C0,>60,>10,>08,>C8,>E0,>F0,>70
-	   BYTE >21,>61,>21,>21,>C1,>C1		* Colors
-	   BYTE >00,>49,>4A,>2A,>2A,>2C,>1C,>1C
-	   BYTE >3C,>18,>24,>78,>78,>30,>C8,>F8
-	   BYTE >3F,>FF,>3F,>00,>3E,>FF,>7F,>00
-	   BYTE >38,>F3,>CF,>1E,>7C,>F0,>EF,>FC
-	   BYTE >F0,>EC,>1E,>FF,>FF,>FF,>FF,>FE
-	   BYTE >38,>18,>08,>08,>00,>00,>00,>00
-	   BYTE >21,>61,>21,>21,>A1,>C1		* Colors
-MTL0F  BYTE >02,>03
-	   BYTE >04,>06,>07,>03,>19,>0E,>0E,>03
-	   BYTE >C0,>80,>30,>70,>60,>EC,>DC,>BC
-	   BYTE >21,>21		* Colors
-	   BYTE >1C,>0F,>07,>41,>66,>3C,>3D,>3D
-	   BYTE >78,>E8,>BC,>A7,>8F,>1E,>BC,>B8
-	   BYTE >21,>21		* Colors
-	   BYTE >56,>AB,>D5,>AB,>D5,>AB,>56,>3C
-	   BYTE >0E,>1E,>3E,>7C,>7C,>F8,>E0,>00
-	   BYTE >D1,>21		* Colors
-MTL10  BYTE >03,>03
-	   BYTE >06,>E7,>7B,>3D,>1E,>62,>FD,>3E
-	   BYTE >20,>63,>6F,>DE,>BE,>B0,>8F,>FF
-	   BYTE >00,>00,>08,>70,>C0,>FE,>30,>D0
-	   BYTE >21,>21,>C1		* Colors
-	   BYTE >06,>05,>0E,>18,>3C,>58,>60,>78
-	   BYTE >BF,>6F,>E0,>ED,>EC,>EE,>E6,>62
-	   BYTE >C0,>3E,>F0,>E0,>C0,>DE,>F0,>E0
-	   BYTE >61,>21,>C1		* Colors
-	   BYTE >78,>80,>F0,>F0,>60,>90,>F0,>E0
-	   BYTE >60,>2F,>07,>3F,>FF,>07,>03,>03
-	   BYTE >C0,>DC,>FE,>E3,>C0,>80,>80,>80
-	   BYTE >61,>21,>C1		* Colors
-MTL11  BYTE >04,>03
-	   BYTE >00,>07,>07,>07,>F7,>FB,>FB,>0C
-	   BYTE >03,>67,>F3,>E0,>DD,>DE,>BE,>4F
-	   BYTE >10,>B8,>74,>AE,>9D,>6B,>E7,>DB
-	   BYTE >00,>02,>24,>14,>99,>D9,>6A,>0A
-	   BYTE >21,>21,>21,>21		* Colors
-	   BYTE >7E,>FF,>EF,>DF,>9E,>9E,>9D,>1D
-	   BYTE >78,>FD,>FD,>FD,>FD,>FB,>FB,>DB
-	   BYTE >38,>7D,>61,>5D,>3E,>60,>1E,>7F
-	   BYTE >F2,>FA,>FA,>02,>FC,>FE,>FE,>7E
-	   BYTE >21,>21,>21,>21		* Colors
-	   BYTE >D9,>D5,>D4,>C7,>FF,>FF,>7F,>3F
-	   BYTE >F3,>F6,>66,>16,>F6,>F6,>F8,>E0
-	   BYTE >41,>0E,>3F,>7F,>7F,>7F,>3F,>1E
-	   BYTE >40,>3E,>7F,>7F,>7F,>7F,>7E,>1C
-	   BYTE >21,>21,>21,>21		* Colors
-MTL12  BYTE >08,>0B
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >00,>00,>00,>00,>00,>00,>04,>04
-	   BYTE >00,>00,>00,>02,>02,>02,>02,>06
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >00,>00,>00,>00,>07,>01,>00,>00
-	   BYTE >00,>00,>01,>0B,>73,>F9,>7C,>3E
-	   BYTE >00,>60,>C1,>8E,>BC,>78,>F0,>F0
-	   BYTE >00,>00,>80,>00,>00,>00,>00,>00
-	   BYTE >01,>A1,>A1,>01,>21,>21,>21,>21		* Colors
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>04
-	   BYTE >04,>04,>24,>64,>4C,>4C,>4D,>49
-	   BYTE >06,>17,>17,>17,>17,>57,>57,>57
-	   BYTE >00,>00,>00,>00,>10,>90,>90,>90
-	   BYTE >00,>07,>1F,>3F,>3F,>70,>40,>01
-	   BYTE >1E,>EE,>F7,>FB,>FF,>13,>7F,>FB
-	   BYTE >E3,>EC,>DF,>B1,>CF,>3F,>FF,>C1
-	   BYTE >F0,>FC,>C0,>00,>80,>E0,>F0,>F0
-	   BYTE >A1,>A1,>A1,>A1,>21,>21,>21,>21		* Colors
-	   BYTE >04,>04,>04,>06,>26,>27,>33,>18
-	   BYTE >69,>69,>6B,>6B,>6A,>76,>B5,>F5
-	   BYTE >37,>17,>27,>67,>CB,>DE,>DF,>AE
-	   BYTE >91,>91,>B2,>B6,>6C,>9C,>79,>E3
-	   BYTE >03,>07,>0F,>0E,>1C,>18,>30,>20
-	   BYTE >F7,>EF,>9F,>3E,>7C,>78,>F8,>F0
-	   BYTE >C0,>A0,>60,>E0,>50,>78,>30,>0C
-	   BYTE >38,>08,>00,>00,>40,>40,>48,>48
-	   BYTE >A1,>A1,>A1,>A1,>21,>21,>61,>21		* Colors
-	   BYTE >0F,>07,>01,>00,>03,>0F,>1C,>38
-	   BYTE >73,>D6,>FD,>3B,>FE,>FD,>1F,>0E
-	   BYTE >6D,>DF,>9E,>65,>FB,>DD,>05,>3B
-	   BYTE >9E,>7C,>E0,>DE,>BF,>E0,>80,>30
-	   BYTE >00,>00,>00,>00,>00,>00,>1E,>7F
-	   BYTE >F0,>60,>60,>60,>20,>20,>00,>00
-	   BYTE >3C,>38,>06,>1E,>1C,>02,>1E,>1E
-	   BYTE >48,>48,>48,>60,>52,>52,>54,>54
-	   BYTE >A1,>A1,>A1,>A1,>21,>21,>61,>21		* Colors
-	   BYTE >00,>10,>30,>38,>38,>38,>30,>10
-	   BYTE >0C,>0C,>1E,>1E,>3F,>3F,>3F,>1E
-	   BYTE >07,>07,>07,>07,>07,>07,>87,>A7
-	   BYTE >1C,>0E,>0F,>06,>07,>07,>0F,>1D
-	   BYTE >F8,>F0,>E0,>C0,>80,>E1,>F3,>57
-	   BYTE >02,>02,>02,>02,>F9,>FD,>FF,>FE
-	   BYTE >0C,>12,>1E,>1E,>0C,>32,>3E,>BC
-	   BYTE >68,>68,>F0,>F4,>E8,>D0,>EE,>D0
-	   BYTE >61,>21,>21,>21,>21,>A1,>61,>21		* Colors
-	   BYTE >6E,>79,>0A,>CF,>74,>39,>05,>07
-	   BYTE >06,>C1,>8E,>27,>E8,>CF,>C3,>04
-	   BYTE >E6,>DC,>78,>F1,>C7,>5E,>FC,>60
-	   BYTE >39,>39,>31,>21,>01,>00,>10,>38
-	   BYTE >46,>04,>10,>30,>30,>30,>30,>31
-	   BYTE >DE,>8A,>01,>02,>02,>7A,>FD,>FF
-	   BYTE >9F,>BF,>7F,>FF,>FF,>BB,>B9,>90
-	   BYTE >00,>C0,>E0,>E0,>F0,>B0,>90,>80
-	   BYTE >21,>21,>21,>21,>21,>A1,>A1,>A1		* Colors
-	   BYTE >3C,>7E,>F2,>07,>3E,>6C,>B8,>3E
-	   BYTE >1B,>DD,>EE,>F7,>FF,>FB,>7C,>3F
-	   BYTE >9E,>FF,>FC,>00,>70,>FC,>7E,>8C
-	   BYTE >38,>7C,>7C,>7C,>3C,>38,>38,>10
-	   BYTE >33,>13,>33,>32,>30,>70,>70,>70
-	   BYTE >FE,>FF,>6D,>49,>08,>00,>00,>07
-	   BYTE >80,>C0,>60,>60,>71,>3B,>1B,>EC
-	   BYTE >00,>00,>3C,>FE,>FE,>FF,>FF,>5B
-	   BYTE >21,>21,>21,>D1,>C1,>A1,>A1,>A1		* Colors
-	   BYTE >3F,>1F,>0F,>07,>03,>E0,>FC,>FE
-	   BYTE >0F,>93,>D1,>EF,>DF,>B8,>47,>9F
-	   BYTE >E0,>F0,>F0,>70,>C0,>00,>30,>E0
-	   BYTE >38,>3C,>7C,>54,>D6,>B6,>B2,>32
-	   BYTE >F0,>F0,>B8,>B8,>B8,>38,>38,>38
-	   BYTE >0F,>1F,>3F,>3F,>37,>22,>02,>00
-	   BYTE >F8,>FB,>FF,>FD,>7F,>6B,>47,>0E
-	   BYTE >49,>00,>00,>80,>80,>80,>3C,>7E
-	   BYTE >21,>21,>21,>C1,>C1,>A1,>A1,>A1		* Colors
-	   BYTE >7F,>3F,>1F,>07,>70,>FC,>FF,>7F
-	   BYTE >FC,>E3,>EF,>9F,>9E,>FD,>7B,>FB
-	   BYTE >00,>E0,>C0,>B8,>F8,>F0,>F1,>E7
-	   BYTE >33,>31,>31,>38,>3C,>3C,>3C,>36
-	   BYTE >3C,>3C,>34,>36,>32,>32,>30,>30
-	   BYTE >3E,>7F,>FF,>FF,>D7,>95,>00,>00
-	   BYTE >1E,>3D,>BD,>B9,>B2,>70,>F0,>F0
-	   BYTE >FE,>FF,>FF,>6B,>49,>01,>00,>00
-	   BYTE >21,>21,>21,>C1,>C1,>A1,>A1,>A1		* Colors
-	   BYTE >3F,>0F,>01,>0F,>3F,>7F,>FF,>1F
-	   BYTE >C7,>E7,>A7,>37,>DE,>EC,>CC,>86
-	   BYTE >EF,>DF,>BF,>3F,>7E,>FE,>FE,>FC
-	   BYTE >36,>12,>1B,>1B,>19,>38,>78,>78
-	   BYTE >01,>0F,>1F,>3C,>73,>4F,>BF,>FF
-	   BYTE >FF,>FF,>97,>7F,>FF,>FF,>20,>FF
-	   BYTE >E0,>FC,>1E,>E7,>F9,>FE,>1F,>E0
-	   BYTE >00,>03,>0E,>1C,>B9,>BE,>BC,>BE
-	   BYTE >21,>21,>21,>C1,>71,>71,>71,>21		* Colors
-	   BYTE >00,>01,>0F,>1F,>3F,>1F,>07,>00
-	   BYTE >07,>FB,>FD,>FF,>FF,>FE,>F8,>00
-	   BYTE >7C,>F8,>E0,>80,>E0,>F8,>2E,>1A
-	   BYTE >78,>78,>78,>D8,>D8,>D8,>98,>18
-	   BYTE >00,>F8,>FF,>7F,>3C,>1F,>07,>01
-	   BYTE >7F,>03,>80,>FF,>FF,>00,>FF,>FF
-	   BYTE >FF,>FF,>DE,>F9,>C7,>3E,>F8,>E0
-	   BYTE >BC,>BC,>BE,>B0,>1C,>06,>00,>00
-	   BYTE >21,>21,>21,>C1,>71,>71,>71,>21		* Colors
-MTL13  BYTE >04,>0B
-	   BYTE >07,>01,>00,>00,>00,>21,>30,>1C
-	   BYTE >80,>C0,>60,>30,>18,>1C,>8E,>6E
-	   BYTE >80,>80,>80,>C0,>C0,>C1,>C7,>DF
-	   BYTE >00,>00,>00,>40,>C0,>80,>80,>00
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >0F,>03,>01,>00,>00,>0F,>1F,>3F
-	   BYTE >36,>CA,>F6,>7A,>1D,>EF,>F7,>F1
-	   BYTE >BC,>B3,>EF,>FC,>F8,>F0,>84,>2D
-	   BYTE >02,>FC,>00,>00,>20,>60,>6C,>58
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >38,>60,>44,>0E,>0E,>1F,>1F,>1F
-	   BYTE >0E,>1E,>3D,>3D,>79,>73,>6D,>70
-	   BYTE >6D,>D9,>D8,>95,>61,>8E,>F7,>F9
-	   BYTE >F0,>60,>00,>C0,>E0,>00,>00,>98
-	   BYTE >21,>21,>21,>21		* Colors
-	   BYTE >1F,>0E,>8F,>CF,>E7,>E3,>F2,>F4
-	   BYTE >7F,>BF,>01,>7E,>FF,>FF,>00,>1F
-	   BYTE >BC,>C0,>E0,>00,>80,>3E,>1F,>C0
-	   BYTE >38,>72,>76,>EE,>CE,>9C,>1C,>19
-	   BYTE >21,>21,>21,>C1		* Colors
-	   BYTE >F4,>FC,>7D,>7F,>3F,>1D,>0C,>E2
-	   BYTE >7F,>FF,>FE,>FC,>F3,>C7,>0F,>1F
-	   BYTE >8F,>07,>01,>C2,>C3,>C1,>8D,>9C
-	   BYTE >93,>C7,>E7,>0E,>8C,>C9,>E7,>EF
-	   BYTE >21,>21,>21,>C1		* Colors
-	   BYTE >F2,>FA,>7D,>7F,>3F,>0F,>00,>38
-	   BYTE >3F,>7E,>7C,>F9,>83,>C3,>67,>37
-	   BYTE >3C,>78,>F8,>F9,>F3,>E7,>CF,>9F
-	   BYTE >1F,>1E,>9C,>C0,>C0,>C0,>C0,>80
-	   BYTE >21,>21,>21,>21		* Colors
-	   BYTE >7F,>3F,>1F,>07,>00,>1F,>07,>00
-	   BYTE >37,>D8,>FC,>EC,>0E,>E6,>FB,>7B
-	   BYTE >3F,>3F,>3E,>7C,>79,>71,>63,>43
-	   BYTE >00,>30,>70,>F0,>F0,>F0,>F0,>F0
-	   BYTE >21,>21,>21,>21		* Colors
-	   BYTE >0F,>0F,>07,>03,>01,>00,>1E,>1F
-	   BYTE >9D,>EF,>F0,>FC,>FE,>FF,>3F,>CF
-	   BYTE >87,>87,>CF,>EF,>6F,>6E,>6C,>E8
-	   BYTE >E0,>E0,>C0,>80,>00,>0F,>3F,>FE
-	   BYTE >21,>21,>21,>21		* Colors
-	   BYTE >0F,>0F,>63,>7C,>3F,>3F,>3F,>1F
-	   BYTE >F3,>F8,>FC,>FE,>7E,>BF,>DF,>EF
-	   BYTE >31,>33,>33,>37,>37,>37,>6C,>63
-	   BYTE >FE,>FC,>F0,>F0,>E3,>8F,>7E,>FE
-	   BYTE >21,>21,>21,>21		* Colors
-	   BYTE >1F,>0F,>0F,>07,>01,>00,>00,>00
-	   BYTE >F7,>F8,>F8,>FD,>FD,>7F,>03,>07
-	   BYTE >67,>CF,>DF,>BF,>FF,>FE,>70,>00
-	   BYTE >FC,>F8,>F0,>C0,>80,>00,>00,>00
-	   BYTE >21,>21,>21,>21		* Colors
-	   BYTE >00,>00,>00,>01,>06,>08,>11,>02
-	   BYTE >0E,>0E,>3E,>FF,>FF,>ED,>98,>20
-	   BYTE >00,>00,>00,>E0,>18,>C4,>60,>30
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >A1,>A1,>A1,>01		* Colors
-MTL14  BYTE >06,>07
-	   BYTE >00,>01,>01,>01,>05,>05,>04,>06
-	   BYTE >00,>00,>80,>80,>A0,>A0,>E4,>C4
-	   BYTE >0E,>07,>03,>3B,>0F,>07,>03,>3F
-	   BYTE >40,>48,>B0,>EC,>DE,>FE,>E2,>C0
-	   BYTE >00,>00,>00,>00,>01,>00,>07,>01
-	   BYTE >00,>08,>18,>18,>D9,>7E,>BE,>DC
-	   BYTE >21,>C1,>21,>21,>21,>21		* Colors
-	   BYTE >07,>07,>07,>03,>21,>21,>31,>39
-	   BYTE >CC,>98,>B8,>78,>F0,>F1,>F1,>E1
-	   BYTE >01,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >C0,>E0,>E0,>60,>70,>30,>30,>30
-	   BYTE >40,>60,>E0,>E0,>E0,>E0,>E0,>E0
-	   BYTE >78,>3F,>F8,>1F,>FF,>3C,>18,>18
-	   BYTE >21,>C1,>21,>61,>D1,>21		* Colors
-	   BYTE >1D,>1E,>0F,>07,>03,>13,>11,>11
-	   BYTE >E3,>6C,>CE,>DC,>DC,>F8,>F8,>F8
-	   BYTE >03,>01,>1C,>0E,>07,>1B,>0F,>0F
-	   BYTE >3C,>0F,>63,>39,>0E,>73,>FD,>0F
-	   BYTE >C0,>5C,>FF,>F0,>EE,>DF,>F0,>CF
-	   BYTE >18,>18,>18,>18,>18,>38,>38,>38
-	   BYTE >21,>C1,>21,>21,>21,>61		* Colors
-	   BYTE >11,>18,>18,>0C,>0C,>06,>07,>13
-	   BYTE >F1,>F1,>F1,>F1,>F3,>F6,>6E,>DC
-	   BYTE >77,>3F,>1E,>EE,>36,>1B,>EE,>76
-	   BYTE >03,>3F,>7F,>C7,>03,>3F,>7F,>87
-	   BYTE >EC,>82,>1D,>7F,>E3,>01,>3C,>FF
-	   BYTE >30,>70,>6E,>D8,>F0,>E0,>FC,>FE
-	   BYTE >21,>C1,>21,>21,>21,>21		* Colors
-	   BYTE >13,>11,>11,>31,>30,>38,>38,>3C
-	   BYTE >FC,>F9,>F9,>FB,>F7,>EE,>FC,>F8
-	   BYTE >1A,>E7,>7F,>0F,>7F,>CF,>07,>07
-	   BYTE >63,>63,>77,>77,>77,>77,>37,>37
-	   BYTE >03,>7B,>0F,>33,>7F,>8F,>07,>3F
-	   BYTE >C1,>F0,>FC,>E6,>80,>F8,>CC,>02
-	   BYTE >21,>C1,>21,>61,>21,>21		* Colors
-	   BYTE >3C,>3E,>1E,>07,>7B,>0D,>06,>07
-	   BYTE >F3,>F7,>EF,>6F,>7E,>FC,>F8,>79
-	   BYTE >03,>23,>23,>63,>E3,>E1,>F1,>71
-	   BYTE >37,>2F,>2F,>2F,>9F,>9E,>9E,>BE
-	   BYTE >0F,>0F,>1E,>1E,>3E,>3C,>7C,>FC
-	   BYTE >00,>02,>04,>08,>08,>89,>92,>92
-	   BYTE >21,>C1,>61,>61,>61,>21		* Colors
-	   BYTE >03,>3C,>7F,>EF,>81,>00,>00,>00
-	   BYTE >73,>F7,>7F,>BF,>BE,>FE,>7C,>7C
-	   BYTE >7D,>7B,>7B,>3B,>3B,>1B,>0F,>04
-	   BYTE >BF,>BF,>BF,>7F,>7F,>7F,>7F,>BF
-	   BYTE >F8,>F0,>F0,>E0,>E0,>E0,>C0,>C0
-	   BYTE >54,>54,>54,>59,>32,>F4,>7C,>3C
-	   BYTE >21,>C1,>61,>61,>61,>21		* Colors
-MTL15  BYTE >04,>04
-	   BYTE >00,>00,>01,>01,>01,>01,>01,>01
-	   BYTE >00,>08,>08,>0C,>0C,>0C,>8C,>8C
-	   BYTE >00,>40,>C4,>C4,>C4,>C4,>CC,>CC
-	   BYTE >00,>00,>00,>00,>00,>00,>08,>08
-	   BYTE >21,>21,>C1,>C1		* Colors
-	   BYTE >11,>11,>19,>09,>0C,>06,>07,>03
-	   BYTE >8C,>CE,>C6,>E6,>F6,>F2,>7B,>BB
-	   BYTE >DC,>D8,>D8,>B8,>B8,>B1,>B3,>E7
-	   BYTE >08,>18,>30,>70,>E0,>E0,>C0,>80
-	   BYTE >21,>21,>C1,>C1		* Colors
-	   BYTE >01,>00,>00,>0F,>3F,>40,>0F,>3F
-	   BYTE >DD,>ED,>76,>8B,>FD,>0E,>F2,>FD
-	   BYTE >EF,>CE,>DC,>D9,>F7,>EE,>F8,>EF
-	   BYTE >00,>00,>3C,>FE,>E0,>00,>00,>C0
-	   BYTE >21,>21,>C1,>C1		* Colors
-	   BYTE >70,>01,>07,>0C,>00,>00,>00,>00
-	   BYTE >07,>FD,>87,>3D,>73,>02,>00,>00
-	   BYTE >DF,>F0,>FF,>C3,>60,>30,>00,>00
-	   BYTE >F0,>38,>0C,>86,>C2,>40,>40,>00
-	   BYTE >21,>21,>C1,>C1		* Colors
-MTL16  BYTE >09,>05
-	   BYTE >00,>00,>00,>00,>00,>04,>05,>05
-	   BYTE >04,>48,>49,>52,>34,>38,>10,>10
-	   BYTE >00,>00,>00,>00,>00,>00,>07,>0F
-	   BYTE >00,>00,>00,>00,>3F,>FF,>FF,>FF
-	   BYTE >00,>00,>00,>1F,>FF,>FF,>FF,>FF
-	   BYTE >00,>00,>01,>0C,>FF,>FF,>FF,>FF
-	   BYTE >01,>3F,>FF,>FF,>FF,>FF,>FF,>FF
-	   BYTE >00,>00,>00,>00,>08,>30,>00,>00
-	   BYTE >00,>E0,>F0,>F0,>F0,>E0,>E0,>F0
-	   BYTE >21,>21,>41,>41,>41,>41,>41,>74,>41		* Colors
-	   BYTE >2A,>2A,>2A,>2A,>1C,>1C,>1C,>1C
-	   BYTE >00,>00,>03,>0F,>1F,>3F,>1F,>0F
-	   BYTE >0F,>1F,>FF,>FF,>FF,>FF,>FF,>FF
-	   BYTE >08,>14,>60,>00,>01,>00,>00,>00
-	   BYTE >00,>00,>20,>50,>80,>00,>00,>00
-	   BYTE >00,>00,>00,>00,>08,>14,>62,>00
-	   BYTE >00,>04,>1A,>60,>00,>00,>00,>00
-	   BYTE >FF,>FF,>FF,>FF,>FF,>FF,>FF,>C0
-	   BYTE >FC,>FE,>FE,>FE,>FC,>F0,>00,>00
-	   BYTE >41,>41,>41,>74,>74,>74,>74,>41,>41		* Colors
-	   BYTE >00,>03,>07,>03,>01,>00,>00,>01
-	   BYTE >7F,>FF,>FF,>FF,>FF,>FF,>FF,>FF
-	   BYTE >08,>1C,>72,>00,>00,>00,>00,>00
-	   BYTE >00,>01,>02,>1C,>00,>00,>00,>00
-	   BYTE >00,>00,>81,>83,>06,>18,>00,>00
-	   BYTE >00,>00,>00,>80,>40,>00,>00,>00
-	   BYTE >FF,>FE,>FC,>F8,>F0,>C0,>80,>80
-	   BYTE >00,>04,>14,>15,>2A,>2A,>AC,>B4
-	   BYTE >00,>60,>66,>66,>66,>64,>6C,>6C
-	   BYTE >41,>41,>74,>74,>74,>74,>41,>21,>A1		* Colors
-	   BYTE >07,>1F,>3F,>1F,>07,>1F,>3F,>7F
-	   BYTE >00,>00,>01,>02,>0C,>40,>00,>00
-	   BYTE >00,>00,>00,>80,>40,>00,>00,>00
-	   BYTE >00,>00,>00,>00,>04,>0E,>19,>30
-	   BYTE >00,>00,>00,>00,>03,>00,>00,>80
-	   BYTE >00,>10,>38,>E6,>00,>00,>00,>00
-	   BYTE >C0,>E0,>F0,>F8,>FC,>FE,>FE,>FF
-	   BYTE >74,>74,>38,>38,>38,>38,>00,>00
-	   BYTE >24,>28,>28,>28,>2A,>2A,>92,>94
-	   BYTE >41,>74,>74,>74,>74,>74,>41,>21,>21		* Colors
-	   BYTE >FF,>FF,>FF,>FF,>7F,>1F,>00,>00
-	   BYTE >FF,>FF,>FF,>FF,>F8,>80,>00,>00
-	   BYTE >FF,>FF,>FF,>FF,>0F,>03,>00,>00
-	   BYTE >9F,>FF,>FF,>FF,>FF,>FF,>FF,>1F
-	   BYTE >00,>00,>00,>00,>0F,>00,>00,>00
-	   BYTE >00,>20,>50,>C0,>08,>00,>00,>00
-	   BYTE >FF,>FF,>FF,>FE,>FC,>F8,>F0,>80
-	   BYTE >20,>A8,>54,>69,>51,>51,>60,>40
-	   BYTE >94,>54,>58,>58,>30,>B0,>30,>30
-	   BYTE >41,>41,>41,>41,>74,>74,>41,>21,>21		* Colors
-MTL17  BYTE >01,>03
-	   BYTE >08,>08,>19,>19,>19,>09,>0A,>0A
-	   BYTE >21		* Colors
-	   BYTE >0A,>0A,>4A,>4A,>6A,>AC,>AC,>AC
-	   BYTE >21		* Colors
-	   BYTE >2C,>1C,>1C,>18,>9A,>5A,>3C,>1C
-	   BYTE >21		* Colors
-MTL18  BYTE >09,>03
-	   BYTE >04,>06,>F2,>EC,>3E,>03,>FE,>1F
-	   BYTE >20,>E0,>C3,>DF,>BE,>78,>C6,>FB
-	   BYTE >00,>76,>37,>1C,>3E,>7E,>7E,>3C
-	   BYTE >00,>00,>00,>02,>02,>02,>06,>0E
-	   BYTE >04,>0C,>1C,>3C,>BC,>DE,>DF,>EF
-	   BYTE >00,>00,>03,>00,>0F,>1F,>31,>00
-	   BYTE >1C,>36,>2A,>DD,>7F,>AB,>FF,>FF
-	   BYTE >00,>00,>F0,>80,>7C,>FC,>E2,>80
-	   BYTE >0C,>0C,>AC,>92,>D4,>C7,>6C,>80
-	   BYTE >21,>21,>D1,>21,>21,>61,>61,>61,>C1		* Colors
-	   BYTE >03,>03,>00,>03,>03,>04,>0E,>06
-	   BYTE >BC,>DE,>EF,>77,>73,>31,>30,>17
-	   BYTE >3E,>3E,>1C,>3D,>3B,>1B,>36,>36
-	   BYTE >1D,>3B,>F3,>C3,>81,>0E,>7F,>F8
-	   BYTE >EF,>F7,>F7,>F6,>F5,>7A,>96,>E6
-	   BYTE >8E,>BA,>56,>CD,>DD,>BA,>8B,>77
-	   BYTE >00,>00,>F8,>FE,>87,>79,>FF,>C1
-	   BYTE >11,>19,>1C,>1E,>4F,>66,>7A,>38
-	   BYTE >C6,>9C,>B0,>01,>3E,>7C,>F8,>00
-	   BYTE >61,>21,>21,>21,>21,>21,>CA,>C1,>C1		* Colors
-	   BYTE >18,>1E,>2C,>70,>BC,>D8,>E0,>F0
-	   BYTE >27,>60,>87,>3F,>60,>0F,>3F,>F0
-	   BYTE >D5,>7E,>BD,>D7,>EC,>3F,>DC,>38
-	   BYTE >07,>38,>FF,>00,>F0,>FC,>06,>00
-	   BYTE >0E,>EC,>5D,>BD,>D7,>56,>1D,>1A
-	   BYTE >F7,>2E,>DC,>B8,>70,>E0,>C0,>00
-	   BYTE >AB,>D5,>AB,>D5,>AB,>D5,>AB,>7E
-	   BYTE >DC,>ED,>FA,>F0,>79,>33,>13,>01
-	   BYTE >FF,>FE,>F8,>00,>F0,>FE,>FC,>E0
-	   BYTE >61,>21,>21,>21,>21,>21,>A1,>C1,>C1		* Colors
-MTL19  BYTE >01,>05
-	   BYTE >00,>00,>00,>00,>00,>00,>40,>C0
-	   BYTE >A1		* Colors
-	   BYTE >C8,>C8,>88,>88,>88,>08,>18,>18
-	   BYTE >21		* Colors
-	   BYTE >31,>71,>E3,>E7,>CE,>9E,>3C,>78
-	   BYTE >21		* Colors
-	   BYTE >F0,>E0,>80,>00,>F0,>F8,>3C,>0C
-	   BYTE >21		* Colors
-	   BYTE >06,>C2,>E0,>F0,>78,>18,>0C,>04
-	   BYTE >71		* Colors
-*	   Changed colors in left side of hut	   
-MTL1A  BYTE >06,>05
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >00,>00,>00,>00,>01,>06,>1D,>73
-	   BYTE >01,>07,>1D,>7E,>BF,>7B,>3D,>8A
-	   BYTE >80,>E0,>D8,>C6,>71,>D1,>77,>CC
-	   BYTE >00,>00,>00,>00,>80,>E0,>18,>16
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >01,>B1,>B1,>A1,>A1,>01		* Colors
-	   BYTE >01,>07,>0D,>1C,>39,>34,>28,>33
-	   BYTE >F7,>F9,>5C,>BF,>7E,>FD,>7A,>1D
-	   BYTE >E0,>BF,>7C,>03,>E0,>6B,>AE,>B7
-	   BYTE >00,>D9,>57,>57,>02,>6A,>EA,>69
-	   BYTE >31,>60,>C0,>00,>00,>40,>02,>27
-	   BYTE >80,>60,>50,>48,>48,>84,>84,>04
-	   BYTE >B1,>B1,>B1,>A1,>A1,>A1		* Colors
-	   BYTE >17,>1F,>0F,>07,>0B,>08,>0E,>0A
-	   BYTE >87,>E0,>D4,>B7,>EE,>FB,>1F,>C0
-	   BYTE >76,>7B,>00,>C0,>AB,>6F,>FB,>FF
-	   BYTE >D5,>D4,>00,>02,>D2,>52,>51,>FF
-	   BYTE >3E,>F8,>C8,>40,>44,>27,>F8,>03
-	   BYTE >08,>08,>10,>20,>C0,>10,>10,>50
-	   BYTE >B1,>B1,>B1,>A1,>A1,>A1		* Colors
-	   BYTE >0A,>0B,>0A,>0E,>0B,>0A,>0F,>0A
-	   BYTE >EF,>C7,>FF,>EF,>EF,>EB,>DD,>EF
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >F7,>F7,>E5,>F7,>E1,>E7,>F1,>F7
-	   BYTE >50,>50,>50,>50,>50,>50,>50,>50
-	   BYTE >81,>81,>01,>01,>61,>61		* Colors
-	   BYTE >0E,>0A,>0B,>0E,>02,>01,>00,>00
-	   BYTE >DF,>ED,>EF,>EF,>FF,>FA,>6F,>06
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >F5,>E3,>F7,>E7,>F3,>F5,>F6,>60
-	   BYTE >50,>50,>70,>60,>40,>C0,>00,>00
-	   BYTE >81,>81,>01,>01,>61,>61		* Colors
-MTL1B  BYTE >06,>05
-	   BYTE >00,>00,>00,>00,>00,>03,>0F,>00
-	   BYTE >00,>07,>1F,>3F,>FF,>FF,>80,>00
-	   BYTE >00,>01,>7F,>F1,>3E,>3F,>FF,>FE
-	   BYTE >30,>F8,>FE,>FF,>3F,>C7,>F8,>D4
-	   BYTE >00,>00,>7E,>81,>E0,>F8,>FE,>18
-	   BYTE >00,>00,>00,>00,>80,>40,>20,>10
-	   BYTE >E1,>E1,>E1,>E1,>E1,>E1		* Colors
-	   BYTE >1F,>1F,>1F,>1F,>3F,>3F,>3E,>39
-	   BYTE >00,>F8,>FF,>F9,>E7,>9F,>7F,>FF
-	   BYTE >7F,>7F,>3F,>FF,>FF,>FF,>F8,>C7
-	   BYTE >6A,>B5,>DA,>ED,>EE,>DF,>1C,>E5
-	   BYTE >C8,>48,>C4,>44,>C4,>62,>92,>2A
-	   BYTE >10,>08,>08,>08,>08,>08,>08,>08
-	   BYTE >E1,>E1,>E1,>E1,>E1,>E1		* Colors
-	   BYTE >2D,>1B,>3B,>37,>37,>2F,>2F,>1F
-	   BYTE >FF,>FC,>E3,>9E,>FE,>FC,>B8,>B9
-	   BYTE >3B,>CC,>30,>20,>40,>80,>80,>00
-	   BYTE >1B,>06,>03,>03,>01,>01,>00,>00
-	   BYTE >65,>8B,>01,>A0,>C0,>E0,>E0,>F0
-	   BYTE >08,>18,>24,>24,>42,>32,>0D,>83
-	   BYTE >E1,>E1,>E1,>E1,>E1,>E1		* Colors
-	   BYTE >1F,>37,>3B,>7C,>7E,>FE,>FC,>FC
-	   BYTE >71,>76,>69,>71,>73,>7D,>F1,>E2
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >79,>42,>7C,>F8,>F0,>00,>E0,>70
-	   BYTE >41,>41,>E1,>A2,>A2,>A2,>A2,>A4
-	   BYTE >E1,>E1,>01,>01,>E1,>E1		* Colors
-	   BYTE >FC,>F8,>F8,>70,>30,>1F,>01,>01
-	   BYTE >E6,>F9,>F1,>F9,>FA,>FE,>FC,>E0
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >38,>58,>61,>F9,>F9,>71,>31,>0F
-	   BYTE >A4,>A4,>24,>24,>24,>18,>10,>E0
-	   BYTE >E1,>E1,>01,>01,>E1,>E1		* Colors
-MTL1C  BYTE >04,>07
-	   BYTE >7F,>FF,>FF,>FF,>F7,>FF,>FF,>FF
-	   BYTE >FF,>FF,>FF,>7F,>FF,>FF,>FF,>FF
-	   BYTE >FF,>F0,>FE,>FF,>FF,>FF,>F7,>FF
-	   BYTE >FE,>39,>C7,>FF,>BF,>FF,>FF,>FF
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >FB,>FF,>7F,>80,>FE,>FE,>FE,>FE
-	   BYTE >FF,>FF,>FB,>1F,>E7,>F8,>FF,>FF
-	   BYTE >BF,>8F,>D7,>D7,>91,>06,>97,>87
-	   BYTE >FF,>BF,>FF,>F8,>E3,>03,>E3,>E3
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >EF,>EF,>EF,>EF,>E7,>F7,>F7,>F7
-	   BYTE >7F,>7F,>F3,>F3,>FF,>FF,>3F,>BF
-	   BYTE >97,>87,>97,>87,>87,>87,>87,>C7
-	   BYTE >E3,>E7,>67,>E7,>E7,>E7,>F7,>F5
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >F3,>F3,>FB,>F9,>F9,>FD,>BC,>FC
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >CF,>CF,>CE,>CF,>CF,>CF,>CF,>CF
-	   BYTE >F7,>F7,>F7,>F7,>FF,>FF,>FF,>F9
-	   BYTE >A1,>0A,>A1,>A1		* Colors
-	   BYTE >F8,>F8,>F0,>F0,>F1,>F3,>F3,>E7
-	   BYTE >7F,>7F,>7D,>7D,>7D,>3D,>3D,>3D
-	   BYTE >CF,>CF,>CF,>EF,>EF,>EF,>EF,>EF
-	   BYTE >F9,>FF,>DF,>DF,>9F,>9F,>9F,>0F
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >E7,>E7,>EF,>EF,>EF,>EF,>FF,>FF
-	   BYTE >BD,>BD,>FC,>FC,>FC,>FC,>FC,>FC
-	   BYTE >EF,>EF,>EF,>FF,>FF,>FB,>FD,>7D
-	   BYTE >0F,>8F,>8F,>87,>87,>C7,>C7,>C7
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >EF,>EF,>EF,>FF,>7F,>00,>00,>00
-	   BYTE >FC,>FC,>7C,>7E,>7E,>7E,>3E,>0E
-	   BYTE >7D,>7F,>7F,>7F,>3B,>3B,>0B,>03
-	   BYTE >CF,>CF,>CF,>C7,>87,>0C,>00,>00
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-MTL1D  BYTE >04,>07
-	   BYTE >00,>E0,>E7,>F3,>F3,>F1,>F9,>BB
-	   BYTE >00,>00,>E0,>F9,>9F,>9F,>FF,>FF
-	   BYTE >00,>00,>7B,>FF,>FF,>FF,>F9,>79
-	   BYTE >00,>1F,>3F,>3B,>3F,>BF,>9F,>DF
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >FB,>FF,>7F,>80,>FE,>FE,>FE,>FE
-	   BYTE >FF,>FF,>FB,>1F,>E7,>F8,>FF,>FF
-	   BYTE >BF,>8F,>D7,>D7,>91,>06,>97,>87
-	   BYTE >FF,>BF,>FF,>F8,>E3,>03,>E3,>E3
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >EF,>EF,>EF,>EF,>E7,>F7,>F7,>F7
-	   BYTE >7F,>7F,>F3,>F3,>FF,>FF,>3F,>BF
-	   BYTE >97,>87,>97,>87,>87,>87,>87,>C7
-	   BYTE >E3,>E7,>67,>E7,>E7,>E7,>F7,>F5
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >F3,>F3,>FB,>F9,>F9,>FD,>BC,>FC
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >CF,>CF,>CE,>CF,>CF,>CF,>CF,>CF
-	   BYTE >F7,>F7,>F7,>F7,>FF,>FF,>FF,>F9
-	   BYTE >A1,>0A,>A1,>A1		* Colors
-	   BYTE >F8,>F8,>F0,>F0,>F1,>F3,>F3,>E7
-	   BYTE >7F,>7F,>7D,>7D,>7D,>3D,>3D,>3D
-	   BYTE >CF,>CF,>CF,>EF,>EF,>EF,>EF,>EF
-	   BYTE >F9,>FF,>DF,>DF,>9F,>9F,>9F,>0F
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >E7,>E7,>EF,>EF,>EF,>EF,>FF,>FF
-	   BYTE >BD,>BD,>FC,>FC,>FC,>FC,>FC,>FC
-	   BYTE >EF,>EF,>EF,>FF,>FF,>FB,>FD,>7D
-	   BYTE >0F,>8F,>8F,>87,>87,>C7,>C7,>C7
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >EF,>EF,>EF,>FF,>7F,>00,>00,>00
-	   BYTE >FC,>FC,>7C,>7E,>7E,>7E,>3E,>0E
-	   BYTE >7D,>7F,>7F,>7F,>3B,>3B,>0B,>03
-	   BYTE >CF,>CF,>CF,>C7,>87,>0C,>00,>00
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-MTL1E  BYTE >07,>07
-	   BYTE >00,>00,>3F,>FF,>FF,>FF,>FF,>FF
-	   BYTE >00,>00,>80,>E1,>FF,>7F,>E7,>E7
-	   BYTE >00,>00,>3F,>FF,>FF,>E3,>E7,>FF
-	   BYTE >3F,>E1,>CE,>B8,>B0,>D1,>FF,>FF
-	   BYTE >80,>E3,>F7,>FF,>FF,>FF,>FF,>FF
-	   BYTE >3F,>FF,>FF,>F7,>73,>7F,>3F,>3F
-	   BYTE >00,>80,>80,>C0,>C0,>E0,>E0,>F0
-	   BYTE >A1,>A1,>A1,>A1,>A1,>EA,>E1		* Colors
-	   BYTE >FF,>FF,>C0,>07,>07,>87,>87,>C7
-	   BYTE >FF,>FF,>7F,>9F,>E0,>FF,>7F,>FF
-	   BYTE >BF,>FF,>FF,>00,>FF,>FF,>FF,>FE
-	   BYTE >FF,>30,>87,>07,>0F,>1F,>1F,>0F
-	   BYTE >FF,>FF,>8C,>E3,>FF,>FF,>FF,>FF
-	   BYTE >03,>3C,>3F,>1F,>0F,>73,>FD,>FE
-	   BYTE >F0,>F8,>38,>CC,>F0,>98,>98,>F0
-	   BYTE >A1,>A1,>A1,>A1,>A1,>EA,>E1		* Colors
-	   BYTE >C3,>83,>83,>83,>C7,>E7,>E7,>E3
-	   BYTE >FF,>FC,>FC,>FF,>FF,>DF,>FF,>FF
-	   BYTE >EE,>EE,>DF,>DF,>BF,>BE,>BF,>3F
-	   BYTE >1F,>1F,>3F,>3F,>7F,>7F,>3F,>3F
-	   BYTE >01,>03,>01,>1C,>3F,>7F,>FF,>FF
-	   BYTE >FF,>DF,>F6,>F6,>7C,>B8,>D8,>C0
-	   BYTE >40,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >A1,>A1,>A1,>A1,>EA,>E1,>E1		* Colors
-	   BYTE >E3,>E3,>E3,>E3,>E3,>EB,>EB,>CD
-	   BYTE >FF,>FF,>FD,>DF,>FB,>FF,>DF,>DF
-	   BYTE >7E,>7E,>7E,>7F,>3F,>1F,>9F,>CF
-	   BYTE >00,>00,>01,>03,>07,>0F,>1F,>1F
-	   BYTE >FF,>7B,>9F,>E7,>F9,>FD,>FE,>FE
-	   BYTE >C0,>C0,>C0,>C0,>80,>00,>00,>00
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >A1,>A1,>A1,>EA,>E1,>E1,>01		* Colors
-	   BYTE >ED,>6D,>ED,>DD,>DD,>DD,>FD,>FD
-	   BYTE >DF,>DF,>EB,>EB,>F3,>F7,>F7,>F7
-	   BYTE >CF,>EF,>EC,>EC,>EF,>DF,>DF,>DF
-	   BYTE >1F,>0F,>07,>19,>3E,>3F,>3F,>7F
-	   BYTE >FE,>EC,>0C,>E4,>78,>98,>E0,>F0
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >A1,>A1,>A1,>EA,>E1,>01,>01		* Colors
-	   BYTE >FF,>BF,>FF,>F3,>F3,>BF,>3F,>3F
-	   BYTE >E3,>E3,>E3,>E7,>47,>C7,>C3,>C3
-	   BYTE >FF,>FF,>FF,>FF,>FF,>7F,>FF,>FF
-	   BYTE >7F,>7F,>7F,>3F,>1F,>00,>1F,>3F
-	   BYTE >F8,>D8,>B8,>C8,>F8,>30,>C0,>F8
-	   BYTE >00,>00,>01,>01,>03,>07,>06,>0F
-	   BYTE >78,>FE,>FF,>CF,>CE,>FE,>DC,>FC
-	   BYTE >A1,>A1,>A1,>EA,>E1,>E1,>E1		* Colors
-	   BYTE >3F,>3D,>3F,>3F,>1F,>47,>81,>00
-	   BYTE >E3,>E3,>E1,>F1,>E4,>F8,>E0,>00
-	   BYTE >FF,>EF,>FF,>FF,>FF,>7F,>03,>00
-	   BYTE >3F,>3F,>3F,>3F,>1F,>1F,>0F,>03
-	   BYTE >FE,>FF,>9F,>9D,>FF,>FF,>FF,>FF
-	   BYTE >0F,>1F,>9C,>9E,>94,>9F,>8F,>00
-	   BYTE >F8,>E0,>CF,>D9,>BB,>3E,>1C,>0C
-	   BYTE >A1,>A1,>A1,>EA,>E1,>E1,>E1		* Colors
-MTL1F  BYTE >07,>07
-	   BYTE >00,>01,>03,>07,>07,>0E,>0F,>1B
-	   BYTE >3C,>FE,>FE,>FE,>FE,>FE,>FE,>FC
-	   BYTE >00,>F8,>DE,>FF,>FF,>E7,>67,>FF
-	   BYTE >00,>00,>3F,>FF,>EF,>FE,>FF,>FF
-	   BYTE >01,>07,>9F,>FF,>FF,>FD,>E6,>E6
-	   BYTE >FC,>FF,>DF,>FF,>F3,>F3,>FF,>7F
-	   BYTE >00,>80,>98,>9F,>DF,>DF,>FF,>FB
-	   BYTE >E1,>E1,>A1,>A1,>A1,>A1,>A1		* Colors
-	   BYTE >1E,>39,>27,>1F,>7F,>7B,>3F,>07
-	   BYTE >3C,>CB,>F3,>F7,>E0,>CE,>3E,>FF
-	   BYTE >FF,>3F,>8F,>E3,>F8,>FF,>FF,>FF
-	   BYTE >F3,>BF,>FF,>00,>5F,>DF,>DF,>DF
-	   BYTE >FF,>FF,>FE,>78,>02,>FE,>FC,>FC
-	   BYTE >3F,>00,>9E,>8F,>8F,>9F,>4F,>47
-	   BYTE >FF,>FF,>3F,>80,>FF,>FF,>FF,>3F
-	   BYTE >E1,>EA,>A1,>A1,>A1,>A1,>A1		* Colors
-	   BYTE >0A,>08,>00,>00,>00,>00,>00,>00
-	   BYTE >E7,>E7,>DE,>FD,>73,>2D,>0F,>0F
-	   BYTE >80,>38,>FC,>FC,>FE,>FE,>FE,>FE
-	   BYTE >EF,>EF,>EF,>F7,>F7,>FB,>FB,>FF
-	   BYTE >FC,>7E,>76,>77,>AF,>AE,>AF,>AF
-	   BYTE >4F,>5F,>4F,>5F,>0F,>0F,>47,>0F
-	   BYTE >3F,>FF,>FF,>FF,>7F,>7F,>7F,>7F
-	   BYTE >E1,>E1,>EA,>A1,>A1,>A1,>A1		* Colors
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >07,>07,>03,>01,>00,>00,>00,>00
-	   BYTE >FC,>F3,>CF,>BF,>77,>FF,>9F,>9F
-	   BYTE >00,>F0,>F8,>F8,>F0,>F0,>F8,>F8
-	   BYTE >DE,>DF,>DF,>DF,>DF,>BF,>BF,>BF
-	   BYTE >5F,>1F,>89,>89,>8F,>8F,>87,>C7
-	   BYTE >DF,>DF,>DF,>DF,>EF,>EF,>F7,>F7
-	   BYTE >01,>E1,>E1,>EA,>A1,>A1,>A1		* Colors
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >FF,>FF,>FF,>60,>1F,>33,>33,>7F
-	   BYTE >F0,>E0,>00,>F8,>FC,>FE,>FE,>FE
-	   BYTE >BF,>7B,>7B,>FD,>FC,>FC,>FC,>FE
-	   BYTE >C7,>CF,>EF,>EF,>EF,>6F,>6F,>7F
-	   BYTE >F7,>B7,>F7,>FF,>F9,>F9,>BF,>BF
-	   BYTE >01,>01,>E1,>EA,>A1,>A1,>A1		* Colors
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>0E
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>01
-	   BYTE >7F,>7D,>5F,>7F,>3F,>00,>FF,>FF
-	   BYTE >FE,>FC,>FC,>F8,>F8,>00,>80,>E0
-	   BYTE >E6,>E7,>FF,>FE,>9E,>9E,>FF,>FF
-	   BYTE >7F,>7F,>7F,>3F,>3F,>3F,>3F,>3F
-	   BYTE >DF,>DF,>CF,>CF,>CF,>EF,>E7,>E7
-	   BYTE >E1,>E1,>E1,>EA,>A1,>A1,>A1		* Colors
-	   BYTE >0E,>00,>0F,>1F,>3F,>3F,>3F,>0F
-	   BYTE >03,>03,>83,>87,>C7,>C6,>C3,>01
-	   BYTE >BF,>FB,>FF,>E7,>E7,>FF,>FF,>FF
-	   BYTE >F0,>F8,>F8,>F8,>F8,>F0,>E0,>80
-	   BYTE >FE,>FE,>F6,>FE,>FE,>FF,>FE,>80
-	   BYTE >1F,>1F,>2F,>4F,>9F,>01,>00,>00
-	   BYTE >E3,>E3,>F3,>F3,>F3,>FD,>63,>00
-	   BYTE >E1,>E1,>E1,>EA,>A1,>A1,>A1		* Colors
-MTL20  BYTE >04,>03
-	   BYTE >3F,>7F,>7F,>7F,>7F,>1F,>03,>78
-	   BYTE >FF,>FF,>FF,>FF,>F3,>8F,>7F,>FF
-	   BYTE >FF,>FF,>FF,>FF,>FF,>FF,>FE,>1E
-	   BYTE >FF,>FF,>D9,>E2,>83,>73,>F3,>F3
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >7B,>3D,>1E,>67,>79,>FF,>FF,>FF
-	   BYTE >FF,>FF,>FF,>FF,>FF,>FF,>FF,>F8
-	   BYTE >E0,>FD,>FB,>FB,>FB,>FD,>9D,>7E
-	   BYTE >FB,>7B,>7D,>BD,>DD,>DF,>ED,>F7
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >7F,>7F,>7E,>3F,>3F,>1F,>1F,>1F
-	   BYTE >F7,>EF,>1F,>DF,>DE,>FF,>FF,>FF
-	   BYTE >FE,>FE,>FD,>C1,>3D,>FE,>FE,>FE
-	   BYTE >77,>3F,>9F,>CF,>E7,>F7,>FE,>FC
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-MTL21  BYTE >08,>03
-	   BYTE >FF,>0F,>07,>F0,>F7,>F7,>F7,>F7
-	   BYTE >FF,>FF,>FF,>00,>FD,>FF,>FE,>FE
-	   BYTE >FF,>FF,>07,>36,>F1,>F7,>F7,>F7
-	   BYTE >FF,>FF,>F0,>07,>E7,>E7,>E7,>EF
-	   BYTE >FF,>C0,>3C,>FF,>FF,>FF,>7F,>7F
-	   BYTE >FF,>FF,>1F,>87,>F8,>FB,>F3,>F7
-	   BYTE >FF,>FC,>E0,>CF,>1F,>DF,>DF,>9F
-	   BYTE >FF,>03,>F8,>FF,>FF,>FF,>FF,>FF
-	   BYTE >A1,>A1,>A1,>A1,>A1,>A1,>A1,>A1		* Colors
-	   BYTE >F7,>7F,>F7,>F7,>FF,>FF,>FF,>CF
-	   BYTE >FE,>FE,>FE,>F4,>F5,>F5,>E5,>E9
-	   BYTE >F7,>F7,>F7,>F7,>F7,>F7,>FF,>FF
-	   BYTE >EF,>EF,>EF,>AF,>BE,>BE,>BE,>BE
-	   BYTE >7F,>3D,>3D,>3B,>1B,>1B,>1B,>1B
-	   BYTE >F7,>F7,>F7,>F7,>BF,>BF,>BF,>BF
-	   BYTE >9F,>9F,>BF,>BF,>BF,>BF,>BF,>FF
-	   BYTE >FF,>F7,>F7,>F7,>F7,>F7,>EF,>EF
-	   BYTE >A1,>A1,>A1,>A1,>A1,>A1,>A1,>A1		* Colors
-	   BYTE >CF,>C7,>97,>97,>9F,>E0,>8D,>0D
-	   BYTE >E9,>EB,>CB,>CF,>81,>79,>FC,>FC
-	   BYTE >FF,>FF,>FF,>FF,>FF,>FF,>3F,>00
-	   BYTE >BE,>9C,>9C,>9C,>9C,>9C,>9A,>58
-	   BYTE >1B,>13,>93,>5B,>30,>00,>00,>00
-	   BYTE >BF,>9F,>9C,>9B,>0B,>6B,>E0,>E0
-	   BYTE >FF,>0F,>F3,>FD,>E5,>85,>F8,>00
-	   BYTE >EF,>EF,>E7,>C7,>C7,>E7,>07,>00
-	   BYTE >A1,>A1,>A1,>A1,>A1,>A1,>A1,>A1		* Colors
-MTL22  BYTE >03,>03
-	   BYTE >86,>B7,>0F,>FF,>FF,>F0,>EF,>FF
-	   BYTE >47,>FE,>DE,>D8,>5A,>BB,>FB,>D3
-	   BYTE >8F,>6F,>F6,>F0,>70,>A0,>B0,>C0
-	   BYTE >A1,>A1,>A1		* Colors
-	   BYTE >FF,>FF,>FF,>FF,>FF,>F7,>F7,>F7
-	   BYTE >DD,>DD,>DE,>DE,>DF,>8E,>78,>7E
-	   BYTE >80,>80,>00,>00,>00,>00,>00,>00
-	   BYTE >A1,>A1,>A1		* Colors
-	   BYTE >F7,>E7,>E7,>E7,>E7,>CF,>BF,>8D
-	   BYTE >7E,>7C,>80,>BE,>7E,>7F,>7F,>BF
-	   BYTE >00,>00,>63,>CE,>DE,>3E,>7C,>18
-	   BYTE >A1,>A1,>A1		* Colors
-MTL23  BYTE >03,>03
-	   BYTE >0C,>1E,>BF,>FF,>FD,>33,>0F,>0F
-	   BYTE >06,>7F,>7F,>7F,>3F,>BF,>87,>73
-	   BYTE >1E,>F8,>DF,>DF,>DF,>9F,>9F,>9F
-	   BYTE >A1,>A1,>A1		* Colors
-	   BYTE >06,>01,>01,>00,>00,>00,>00,>00
-	   BYTE >FB,>FB,>F0,>CE,>3F,>7F,>7E,>70
-	   BYTE >8F,>8F,>8F,>5F,>5F,>5F,>5B,>FB
-	   BYTE >A1,>A1,>A1		* Colors
-	   BYTE >00,>03,>67,>62,>3C,>7E,>7E,>4E
-	   BYTE >07,>3F,>7F,>7E,>00,>7F,>FF,>FE
-	   BYTE >6B,>6B,>7B,>79,>F9,>79,>7D,>85
-	   BYTE >A1,>A1,>A1		* Colors
-MTL24  BYTE >04,>03
-	   BYTE >FF,>FF,>9B,>47,>C1,>CE,>CF,>BF
-	   BYTE >FF,>FF,>FF,>FF,>FF,>FF,>7F,>78
-	   BYTE >FF,>FF,>FF,>FF,>CF,>F1,>FE,>FF
-	   BYTE >FC,>FE,>FE,>FE,>FE,>F8,>C0,>1E
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >DF,>DE,>BE,>BD,>BB,>FB,>B7,>E7
-	   BYTE >07,>BF,>DF,>DF,>DF,>BF,>B9,>7E
-	   BYTE >FF,>FF,>FF,>FF,>FF,>FF,>FF,>1F
-	   BYTE >DE,>BC,>78,>E6,>9E,>FF,>FF,>FF
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >EE,>FC,>F9,>F3,>E7,>EF,>7F,>3F
-	   BYTE >7F,>7F,>BF,>83,>BC,>7F,>7F,>7F
-	   BYTE >EF,>F7,>F8,>FB,>7B,>FF,>FF,>FF
-	   BYTE >FE,>FE,>7E,>FC,>FC,>F8,>F8,>F8
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-MTL25  BYTE >04,>06
-	   BYTE >1F,>3F,>3F,>03,>7C,>7F,>3F,>3F
-	   BYTE >FF,>FF,>FF,>FF,>FF,>3F,>FF,>FF
-	   BYTE >FD,>FD,>FB,>FB,>FB,>FD,>FD,>FC
-	   BYTE >FC,>DC,>EE,>EE,>F6,>F4,>F8,>FC
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >1F,>3F,>3F,>3F,>3F,>1F,>1F,>3F
-	   BYTE >FF,>FF,>FF,>FF,>FF,>FC,>FF,>FF
-	   BYTE >FC,>FD,>FD,>FB,>FB,>FB,>3B,>DD
-	   BYTE >F8,>78,>6C,>AC,>B4,>FC,>FC,>FC
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >3F,>3F,>0F,>7F,>03,>7F,>7F,>7F
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >E1,>C6,>9E,>7E,>FE,>FD,>FD,>FD
-	   BYTE >F8,>D8,>68,>70,>B8,>CC,>FE,>FE
-	   BYTE >A1,>0A,>A1,>A1		* Colors
-	   BYTE >7F,>3F,>3F,>18,>18,>1F,>1F,>1F
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >FD,>FD,>FD,>FB,>03,>FB,>F7,>F7
-	   BYTE >FE,>FE,>B4,>D8,>EC,>F4,>F8,>FC
-	   BYTE >A1,>0A,>A1,>A1		* Colors
-	   BYTE >3F,>3F,>3F,>3F,>1F,>1F,>0F,>0F
-	   BYTE >FF,>F8,>FF,>FF,>8F,>F3,>FC,>FF
-	   BYTE >C7,>03,>FB,>FB,>FD,>FE,>FF,>FF
-	   BYTE >F8,>F8,>78,>B0,>D0,>E8,>28,>10
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >1F,>01,>1F,>1F,>3F,>3F,>3F,>3F
-	   BYTE >FF,>FF,>FF,>FF,>FC,>F3,>8C,>FF
-	   BYTE >FE,>FE,>FE,>FE,>7F,>FE,>FE,>3E
-	   BYTE >D8,>EC,>F6,>FF,>FF,>FF,>FE,>7E
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-MTL26  BYTE >04,>06
-	   BYTE >3F,>3B,>77,>77,>6F,>2F,>1F,>3F
-	   BYTE >BF,>BF,>DF,>DF,>DF,>BF,>BF,>3F
-	   BYTE >FF,>FF,>FF,>FF,>FF,>FC,>FC,>FC
-	   BYTE >F8,>FC,>FC,>C0,>3E,>FE,>FC,>FC
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >1F,>1E,>36,>35,>1D,>3F,>3F,>3F
-	   BYTE >3F,>BF,>BF,>DF,>DF,>DF,>DC,>BB
-	   BYTE >FF,>FF,>FF,>FF,>FF,>3F,>FF,>FF
-	   BYTE >F8,>FC,>FC,>FC,>FC,>F8,>F8,>FC
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >1F,>1B,>16,>0E,>1D,>33,>7F,>7F
-	   BYTE >87,>63,>79,>7E,>7F,>BF,>BF,>BF
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >FC,>FC,>F0,>FE,>C0,>FE,>FE,>FE
-	   BYTE >A1,>A1,>0A,>A1		* Colors
-	   BYTE >7F,>7F,>2D,>1B,>37,>2F,>1F,>EF
-	   BYTE >BF,>BF,>BF,>DF,>C0,>DF,>EF,>EF
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >FE,>FC,>FC,>E0,>18,>F8,>F8,>F8
-	   BYTE >A1,>A1,>0A,>A1		* Colors
-	   BYTE >1F,>1F,>1E,>0D,>0B,>17,>14,>08
-	   BYTE >E3,>C0,>DF,>DF,>BF,>7F,>FF,>FF
-	   BYTE >FF,>1F,>FF,>FF,>F1,>CF,>3F,>FF
-	   BYTE >FC,>FC,>FC,>FC,>F8,>F8,>F0,>F0
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >1B,>37,>6F,>FF,>FF,>FF,>7F,>7E
-	   BYTE >7F,>7F,>7F,>7F,>7E,>7F,>7F,>7C
-	   BYTE >FF,>FF,>FF,>FF,>3F,>CF,>31,>FF
-	   BYTE >F8,>80,>F8,>F8,>FC,>FC,>FC,>FC
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-MTL27  BYTE >04,>03
-	   BYTE >FF,>C3,>18,>D9,>D9,>D9,>D9,>DB
-	   BYTE >FF,>87,>31,>FC,>FE,>FF,>FD,>FD
-	   BYTE >FF,>FF,>FF,>E1,>0E,>FF,>FF,>FF
-	   BYTE >FF,>FF,>F0,>87,>0F,>8F,>8F,>CF
-	   BYTE >A1,>A1,>A1,>A1		* Colors
-	   BYTE >BB,>BB,>BB,>BF,>BF,>FF,>FF,>FF
-	   BYTE >BD,>BD,>BD,>BD,>3D,>3B,>3B,>37
-	   BYTE >00,>00,>00,>00,>00,>00,>00,>00
-	   BYTE >CF,>CF,>CF,>EF,>EF,>6F,>6F,>7F
-	   BYTE >A1,>A1,>0A,>A1		* Colors
-	   BYTE >FE,>FE,>FE,>FE,>FC,>FD,>3E,>00
-	   BYTE >37,>3B,>3D,>3D,>7E,>1F,>0F,>03
-	   BYTE >FF,>F7,>F7,>F6,>F6,>F6,>F6,>E0
-	   BYTE >7F,>7F,>7F,>7F,>7F,>7F,>61,>00
-	   BYTE >A1,>A1,>A1,>A1		* Colors
+mtl00:
+       byte >07,>13
+       byte >03,>06,>0c,>18,>30,>00,>00,>01
+       byte >d8,>d0,>40,>40,>00,>00,>7c,>fe
+       byte >80,>40,>20,>11,>03,>03,>03,>07
+       byte >00,>00,>00,>00,>20,>e0,>f0,>f8
+       byte >00,>00,>00,>02,>26,>3e,>7f,>7f
+       byte >0c,>00,>00,>00,>04,>0d,>1f,>3f
+       byte >00,>00,>20,>60,>e0,>f0,>f0,>f2
+       byte >e1,>e1,>e1,>e1,>e1,>d1,>d1        ; Colors
+       byte >03,>07,>0f,>1f,>1f,>1f,>3f,>7f
+       byte >f7,>ff,>ff,>ff,>f8,>f6,>a2,>80
+       byte >07,>0e,>1e,>3c,>00,>10,>7a,>fe
+       byte >fc,>fc,>fc,>6c,>6c,>44,>00,>00
+       byte >83,>00,>00,>08,>1a,>7f,>7f,>ff
+       byte >80,>c0,>00,>00,>40,>40,>c0,>c0
+       byte >fe,>fc,>dc,>5c,>4c,>02,>00,>00
+       byte >d1,>d1,>e1,>d1,>e1,>e1,>d1        ; Colors
+       byte >7d,>3c,>30,>20,>00,>00,>00,>01
+       byte >00,>01,>03,>07,>07,>0f,>9f,>9f
+       byte >fe,>fe,>fe,>f3,>f8,>b8,>80,>80
+       byte >81,>83,>c3,>c3,>e3,>e7,>d7,>c7
+       byte >ff,>ff,>73,>49,>40,>00,>00,>00
+       byte >c0,>e0,>e0,>f0,>f0,>f0,>b0,>18
+       byte >00,>00,>20,>7c,>fc,>fe,>fe,>fa
+       byte >d1,>e1,>ed,>d1,>ed,>d1,>e1        ; Colors
+       byte >03,>03,>07,>07,>0f,>1c,>70,>00
+       byte >dd,>fc,>fc,>74,>10,>00,>00,>00
+       byte >ff,>ee,>e6,>e0,>f0,>f0,>f0,>38
+       byte >00,>00,>00,>00,>00,>04,>0e,>7e
+       byte >00,>00,>00,>00,>00,>00,>05,>1f
+       byte >00,>01,>01,>10,>70,>f0,>f6,>fe
+       byte >da,>88,>08,>00,>00,>00,>00,>00
+       byte >e1,>ed,>d1,>e1,>e1,>e1,>e1        ; Colors
+       byte >00,>00,>01,>03,>03,>07,>07,>07
+       byte >7f,>0e,>88,>c8,>e0,>f0,>f1,>fe
+       byte >00,>01,>01,>03,>07,>07,>1f,>1f
+       byte >ff,>fc,>f8,>fc,>ce,>c0,>60,>30
+       byte >1e,>bf,>9f,>8f,>c7,>e3,>f8,>fe
+       byte >ff,>7e,>38,>10,>10,>00,>00,>00
+       byte >00,>80,>e0,>f8,>e0,>f0,>fc,>fe
+       byte >e1,>d1,>e1,>ed,>d1,>ed,>d1        ; Colors
+       byte >07,>07,>0f,>2f,>3f,>3f,>7f,>ff
+       byte >00,>80,>80,>c0,>c0,>e0,>f0,>08
+       byte >3f,>36,>44,>0c,>08,>00,>00,>00
+       byte >ff,>ff,>fc,>5c,>5c,>0c,>0c,>04
+       byte >00,>00,>00,>00,>00,>05,>0f,>0f
+       byte >00,>00,>00,>40,>e0,>f3,>ff,>ff
+       byte >e0,>60,>20,>00,>00,>00,>00,>00
+       byte >e1,>ed,>e1,>d1,>e1,>e1,>d1        ; Colors
+       byte >fe,>4c,>48,>08,>00,>00,>00,>0c
+       byte >ff,>fe,>6e,>67,>41,>00,>00,>01
+       byte >00,>00,>00,>07,>0f,>3f,>ff,>ff
+       byte >00,>00,>00,>00,>80,>80,>c0,>c0
+       byte >1f,>17,>37,>37,>7b,>79,>7d,>ff
+       byte >ff,>fc,>f8,>f8,>f0,>98,>88,>88
+       byte >80,>80,>80,>80,>80,>c0,>d0,>f0
+       byte >e1,>d1,>e1,>e1,>ed,>ed,>d1        ; Colors
+       byte >1e,>3e,>3f,>77,>75,>b0,>20,>20
+       byte >03,>07,>0f,>1f,>3f,>3f,>3f,>7f
+       byte >ff,>fe,>fe,>98,>98,>40,>02,>00
+       byte >c0,>c1,>e1,>f3,>ff,>ff,>c3,>80
+       byte >ff,>ff,>73,>70,>38,>18,>08,>00
+       byte >ff,>f7,>f7,>f3,>f3,>f1,>f1,>f1
+       byte >ff,>ff,>ff,>f8,>f8,>f8,>fc,>fc
+       byte >d1,>e1,>ed,>d1,>ed,>d1,>d1        ; Colors
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >70,>f0,>80,>86,>0f,>1f,>3f,>7f
+       byte >f0,>7b,>6b,>21,>00,>00,>80,>c0
+       byte >00,>03,>07,>0f,>1f,>3f,>7f,>fb
+       byte >0f,>c7,>f3,>f8,>fc,>ff,>ff,>fb
+       byte >f1,>e1,>61,>61,>00,>80,>81,>81
+       byte >fe,>fe,>fe,>fe,>ee,>c6,>c2,>c0
+       byte >01,>e1,>d1,>e1,>d1,>d1,>d1        ; Colors
+       byte >00,>01,>01,>03,>03,>07,>07,>07
+       byte >ff,>ff,>fc,>fc,>fe,>e6,>f2,>c0
+       byte >c1,>e3,>f7,>f3,>f9,>fd,>fc,>fe
+       byte >f8,>7c,>2e,>06,>20,>20,>10,>00
+       byte >fb,>fb,>f9,>f8,>f8,>b8,>bc,>bc
+       byte >80,>c0,>c0,>e0,>e0,>70,>70,>30
+       byte >c0,>80,>00,>00,>00,>00,>00,>00
+       byte >e1,>ed,>d1,>ed,>d1,>d1,>d1        ; Colors
+       byte >0f,>0f,>0f,>0f,>1f,>1f,>3f,>7f
+       byte >e0,>e0,>f4,>32,>01,>01,>00,>00
+       byte >fe,>ef,>ef,>f7,>f7,>f3,>fb,>f9
+       byte >7f,>7f,>3f,>89,>80,>c0,>f0,>fc
+       byte >3e,>3e,>3c,>2c,>04,>00,>00,>00
+       byte >30,>18,>18,>08,>0c,>06,>03,>00
+       byte >00,>00,>00,>00,>00,>00,>80,>e0
+       byte >e1,>ed,>d1,>d1,>d1,>d1,>d1        ; Colors
+       byte >7c,>1e,>07,>00,>00,>00,>00,>00
+       byte >ff,>fe,>ce,>86,>02,>00,>00,>00
+       byte >f8,>78,>3c,>1c,>06,>02,>00,>00
+       byte >1e,>01,>00,>00,>00,>00,>00,>00
+       byte >03,>07,>0f,>0f,>1f,>3f,>7f,>ff
+       byte >80,>80,>c0,>e0,>e0,>e0,>f8,>f8
+       byte >01,>00,>00,>00,>00,>00,>00,>00
+       byte >e1,>d1,>d1,>d1,>e1,>e1,>e1        ; Colors
+       byte >00,>00,>00,>00,>00,>00,>01,>01
+       byte >07,>1f,>7f,>7f,>ff,>ff,>ff,>ff
+       byte >e0,>f0,>f8,>bc,>dc,>de,>ee,>ef
+       byte >00,>00,>01,>03,>07,>0f,>1f,>3f
+       byte >ff,>ff,>fe,>fe,>fc,>fc,>f8,>f8
+       byte >fe,>4e,>06,>40,>24,>10,>08,>00
+       byte >00,>80,>e0,>f0,>f0,>f8,>f8,>f8
+       byte >e1,>e1,>d1,>e1,>ed,>ed,>d1        ; Colors
+       byte >03,>07,>0f,>1f,>1f,>3d,>38,>78
+       byte >ff,>7f,>2e,>04,>10,>10,>08,>00
+       byte >ec,>f9,>f3,>e7,>cf,>9f,>bf,>3f
+       byte >ff,>ff,>3e,>04,>00,>00,>00,>00
+       byte >f8,>6c,>60,>20,>02,>21,>1c,>00
+       byte >ff,>7f,>3e,>3e,>3e,>9e,>8f,>87
+       byte >f8,>fc,>fe,>7e,>0e,>02,>00,>00
+       byte >d1,>ed,>d1,>ed,>ed,>d1,>d1        ; Colors
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >ff,>9a,>08,>01,>00,>00,>00,>00
+       byte >7e,>b8,>a0,>00,>00,>00,>00,>00
+       byte >ff,>47,>03,>02,>00,>00,>00,>00
+       byte >7f,>0e,>02,>00,>00,>00,>00,>01
+       byte >00,>00,>00,>60,>ec,>fe,>fe,>ff
+       byte >00,>30,>78,>7c,>fc,>24,>22,>00
+       byte >01,>d1,>d1,>d1,>d1,>e1,>e1        ; Colors
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >01,>03,>0f,>1f,>3f,>7f,>ff,>ff
+       byte >80,>c0,>c0,>c0,>e1,>e3,>f4,>f8
+       byte >18,>78,>7c,>fe,>ec,>64,>41,>03
+       byte >07,>1f,>7f,>ff,>ff,>ff,>ff,>df
+       byte >ff,>ff,>f9,>f0,>f0,>f8,>f8,>fc
+       byte >00,>80,>c0,>c0,>e0,>e0,>f0,>f8
+       byte >01,>e1,>d1,>e1,>e1,>ed,>d1        ; Colors
+       byte >01,>01,>03,>07,>0f,>1f,>3f,>73
+       byte >ff,>b7,>17,>12,>00,>00,>00,>00
+       byte >ec,>ee,>e7,>f3,>f8,>e0,>c3,>0f
+       byte >07,>0f,>1f,>3f,>7f,>ff,>f7,>cf
+       byte >cf,>c6,>44,>20,>20,>00,>00,>00
+       byte >0c,>00,>00,>00,>00,>00,>00,>00
+       byte >dc,>dc,>ee,>ee,>fe,>f6,>76,>7b
+       byte >d1,>ed,>d1,>d1,>ed,>ed,>d1        ; Colors
+       byte >e3,>02,>00,>01,>1f,>07,>00,>00
+       byte >3e,>18,>01,>cf,>fe,>f8,>00,>03
+       byte >3e,>78,>c3,>8f,>1f,>3f,>f7,>ef
+       byte >3f,>ff,>ff,>ff,>ff,>fc,>f8,>f8
+       byte >ff,>ff,>ff,>fc,>f8,>30,>60,>60
+       byte >bf,>1e,>04,>10,>10,>18,>1c,>0e
+       byte >3b,>3b,>1b,>13,>01,>05,>04,>00
+       byte >d1,>d1,>d1,>d1,>d1,>d1,>d1        ; Colors
+       byte >00,>03,>01,>00,>00,>00,>00,>00
+       byte >0f,>fe,>f8,>00,>01,>00,>00,>00
+       byte >de,>3c,>7c,>c0,>00,>00,>00,>00
+       byte >30,>10,>00,>00,>00,>00,>00,>00
+       byte >00,>1c,>3c,>3e,>7e,>7f,>8d,>04
+       byte >1f,>1f,>0f,>00,>00,>00,>00,>00
+       byte >04,>02,>18,>00,>00,>00,>00,>00
+       byte >d1,>d1,>d1,>d1,>e1,>d1,>d1        ; Colors
+mtl01:
+       byte >06,>03
+       byte >00,>00,>00,>00,>00,>01,>01,>03
+       byte >00,>00,>00,>30,>78,>c8,>a4,>94
+       byte >03,>07,>2e,>3e,>79,>69,>72,>72
+       byte >00,>8c,>9e,>5d,>5a,>2a,>2a,>22
+       byte >00,>00,>00,>00,>80,>80,>80,>40
+       byte >00,>00,>00,>00,>00,>00,>80,>e0
+       byte >e1,>e1,>d1,>d1,>d1,>d1            ; Colors
+       byte >03,>03,>0a,>1a,>1a,>3c,>3c,>70
+       byte >92,>8a,>10,>10,>0c,>04,>08,>0f
+       byte >e4,>e3,>62,>44,>49,>21,>02,>07
+       byte >11,>11,>d3,>06,>cc,>2e,>1c,>0c
+       byte >41,>43,>47,>8f,>5c,>40,>40,>22
+       byte >d0,>88,>08,>88,>64,>54,>84,>06
+       byte >d1,>d1,>d1,>d1,>d1,>d1            ; Colors
+       byte >f8,>c0,>80,>00,>01,>0e,>00,>00
+       byte >10,>60,>80,>40,>80,>03,>3c,>00
+       byte >0f,>1f,>3f,>30,>c0,>00,>00,>00
+       byte >84,>02,>02,>80,>40,>00,>00,>00
+       byte >23,>26,>14,>18,>06,>01,>00,>00
+       byte >80,>41,>20,>20,>10,>8c,>00,>00
+       byte >d1,>d1,>d1,>d1,>d1,>d1            ; Colors
+mtl02:
+       byte >03,>03
+       byte >00,>00,>00,>00,>00,>03,>03,>67
+       byte >00,>30,>30,>78,>e8,>84,>24,>24
+       byte >00,>00,>00,>00,>00,>00,>00,>70
+       byte >e1,>e1,>d1                        ; Colors
+       byte >77,>77,>e1,>e1,>c9,>c9,>c4,>82
+       byte >32,>79,>39,>33,>27,>27,>af,>0f
+       byte >f8,>c8,>c4,>c4,>82,>82,>90,>98
+       byte >d1,>d1,>d1                        ; Colors
+       byte >80,>86,>1f,>3c,>40,>00,>00,>00
+       byte >1d,>1c,>38,>f0,>40,>0c,>10,>00
+       byte >84,>84,>c2,>c0,>48,>40,>00,>00
+       byte >d1,>d1,>d1                        ; Colors
+mtl03:
+       byte >07,>03
+       byte >00,>00,>38,>38,>7c,>73,>68,>e4
+       byte >00,>00,>00,>00,>00,>04,>8c,>9c
+       byte >00,>1a,>3f,>3b,>70,>e0,>f0,>81
+       byte >00,>00,>04,>0c,>8c,>0f,>1e,>18
+       byte >00,>00,>01,>03,>1b,>3f,>b8,>60
+       byte >c0,>e3,>e7,>ff,>af,>4d,>1c,>44
+       byte >00,>40,>c0,>e0,>a0,>b0,>90,>08
+       byte >d1,>e1,>e1,>d1,>d1,>d1,>d1        ; Colors
+       byte >e2,>e4,>a0,>a0,>02,>07,>0f,>0f
+       byte >1e,>3e,>3f,>79,>e1,>f4,>f4,>b4
+       byte >81,>03,>07,>08,>10,>82,>87,>47
+       byte >b8,>f8,>dc,>cc,>84,>00,>20,>e0
+       byte >24,>0e,>1f,>10,>3e,>7b,>69,>81
+       byte >40,>48,>27,>80,>80,>40,>24,>06
+       byte >48,>24,>14,>82,>42,>30,>08,>00
+       byte >d1,>d1,>d1,>d1,>e1,>d1,>d1        ; Colors
+       byte >1e,>1f,>3d,>20,>40,>00,>00,>01
+       byte >43,>10,>60,>08,>58,>fc,>fe,>c5
+       byte >0f,>1e,>3e,>32,>50,>48,>00,>80
+       byte >70,>30,>09,>09,>04,>24,>64,>80
+       byte >a0,>90,>18,>10,>11,>03,>07,>08
+       byte >0e,>5f,>bf,>fe,>fc,>f8,>20,>10
+       byte >80,>80,>c0,>c0,>c0,>60,>10,>00
+       byte >d1,>d1,>d1,>d1,>d1,>d1,>d1        ; Colors
+mtl04:
+       byte >01,>04
+       byte >01,>07,>1f,>3f,>7f,>ff,>1f,>0f
+       byte >d1                                ; Colors
+       byte >0f,>1f,>1f,>3f,>0f,>03,>00,>00
+       byte >d1                                ; Colors
+       byte >01,>07,>0f,>1f,>1f,>3f,>77,>01
+       byte >d1                                ; Colors
+       byte >00,>00,>00,>00,>00,>09,>1f,>7f
+       byte >d1                                ; Colors
+mtl05:
+       byte >08,>07
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >00,>00,>00,>01,>01,>03,>07,>07
+       byte >0c,>9e,>ff,>ff,>ff,>ff,>ff,>ff
+       byte >00,>00,>00,>00,>80,>80,>80,>80
+       byte >00,>00,>00,>07,>0f,>1f,>3f,>ff
+       byte >00,>00,>00,>00,>c0,>e0,>f0,>f8
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >01,>e1,>e1,>e1,>e1,>e1,>01,>01    ; Colors
+       byte >00,>00,>00,>00,>00,>00,>00,>01
+       byte >0f,>0f,>0f,>3f,>7f,>ff,>ff,>f7
+       byte >ff,>ff,>f5,>e0,>e4,>e2,>61,>30
+       byte >c1,>c1,>c3,>c7,>e0,>e6,>fe,>7f
+       byte >fd,>f0,>b0,>14,>02,>02,>00,>00
+       byte >c0,>c0,>43,>03,>07,>07,>03,>1b
+       byte >10,>38,>78,>7c,>bc,>dc,>dc,>fe
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >e1,>e1,>ed,>d1,>ed,>ed,>e1,>01    ; Colors
+       byte >03,>03,>07,>07,>0f,>1f,>3f,>7f
+       byte >f7,>f1,>f0,>f0,>90,>80,>80,>00
+       byte >ff,>ff,>ff,>ff,>7f,>7e,>66,>a0
+       byte >bf,>cf,>f7,>fb,>7d,>3f,>39,>18
+       byte >3e,>8c,>84,>c0,>c0,>c0,>c1,>e1
+       byte >3f,>7f,>7f,>ff,>f7,>fb,>f9,>fd
+       byte >fe,>fe,>fe,>fd,>e5,>fb,>f3,>37
+       byte >00,>00,>40,>a0,>f0,>b8,>dc,>de
+       byte >e1,>ed,>d1,>d1,>d1,>e1,>ed,>e1    ; Colors
+       byte >ff,>fb,>e1,>00,>00,>00,>00,>00
+       byte >ff,>fc,>f8,>f8,>fc,>fe,>80,>80
+       byte >00,>00,>00,>00,>30,>78,>78,>ff
+       byte >00,>00,>00,>30,>7c,>7f,>ff,>ff
+       byte >03,>0f,>03,>07,>07,>07,>8f,>ef
+       byte >fc,>fe,>fe,>f7,>f9,>f8,>fc,>f4
+       byte >0f,>0f,>1f,>1f,>3f,>3f,>7f,>fd
+       byte >e0,>e0,>f0,>f0,>98,>c0,>c0,>c0
+       byte >ed,>d1,>e1,>e1,>e1,>ed,>ed,>ed    ; Colors
+       byte >00,>00,>01,>0f,>1f,>3f,>7f,>87
+       byte >0f,>7f,>ff,>ff,>e7,>e3,>30,>00
+       byte >c3,>81,>00,>00,>00,>ce,>e3,>21
+       byte >fc,>f0,>60,>30,>00,>04,>04,>04
+       byte >0f,>0f,>1f,>1e,>3e,>7c,>0c,>01
+       byte >e1,>c7,>8f,>1f,>3f,>7f,>63,>c0
+       byte >fe,>fe,>ee,>82,>10,>08,>08,>04
+       byte >e0,>20,>20,>00,>00,>10,>10,>08
+       byte >ed,>ed,>ed,>ed,>ed,>ed,>ed,>ed    ; Colors
+       byte >03,>00,>00,>00,>00,>00,>00,>00
+       byte >ff,>ff,>ef,>e7,>e3,>e3,>61,>20
+       byte >00,>00,>01,>03,>07,>0f,>1f,>7f
+       byte >82,>00,>c0,>e0,>f8,>fc,>fe,>ff
+       byte >03,>06,>1c,>38,>60,>00,>00,>01
+       byte >c4,>04,>08,>0c,>18,>30,>60,>80
+       byte >06,>00,>07,>0f,>3e,>7c,>fc,>fc
+       byte >04,>04,>00,>80,>e0,>70,>78,>7e
+       byte >ed,>d1,>ed,>ed,>ed,>ed,>ed,>ed    ; Colors
+       byte >fe,>ec,>e0,>40,>0f,>ff,>ff,>ff
+       byte >01,>07,>7f,>ff,>ff,>ff,>ff,>ff
+       byte >ff,>ff,>ff,>df,>4f,>46,>02,>00
+       byte >ff,>f8,>f8,>d8,>cc,>46,>00,>00
+       byte >c0,>20,>00,>06,>07,>07,>00,>00
+       byte >01,>03,>03,>07,>df,>ff,>ff,>1f
+       byte >ff,>fe,>fe,>f6,>f9,>f8,>c8,>c0
+       byte >c0,>e0,>60,>10,>00,>00,>00,>00
+       byte >d1,>d1,>ed,>ed,>ed,>ed,>ed,>ed    ; Colors
+mtl06:
+       byte >01,>04
+       byte >80,>c0,>c0,>c0,>c0,>e0,>e0,>e0
+       byte >d1                                ; Colors
+       byte >e0,>f8,>f8,>fc,>fc,>fc,>fe,>fe
+       byte >d1                                ; Colors
+       byte >fe,>ff,>ff,>ff,>fd,>fc,>e0,>00
+       byte >d1                                ; Colors
+       byte >80,>c0,>f0,>ff,>fe,>f0,>f0,>e0
+       byte >d1                                ; Colors
+mtl07:
+       byte >02,>05
+       byte >00,>00,>1c,>7e,>7e,>7e,>3e,>1c
+       byte >00,>70,>fe,>fe,>fe,>fe,>fc,>70
+       byte >71,>e1                            ; Colors
+       byte >02,>02,>02,>01,>01,>01,>07,>13
+       byte >40,>5c,>9e,>bc,>fe,>de,>8c,>80
+       byte >21,>71                            ; Colors
+       byte >0d,>37,>1b,>4d,>67,>33,>19,>6d
+       byte >a0,>c8,>d8,>b0,>e4,>cc,>98,>b0
+       byte >21,>c1                            ; Colors
+       byte >37,>3b,>1d,>cf,>77,>7b,>3d,>1f
+       byte >f6,>ec,>9c,>b9,>f7,>ce,>9c,>b9
+       byte >21,>c1                            ; Colors
+       byte >cf,>f7,>f9,>7f,>3f,>1f,>07,>01
+       byte >f3,>e7,>cf,>9e,>bc,>f8,>f0,>c0
+       byte >21,>c1                            ; Colors
+mtl08:
+       byte >04,>05
+       byte >1c,>06,>1d,>7e,>c1,>3f,>7c,>e0
+       byte >c7,>df,>3f,>a0,>bf,>ff,>ef,>61
+       byte >e0,>fc,>84,>00,>c0,>f0,>fc,>fe
+       byte >00,>00,>40,>c2,>c6,>ce,>4c,>50
+       byte >21,>21,>21,>e1                    ; Colors
+       byte >03,>07,>0a,>1c,>1c,>28,>30,>38
+       byte >00,>04,>72,>fa,>70,>19,>3e,>07
+       byte >20,>42,>dc,>f0,>cc,>be,>f3,>e0
+       byte >51,>53,>67,>4f,>4f,>bf,>bf,>7e
+       byte >61,>d1,>d1,>21                    ; Colors
+       byte >30,>48,>70,>70,>30,>48,>78,>78
+       byte >3b,>fd,>0d,>07,>f7,>7b,>1f,>0f
+       byte >dc,>be,>e0,>98,>7c,>fe,>ff,>87
+       byte >7e,>7c,>fc,>f9,>fb,>f7,>fe,>de
+       byte >61,>d1,>d1,>21                    ; Colors
+       byte >7c,>38,>46,>4f,>7f,>3f,>3e,>3c
+       byte >0d,>15,>17,>15,>2b,>2d,>57,>a9
+       byte >bb,>dd,>ef,>f6,>3a,>cf,>f7,>1b
+       byte >bc,>79,>77,>ec,>e3,>df,>b8,>60
+       byte >61,>a1,>c1,>21                    ; Colors
+       byte >11,>06,>1d,>3b,>76,>6d,>db,>db
+       byte >57,>aa,>5a,>56,>b4,>ac,>68,>68
+       byte >ef,>f7,>1b,>ee,>f7,>3f,>0f,>07
+       byte >cf,>bf,>7f,>e1,>c0,>80,>00,>00
+       byte >a1,>a1,>c1,>21                    ; Colors
+mtl09:
+       byte >08,>05
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >04,>06,>02,>03,>03,>19,>0d,>0f
+       byte >0f,>2f,>67,>c1,>de,>cf,>87,>f0
+       byte >84,>ec,>f1,>f7,>ee,>59,>87,>df
+       byte >00,>f8,>e0,>80,>7e,>c2,>bc,>0e
+       byte >00,>00,>00,>20,>70,>f0,>f9,>fb
+       byte >00,>00,>00,>00,>00,>7c,>f8,>f0
+       byte >01,>01,>21,>c1,>21,>21,>21,>a1    ; Colors
+       byte >04,>07,>0f,>0f,>0f,>0f,>0f,>0f
+       byte >00,>00,>80,>c0,>c2,>e6,>ed,>ed
+       byte >07,>03,>03,>39,>1f,>0f,>07,>01
+       byte >e7,>6f,>83,>fb,>f2,>e0,>c0,>ce
+       byte >e0,>70,>38,>3c,>14,>1e,>1e,>0d
+       byte >07,>03,>7c,>37,>1f,>0f,>33,>7c
+       byte >37,>cc,>eb,>27,>cc,>f3,>f7,>07
+       byte >0e,>fc,>f8,>00,>f0,>fc,>ff,>fe
+       byte >21,>21,>21,>c1,>61,>21,>21,>21    ; Colors
+       byte >0f,>07,>27,>33,>3d,>6e,>6f,>6f
+       byte >dd,>d5,>b9,>bc,>bd,>ab,>33,>bb
+       byte >80,>82,>46,>ca,>da,>ba,>af,>6f
+       byte >fc,>f8,>f0,>f7,>ee,>fc,>78,>70
+       byte >03,>0f,>07,>07,>07,>07,>00,>03
+       byte >00,>80,>80,>c1,>83,>47,>ea,>dd
+       byte >3c,>78,>f0,>61,>8d,>87,>03,>03
+       byte >f0,>e8,>52,>24,>6d,>db,>f7,>f3
+       byte >21,>21,>71,>c1,>61,>61,>61,>c1    ; Colors
+       byte >75,>45,>75,>79,>39,>3d,>40,>1f
+       byte >bb,>aa,>b2,>ba,>bd,>d5,>b9,>5d
+       byte >67,>af,>af,>ae,>c2,>de,>bc,>bc
+       byte >67,>7c,>78,>f0,>cf,>fa,>fc,>38
+       byte >03,>03,>03,>00,>03,>03,>22,>22
+       byte >de,>de,>a2,>7c,>7c,>38,>c4,>fc
+       byte >05,>0b,>16,>2f,>59,>7f,>e6,>ff
+       byte >a0,>f0,>6c,>fc,>9a,>fe,>67,>ff
+* Changed from A1 to B1
+       byte >21,>21,>71,>c1,>61,>61,>b1,>a1    ; Colors
+       byte >1f,>00,>ff,>ff,>7f,>3f,>0f,>01
+       byte >ed,>ed,>2d,>c5,>f5,>f8,>fd,>ff
+       byte >f9,>67,>5f,>bf,>7e,>fc,>e0,>c0
+       byte >a1,>a6,>bc,>78,>f2,>e2,>c1,>c1
+       byte >42,>50,>56,>67,>a7,>c7,>cb,>dc
+       byte >fc,>fc,>f8,>06,>7e,>7e,>bf,>bf
+       byte >d9,>bf,>66,>5f,>39,>37,>16,>0f
+       byte >99,>ff,>67,>fe,>9a,>fc,>68,>f0
+* Changed from A1 to B1
+       byte >21,>21,>71,>c1,>61,>61,>b1,>a1    ; Colors
+mtl0a:
+       byte >06,>07
+       byte >00,>00,>00,>00,>0f,>7f,>07,>00
+       byte >18,>3c,>3e,>3f,>3e,>df,>e6,>fa
+       byte >00,>0c,>3c,>7c,>8c,>6c,>ec,>eb
+       byte >00,>00,>00,>00,>00,>00,>f8,>fe
+       byte >00,>00,>30,>7c,>60,>78,>62,>23
+       byte >00,>00,>00,>80,>80,>c0,>c0,>80
+       byte >a1,>a1,>21,>21,>e1,>e1            ; Colors
+       byte >1e,>7f,>ff,>37,>0f,>0c,>00,>00
+       byte >7c,>be,>ce,>f7,>fb,>fd,>fe,>07
+       byte >f7,>ec,>c3,>0f,>9f,>bf,>0e,>01
+       byte >ff,>00,>ff,>fe,>f8,>c0,>39,>fd
+       byte >37,>3c,>e0,>40,>80,>80,>01,>02
+       byte >00,>7e,>c9,>dd,>7e,>81,>7e,>00
+       byte >a1,>a1,>21,>21,>e1,>a1            ; Colors
+       byte >00,>00,>00,>00,>00,>02,>03,>07
+       byte >07,>07,>07,>09,>f0,>0d,>0f,>0d
+       byte >ec,>f7,>fb,>fd,>7e,>7f,>3f,>3f
+       byte >02,>02,>c2,>e4,>f4,>78,>7d,>7d
+       byte >24,>28,>70,>70,>40,>c0,>c0,>c1
+       byte >00,>11,>11,>31,>61,>e5,>c5,>c5
+       byte >21,>61,>c1,>c1,>21,>21            ; Colors
+       byte >07,>47,>67,>77,>3b,>1d,>06,>19
+       byte >0f,>11,>1f,>1a,>1a,>1a,>2e,>b2
+       byte >1f,>0f,>07,>13,>18,>2c,>6e,>7e
+       byte >13,>17,>17,>2f,>2f,>3e,>1e,>3c
+       byte >81,>83,>87,>07,>0f,>1f,>3e,>7e
+       byte >c5,>8d,>8d,>9d,>1d,>39,>38,>78
+       byte >21,>61,>c1,>21,>21,>21            ; Colors
+       byte >3b,>7b,>77,>77,>e6,>ce,>8c,>05
+       byte >ba,>b4,>74,>74,>7c,>f4,>68,>88
+       byte >7f,>3f,>1f,>87,>ff,>7f,>3f,>9f
+       byte >3c,>79,>79,>73,>73,>e7,>e7,>ee
+       byte >fc,>f9,>f7,>ef,>df,>be,>7c,>f8
+       byte >f0,>e2,>c2,>86,>0e,>1c,>3c,>79
+       byte >21,>61,>c1,>21,>21,>21            ; Colors
+       byte >01,>03,>03,>07,>07,>0b,>0b,>19
+       byte >7a,>6a,>f2,>96,>d7,>b7,>e7,>2d
+       byte >7f,>7e,>1b,>eb,>7f,>1f,>0f,>07
+       byte >ed,>eb,>db,>d7,>dc,>eb,>d7,>ee
+       byte >f3,>cf,>bf,>78,>e7,>df,>3c,>f3
+       byte >f3,>e7,>00,>ff,>ff,>80,>01,>fc
+       byte >61,>61,>c1,>21,>21,>21            ; Colors
+       byte >3c,>7e,>7a,>7d,>74,>3a,>1f,>00
+       byte >4b,>4f,>8f,>1f,>9f,>8e,>00,>00
+       byte >df,>6f,>b7,>df,>6f,>3f,>1f,>07
+       byte >f8,>f7,>ec,>fb,>f7,>fe,>fc,>f8
+       byte >cf,>3c,>f0,>c7,>03,>01,>00,>00
+       byte >ff,>0f,>20,>df,>ef,>f7,>7b,>00
+       byte >61,>61,>c1,>21,>21,>c1            ; Colors
+mtl0b:
+       byte >02,>07
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >01,>01                            ; Colors
+       byte >00,>06,>07,>07,>07,>03,>01,>01
+       byte >60,>f0,>f0,>f0,>e0,>e0,>80,>00
+       byte >21,>c1                            ; Colors
+       byte >81,>c0,>c2,>e6,>ee,>ea,>eb,>db
+       byte >00,>10,>30,>e0,>f0,>f0,>70,>70
+       byte >21,>c1                            ; Colors
+       byte >db,>b7,>b7,>76,>75,>73,>77,>d7
+       byte >70,>70,>b0,>b0,>b0,>b0,>b0,>b0
+       byte >21,>c1                            ; Colors
+       byte >e2,>f5,>f3,>b7,>d7,>e7,>f7,>77
+       byte >b0,>a0,>a0,>a0,>86,>8e,>9e,>9e
+       byte >21,>c1                            ; Colors
+       byte >77,>7f,>1f,>c7,>f3,>79,>8e,>31
+       byte >be,>be,>7e,>fc,>fc,>f8,>f8,>f0
+       byte >21,>c1                            ; Colors
+       byte >1d,>db,>3b,>f7,>f6,>dd,>c2,>00
+       byte >ef,>de,>bc,>78,>f0,>c0,>00,>00
+       byte >c1,>c1                            ; Colors
+mtl0c:
+       byte >05,>07
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >00,>00,>04,>02,>02,>03,>01,>01
+       byte >00,>08,>08,>08,>08,>09,>19,>19
+       byte >00,>00,>00,>00,>04,>0c,>08,>18
+       byte >01,>01,>21,>a1,>a1                ; Colors
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >01,>00,>01,>05,>0a,>2b,>35,>37
+       byte >11,>a0,>40,>d0,>e0,>98,>b0,>c0
+       byte >9d,>9d,>9d,>dd,>dd,>dd,>6d,>6d
+       byte >98,>98,>b0,>b0,>b0,>64,>64,>6c
+       byte >01,>21,>21,>a1,>a1                ; Colors
+       byte >00,>00,>00,>02,>03,>03,>13,>18
+       byte >bb,>db,>df,>6c,>7f,>33,>be,>bf
+       byte >18,>70,>c0,>00,>c4,>e6,>03,>03
+       byte >6d,>75,>75,>75,>37,>37,>3b,>bb
+       byte >5c,>5e,>5a,>da,>b3,>b1,>a1,>60
+       byte >21,>21,>21,>a1,>a1                ; Colors
+       byte >1d,>1e,>0f,>0f,>07,>e7,>7b,>3d
+       byte >e7,>fc,>7f,>c1,>de,>ff,>fe,>d3
+       byte >81,>c1,>00,>80,>00,>0e,>07,>83
+       byte >db,>db,>ce,>44,>11,>33,>76,>fe
+       byte >60,>40,>c0,>40,>00,>38,>70,>f0
+       byte >21,>21,>21,>21,>21                ; Colors
+       byte >3e,>1e,>0f,>07,>00,>7e,>ff,>3f
+       byte >3f,>de,>fd,>f3,>e7,>6f,>fe,>fc
+       byte >01,>01,>81,>91,>31,>70,>f0,>f3
+       byte >00,>00,>00,>00,>00,>00,>fc,>ff
+       byte >e0,>c0,>c0,>c0,>c0,>80,>80,>80
+       byte >21,>21,>21,>a2,>21                ; Colors
+       byte >0f,>00,>3f,>7f,>1f,>00,>1f,>7f
+       byte >19,>1d,>fd,>ff,>ef,>07,>ce,>ff
+       byte >1e,>1c,>38,>30,>60,>60,>61,>43
+       byte >7f,>7f,>7f,>7f,>ff,>e3,>83,>03
+       byte >c0,>e0,>f0,>f0,>f8,>f8,>f8,>f8
+       byte >21,>21,>a2,>a2,>a1                ; Colors
+       byte >1f,>03,>00,>1f,>7f,>3f,>0f,>03
+       byte >ff,>fb,>01,>f1,>fd,>ff,>ff,>fd
+       byte >46,>0c,>18,>18,>10,>11,>03,>1f
+       byte >07,>0f,>1f,>3f,>7f,>ff,>ff,>ff
+       byte >f8,>f8,>f8,>f0,>f0,>e0,>c0,>00
+       byte >21,>21,>a2,>a2,>a1                ; Colors
+mtl0d:
+       byte >03,>07
+       byte >00,>00,>00,>00,>00,>00,>00,>04
+       byte >00,>18,>3c,>7e,>7f,>ff,>dd,>8a
+       byte >00,>00,>00,>00,>00,>00,>80,>80
+* Changed from >D1 to >41
+       byte >d1,>51,>d1                        ; Colors
+       byte >02,>03,>01,>00,>0c,>07,>07,>03
+       byte >66,>67,>ee,>ff,>ff,>77,>ab,>aa
+       byte >a0,>60,>c0,>c0,>90,>30,>60,>c0
+       byte >d1,>d1,>d1                        ; Colors
+       byte >01,>01,>00,>00,>00,>00,>00,>80
+       byte >6d,>7d,>ff,>ff,>ff,>ff,>ff,>ff
+       byte >c0,>80,>00,>00,>00,>00,>00,>08
+       byte >d1,>61,>d1                        ; Colors
+       byte >e1,>39,>0e,>07,>07,>03,>01,>31
+       byte >ff,>fe,>fc,>78,>30,>10,>10,>00
+       byte >b8,>e0,>c1,>82,>94,>ac,>d8,>d8
+       byte >a1,>62,>c1                        ; Colors
+       byte >3e,>1f,>1f,>0f,>4e,>67,>3b,>1d
+       byte >ff,>fd,>3d,>9a,>aa,>ba,>df,>d9
+       byte >b0,>8e,>f8,>f0,>e0,>c0,>c7,>9e
+       byte >a1,>21,>c1                        ; Colors
+       byte >07,>07,>73,>3d,>0e,>07,>03,>01
+       byte >75,>ab,>fb,>f6,>f4,>fa,>b5,>fb
+       byte >78,>f0,>60,>ce,>bc,>f8,>f0,>e8
+       byte >a1,>21,>c1                        ; Colors
+       byte >03,>0f,>1c,>03,>0f,>08,>00,>00
+       byte >dd,>cf,>d7,>df,>7f,>de,>cc,>00
+       byte >9e,>f0,>e8,>fc,>e2,>d8,>20,>00
+       byte >a1,>21,>c1                        ; Colors
+mtl0e:
+       byte >06,>03
+       byte >18,>1c,>0e,>0e,>0e,>06,>3b,>fd
+       byte >18,>38,>70,>f1,>e7,>df,>bf,>f8
+       byte >02,>03,>03,>83,>e1,>dc,>1e,>0f
+       byte >20,>3c,>a0,>98,>7c,>c0,>38,>78
+       byte >00,>00,>00,>07,>3e,>78,>f0,>ef
+       byte >00,>00,>00,>c0,>30,>00,>00,>80
+       byte >21,>21,>21,>21,>c1,>c1            ; Colors
+       byte >ff,>01,>07,>0f,>1f,>1e,>1c,>30
+       byte >e0,>70,>68,>18,>38,>34,>0c,>3c
+       byte >07,>01,>00,>7c,>7e,>3f,>0f,>01
+       byte >eb,>9b,>3b,>78,>72,>6e,>5e,>3c
+       byte >df,>b0,>6c,>df,>3f,>7f,>e1,>c0
+       byte >c0,>60,>10,>08,>c8,>e0,>f0,>70
+       byte >21,>61,>21,>21,>c1,>c1            ; Colors
+       byte >00,>49,>4a,>2a,>2a,>2c,>1c,>1c
+       byte >3c,>18,>24,>78,>78,>30,>c8,>f8
+       byte >3f,>ff,>3f,>00,>3e,>ff,>7f,>00
+       byte >38,>f3,>cf,>1e,>7c,>f0,>ef,>fc
+       byte >f0,>ec,>1e,>ff,>ff,>ff,>ff,>fe
+       byte >38,>18,>08,>08,>00,>00,>00,>00
+       byte >21,>61,>21,>21,>a1,>c1            ; Colors
+mtl0f:
+       byte >02,>03
+       byte >04,>06,>07,>03,>19,>0e,>0e,>03
+       byte >c0,>80,>30,>70,>60,>ec,>dc,>bc
+       byte >21,>21                            ; Colors
+       byte >1c,>0f,>07,>41,>66,>3c,>3d,>3d
+       byte >78,>e8,>bc,>a7,>8f,>1e,>bc,>b8
+       byte >21,>21                            ; Colors
+       byte >56,>ab,>d5,>ab,>d5,>ab,>56,>3c
+       byte >0e,>1e,>3e,>7c,>7c,>f8,>e0,>00
+       byte >d1,>21                            ; Colors
+mtl10:
+       byte >03,>03
+       byte >06,>e7,>7b,>3d,>1e,>62,>fd,>3e
+       byte >20,>63,>6f,>de,>be,>b0,>8f,>ff
+       byte >00,>00,>08,>70,>c0,>fe,>30,>d0
+       byte >21,>21,>c1                        ; Colors
+       byte >06,>05,>0e,>18,>3c,>58,>60,>78
+       byte >bf,>6f,>e0,>ed,>ec,>ee,>e6,>62
+       byte >c0,>3e,>f0,>e0,>c0,>de,>f0,>e0
+       byte >61,>21,>c1                        ; Colors
+       byte >78,>80,>f0,>f0,>60,>90,>f0,>e0
+       byte >60,>2f,>07,>3f,>ff,>07,>03,>03
+       byte >c0,>dc,>fe,>e3,>c0,>80,>80,>80
+       byte >61,>21,>c1                        ; Colors
+mtl11:
+       byte >04,>03
+       byte >00,>07,>07,>07,>f7,>fb,>fb,>0c
+       byte >03,>67,>f3,>e0,>dd,>de,>be,>4f
+       byte >10,>b8,>74,>ae,>9d,>6b,>e7,>db
+       byte >00,>02,>24,>14,>99,>d9,>6a,>0a
+       byte >21,>21,>21,>21                    ; Colors
+       byte >7e,>ff,>ef,>df,>9e,>9e,>9d,>1d
+       byte >78,>fd,>fd,>fd,>fd,>fb,>fb,>db
+       byte >38,>7d,>61,>5d,>3e,>60,>1e,>7f
+       byte >f2,>fa,>fa,>02,>fc,>fe,>fe,>7e
+       byte >21,>21,>21,>21                    ; Colors
+       byte >d9,>d5,>d4,>c7,>ff,>ff,>7f,>3f
+       byte >f3,>f6,>66,>16,>f6,>f6,>f8,>e0
+       byte >41,>0e,>3f,>7f,>7f,>7f,>3f,>1e
+       byte >40,>3e,>7f,>7f,>7f,>7f,>7e,>1c
+       byte >21,>21,>21,>21                    ; Colors
+mtl12:
+       byte >08,>0b
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >00,>00,>00,>00,>00,>00,>04,>04
+       byte >00,>00,>00,>02,>02,>02,>02,>06
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >00,>00,>00,>00,>07,>01,>00,>00
+       byte >00,>00,>01,>0b,>73,>f9,>7c,>3e
+       byte >00,>60,>c1,>8e,>bc,>78,>f0,>f0
+       byte >00,>00,>80,>00,>00,>00,>00,>00
+       byte >01,>a1,>a1,>01,>21,>21,>21,>21    ; Colors
+       byte >00,>00,>00,>00,>00,>00,>00,>04
+       byte >04,>04,>24,>64,>4c,>4c,>4d,>49
+       byte >06,>17,>17,>17,>17,>57,>57,>57
+       byte >00,>00,>00,>00,>10,>90,>90,>90
+       byte >00,>07,>1f,>3f,>3f,>70,>40,>01
+       byte >1e,>ee,>f7,>fb,>ff,>13,>7f,>fb
+       byte >e3,>ec,>df,>b1,>cf,>3f,>ff,>c1
+       byte >f0,>fc,>c0,>00,>80,>e0,>f0,>f0
+       byte >a1,>a1,>a1,>a1,>21,>21,>21,>21    ; Colors
+       byte >04,>04,>04,>06,>26,>27,>33,>18
+       byte >69,>69,>6b,>6b,>6a,>76,>b5,>f5
+       byte >37,>17,>27,>67,>cb,>de,>df,>ae
+       byte >91,>91,>b2,>b6,>6c,>9c,>79,>e3
+       byte >03,>07,>0f,>0e,>1c,>18,>30,>20
+       byte >f7,>ef,>9f,>3e,>7c,>78,>f8,>f0
+       byte >c0,>a0,>60,>e0,>50,>78,>30,>0c
+       byte >38,>08,>00,>00,>40,>40,>48,>48
+       byte >a1,>a1,>a1,>a1,>21,>21,>61,>21    ; Colors
+       byte >0f,>07,>01,>00,>03,>0f,>1c,>38
+       byte >73,>d6,>fd,>3b,>fe,>fd,>1f,>0e
+       byte >6d,>df,>9e,>65,>fb,>dd,>05,>3b
+       byte >9e,>7c,>e0,>de,>bf,>e0,>80,>30
+       byte >00,>00,>00,>00,>00,>00,>1e,>7f
+       byte >f0,>60,>60,>60,>20,>20,>00,>00
+       byte >3c,>38,>06,>1e,>1c,>02,>1e,>1e
+       byte >48,>48,>48,>60,>52,>52,>54,>54
+       byte >a1,>a1,>a1,>a1,>21,>21,>61,>21    ; Colors
+       byte >00,>10,>30,>38,>38,>38,>30,>10
+       byte >0c,>0c,>1e,>1e,>3f,>3f,>3f,>1e
+       byte >07,>07,>07,>07,>07,>07,>87,>a7
+       byte >1c,>0e,>0f,>06,>07,>07,>0f,>1d
+       byte >f8,>f0,>e0,>c0,>80,>e1,>f3,>57
+       byte >02,>02,>02,>02,>f9,>fd,>ff,>fe
+       byte >0c,>12,>1e,>1e,>0c,>32,>3e,>bc
+       byte >68,>68,>f0,>f4,>e8,>d0,>ee,>d0
+       byte >61,>21,>21,>21,>21,>a1,>61,>21    ; Colors
+       byte >6e,>79,>0a,>cf,>74,>39,>05,>07
+       byte >06,>c1,>8e,>27,>e8,>cf,>c3,>04
+       byte >e6,>dc,>78,>f1,>c7,>5e,>fc,>60
+       byte >39,>39,>31,>21,>01,>00,>10,>38
+       byte >46,>04,>10,>30,>30,>30,>30,>31
+       byte >de,>8a,>01,>02,>02,>7a,>fd,>ff
+       byte >9f,>bf,>7f,>ff,>ff,>bb,>b9,>90
+       byte >00,>c0,>e0,>e0,>f0,>b0,>90,>80
+       byte >21,>21,>21,>21,>21,>a1,>a1,>a1    ; Colors
+       byte >3c,>7e,>f2,>07,>3e,>6c,>b8,>3e
+       byte >1b,>dd,>ee,>f7,>ff,>fb,>7c,>3f
+       byte >9e,>ff,>fc,>00,>70,>fc,>7e,>8c
+       byte >38,>7c,>7c,>7c,>3c,>38,>38,>10
+       byte >33,>13,>33,>32,>30,>70,>70,>70
+       byte >fe,>ff,>6d,>49,>08,>00,>00,>07
+       byte >80,>c0,>60,>60,>71,>3b,>1b,>ec
+       byte >00,>00,>3c,>fe,>fe,>ff,>ff,>5b
+       byte >21,>21,>21,>d1,>c1,>a1,>a1,>a1    ; Colors
+       byte >3f,>1f,>0f,>07,>03,>e0,>fc,>fe
+       byte >0f,>93,>d1,>ef,>df,>b8,>47,>9f
+       byte >e0,>f0,>f0,>70,>c0,>00,>30,>e0
+       byte >38,>3c,>7c,>54,>d6,>b6,>b2,>32
+       byte >f0,>f0,>b8,>b8,>b8,>38,>38,>38
+       byte >0f,>1f,>3f,>3f,>37,>22,>02,>00
+       byte >f8,>fb,>ff,>fd,>7f,>6b,>47,>0e
+       byte >49,>00,>00,>80,>80,>80,>3c,>7e
+       byte >21,>21,>21,>c1,>c1,>a1,>a1,>a1    ; Colors
+       byte >7f,>3f,>1f,>07,>70,>fc,>ff,>7f
+       byte >fc,>e3,>ef,>9f,>9e,>fd,>7b,>fb
+       byte >00,>e0,>c0,>b8,>f8,>f0,>f1,>e7
+       byte >33,>31,>31,>38,>3c,>3c,>3c,>36
+       byte >3c,>3c,>34,>36,>32,>32,>30,>30
+       byte >3e,>7f,>ff,>ff,>d7,>95,>00,>00
+       byte >1e,>3d,>bd,>b9,>b2,>70,>f0,>f0
+       byte >fe,>ff,>ff,>6b,>49,>01,>00,>00
+       byte >21,>21,>21,>c1,>c1,>a1,>a1,>a1    ; Colors
+       byte >3f,>0f,>01,>0f,>3f,>7f,>ff,>1f
+       byte >c7,>e7,>a7,>37,>de,>ec,>cc,>86
+       byte >ef,>df,>bf,>3f,>7e,>fe,>fe,>fc
+       byte >36,>12,>1b,>1b,>19,>38,>78,>78
+       byte >01,>0f,>1f,>3c,>73,>4f,>bf,>ff
+       byte >ff,>ff,>97,>7f,>ff,>ff,>20,>ff
+       byte >e0,>fc,>1e,>e7,>f9,>fe,>1f,>e0
+       byte >00,>03,>0e,>1c,>b9,>be,>bc,>be
+       byte >21,>21,>21,>c1,>71,>71,>71,>21    ; Colors
+       byte >00,>01,>0f,>1f,>3f,>1f,>07,>00
+       byte >07,>fb,>fd,>ff,>ff,>fe,>f8,>00
+       byte >7c,>f8,>e0,>80,>e0,>f8,>2e,>1a
+       byte >78,>78,>78,>d8,>d8,>d8,>98,>18
+       byte >00,>f8,>ff,>7f,>3c,>1f,>07,>01
+       byte >7f,>03,>80,>ff,>ff,>00,>ff,>ff
+       byte >ff,>ff,>de,>f9,>c7,>3e,>f8,>e0
+       byte >bc,>bc,>be,>b0,>1c,>06,>00,>00
+       byte >21,>21,>21,>c1,>71,>71,>71,>21    ; Colors
+mtl13:
+       byte >04,>0b
+       byte >07,>01,>00,>00,>00,>21,>30,>1c
+       byte >80,>c0,>60,>30,>18,>1c,>8e,>6e
+       byte >80,>80,>80,>c0,>c0,>c1,>c7,>df
+       byte >00,>00,>00,>40,>c0,>80,>80,>00
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >0f,>03,>01,>00,>00,>0f,>1f,>3f
+       byte >36,>ca,>f6,>7a,>1d,>ef,>f7,>f1
+       byte >bc,>b3,>ef,>fc,>f8,>f0,>84,>2d
+       byte >02,>fc,>00,>00,>20,>60,>6c,>58
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >38,>60,>44,>0e,>0e,>1f,>1f,>1f
+       byte >0e,>1e,>3d,>3d,>79,>73,>6d,>70
+       byte >6d,>d9,>d8,>95,>61,>8e,>f7,>f9
+       byte >f0,>60,>00,>c0,>e0,>00,>00,>98
+       byte >21,>21,>21,>21                    ; Colors
+       byte >1f,>0e,>8f,>cf,>e7,>e3,>f2,>f4
+       byte >7f,>bf,>01,>7e,>ff,>ff,>00,>1f
+       byte >bc,>c0,>e0,>00,>80,>3e,>1f,>c0
+       byte >38,>72,>76,>ee,>ce,>9c,>1c,>19
+       byte >21,>21,>21,>c1                    ; Colors
+       byte >f4,>fc,>7d,>7f,>3f,>1d,>0c,>e2
+       byte >7f,>ff,>fe,>fc,>f3,>c7,>0f,>1f
+       byte >8f,>07,>01,>c2,>c3,>c1,>8d,>9c
+       byte >93,>c7,>e7,>0e,>8c,>c9,>e7,>ef
+       byte >21,>21,>21,>c1                    ; Colors
+       byte >f2,>fa,>7d,>7f,>3f,>0f,>00,>38
+       byte >3f,>7e,>7c,>f9,>83,>c3,>67,>37
+       byte >3c,>78,>f8,>f9,>f3,>e7,>cf,>9f
+       byte >1f,>1e,>9c,>c0,>c0,>c0,>c0,>80
+       byte >21,>21,>21,>21                    ; Colors
+       byte >7f,>3f,>1f,>07,>00,>1f,>07,>00
+       byte >37,>d8,>fc,>ec,>0e,>e6,>fb,>7b
+       byte >3f,>3f,>3e,>7c,>79,>71,>63,>43
+       byte >00,>30,>70,>f0,>f0,>f0,>f0,>f0
+       byte >21,>21,>21,>21                    ; Colors
+       byte >0f,>0f,>07,>03,>01,>00,>1e,>1f
+       byte >9d,>ef,>f0,>fc,>fe,>ff,>3f,>cf
+       byte >87,>87,>cf,>ef,>6f,>6e,>6c,>e8
+       byte >e0,>e0,>c0,>80,>00,>0f,>3f,>fe
+       byte >21,>21,>21,>21                    ; Colors
+       byte >0f,>0f,>63,>7c,>3f,>3f,>3f,>1f
+       byte >f3,>f8,>fc,>fe,>7e,>bf,>df,>ef
+       byte >31,>33,>33,>37,>37,>37,>6c,>63
+       byte >fe,>fc,>f0,>f0,>e3,>8f,>7e,>fe
+       byte >21,>21,>21,>21                    ; Colors
+       byte >1f,>0f,>0f,>07,>01,>00,>00,>00
+       byte >f7,>f8,>f8,>fd,>fd,>7f,>03,>07
+       byte >67,>cf,>df,>bf,>ff,>fe,>70,>00
+       byte >fc,>f8,>f0,>c0,>80,>00,>00,>00
+       byte >21,>21,>21,>21                    ; Colors
+       byte >00,>00,>00,>01,>06,>08,>11,>02
+       byte >0e,>0e,>3e,>ff,>ff,>ed,>98,>20
+       byte >00,>00,>00,>e0,>18,>c4,>60,>30
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >a1,>a1,>a1,>01                    ; Colors
+mtl14:
+       byte >06,>07
+       byte >00,>01,>01,>01,>05,>05,>04,>06
+       byte >00,>00,>80,>80,>a0,>a0,>e4,>c4
+       byte >0e,>07,>03,>3b,>0f,>07,>03,>3f
+       byte >40,>48,>b0,>ec,>de,>fe,>e2,>c0
+       byte >00,>00,>00,>00,>01,>00,>07,>01
+       byte >00,>08,>18,>18,>d9,>7e,>be,>dc
+       byte >21,>c1,>21,>21,>21,>21            ; Colors
+       byte >07,>07,>07,>03,>21,>21,>31,>39
+       byte >cc,>98,>b8,>78,>f0,>f1,>f1,>e1
+       byte >01,>00,>00,>00,>00,>00,>00,>00
+       byte >c0,>e0,>e0,>60,>70,>30,>30,>30
+       byte >40,>60,>e0,>e0,>e0,>e0,>e0,>e0
+       byte >78,>3f,>f8,>1f,>ff,>3c,>18,>18
+       byte >21,>c1,>21,>61,>d1,>21            ; Colors
+       byte >1d,>1e,>0f,>07,>03,>13,>11,>11
+       byte >e3,>6c,>ce,>dc,>dc,>f8,>f8,>f8
+       byte >03,>01,>1c,>0e,>07,>1b,>0f,>0f
+       byte >3c,>0f,>63,>39,>0e,>73,>fd,>0f
+       byte >c0,>5c,>ff,>f0,>ee,>df,>f0,>cf
+       byte >18,>18,>18,>18,>18,>38,>38,>38
+       byte >21,>c1,>21,>21,>21,>61            ; Colors
+       byte >11,>18,>18,>0c,>0c,>06,>07,>13
+       byte >f1,>f1,>f1,>f1,>f3,>f6,>6e,>dc
+       byte >77,>3f,>1e,>ee,>36,>1b,>ee,>76
+       byte >03,>3f,>7f,>c7,>03,>3f,>7f,>87
+       byte >ec,>82,>1d,>7f,>e3,>01,>3c,>ff
+       byte >30,>70,>6e,>d8,>f0,>e0,>fc,>fe
+       byte >21,>c1,>21,>21,>21,>21            ; Colors
+       byte >13,>11,>11,>31,>30,>38,>38,>3c
+       byte >fc,>f9,>f9,>fb,>f7,>ee,>fc,>f8
+       byte >1a,>e7,>7f,>0f,>7f,>cf,>07,>07
+       byte >63,>63,>77,>77,>77,>77,>37,>37
+       byte >03,>7b,>0f,>33,>7f,>8f,>07,>3f
+       byte >c1,>f0,>fc,>e6,>80,>f8,>cc,>02
+       byte >21,>c1,>21,>61,>21,>21            ; Colors
+       byte >3c,>3e,>1e,>07,>7b,>0d,>06,>07
+       byte >f3,>f7,>ef,>6f,>7e,>fc,>f8,>79
+       byte >03,>23,>23,>63,>e3,>e1,>f1,>71
+       byte >37,>2f,>2f,>2f,>9f,>9e,>9e,>be
+       byte >0f,>0f,>1e,>1e,>3e,>3c,>7c,>fc
+       byte >00,>02,>04,>08,>08,>89,>92,>92
+       byte >21,>c1,>61,>61,>61,>21            ; Colors
+       byte >03,>3c,>7f,>ef,>81,>00,>00,>00
+       byte >73,>f7,>7f,>bf,>be,>fe,>7c,>7c
+       byte >7d,>7b,>7b,>3b,>3b,>1b,>0f,>04
+       byte >bf,>bf,>bf,>7f,>7f,>7f,>7f,>bf
+       byte >f8,>f0,>f0,>e0,>e0,>e0,>c0,>c0
+       byte >54,>54,>54,>59,>32,>f4,>7c,>3c
+       byte >21,>c1,>61,>61,>61,>21            ; Colors
+mtl15:
+       byte >04,>04
+       byte >00,>00,>01,>01,>01,>01,>01,>01
+       byte >00,>08,>08,>0c,>0c,>0c,>8c,>8c
+       byte >00,>40,>c4,>c4,>c4,>c4,>cc,>cc
+       byte >00,>00,>00,>00,>00,>00,>08,>08
+       byte >21,>21,>c1,>c1                    ; Colors
+       byte >11,>11,>19,>09,>0c,>06,>07,>03
+       byte >8c,>ce,>c6,>e6,>f6,>f2,>7b,>bb
+       byte >dc,>d8,>d8,>b8,>b8,>b1,>b3,>e7
+       byte >08,>18,>30,>70,>e0,>e0,>c0,>80
+       byte >21,>21,>c1,>c1                    ; Colors
+       byte >01,>00,>00,>0f,>3f,>40,>0f,>3f
+       byte >dd,>ed,>76,>8b,>fd,>0e,>f2,>fd
+       byte >ef,>ce,>dc,>d9,>f7,>ee,>f8,>ef
+       byte >00,>00,>3c,>fe,>e0,>00,>00,>c0
+       byte >21,>21,>c1,>c1                    ; Colors
+       byte >70,>01,>07,>0c,>00,>00,>00,>00
+       byte >07,>fd,>87,>3d,>73,>02,>00,>00
+       byte >df,>f0,>ff,>c3,>60,>30,>00,>00
+       byte >f0,>38,>0c,>86,>c2,>40,>40,>00
+       byte >21,>21,>c1,>c1                    ; Colors
+mtl16:
+       byte >09,>05
+       byte >00,>00,>00,>00,>00,>04,>05,>05
+       byte >04,>48,>49,>52,>34,>38,>10,>10
+       byte >00,>00,>00,>00,>00,>00,>07,>0f
+       byte >00,>00,>00,>00,>3f,>ff,>ff,>ff
+       byte >00,>00,>00,>1f,>ff,>ff,>ff,>ff
+       byte >00,>00,>01,>0c,>ff,>ff,>ff,>ff
+       byte >01,>3f,>ff,>ff,>ff,>ff,>ff,>ff
+       byte >00,>00,>00,>00,>08,>30,>00,>00
+       byte >00,>e0,>f0,>f0,>f0,>e0,>e0,>f0
+       byte >21,>21,>41,>41,>41,>41,>41,>74,>41 ; Colors
+       byte >2a,>2a,>2a,>2a,>1c,>1c,>1c,>1c
+       byte >00,>00,>03,>0f,>1f,>3f,>1f,>0f
+       byte >0f,>1f,>ff,>ff,>ff,>ff,>ff,>ff
+       byte >08,>14,>60,>00,>01,>00,>00,>00
+       byte >00,>00,>20,>50,>80,>00,>00,>00
+       byte >00,>00,>00,>00,>08,>14,>62,>00
+       byte >00,>04,>1a,>60,>00,>00,>00,>00
+       byte >ff,>ff,>ff,>ff,>ff,>ff,>ff,>c0
+       byte >fc,>fe,>fe,>fe,>fc,>f0,>00,>00
+       byte >41,>41,>41,>74,>74,>74,>74,>41,>41 ; Colors
+       byte >00,>03,>07,>03,>01,>00,>00,>01
+       byte >7f,>ff,>ff,>ff,>ff,>ff,>ff,>ff
+       byte >08,>1c,>72,>00,>00,>00,>00,>00
+       byte >00,>01,>02,>1c,>00,>00,>00,>00
+       byte >00,>00,>81,>83,>06,>18,>00,>00
+       byte >00,>00,>00,>80,>40,>00,>00,>00
+       byte >ff,>fe,>fc,>f8,>f0,>c0,>80,>80
+       byte >00,>04,>14,>15,>2a,>2a,>ac,>b4
+       byte >00,>60,>66,>66,>66,>64,>6c,>6c
+       byte >41,>41,>74,>74,>74,>74,>41,>21,>a1 ; Colors
+       byte >07,>1f,>3f,>1f,>07,>1f,>3f,>7f
+       byte >00,>00,>01,>02,>0c,>40,>00,>00
+       byte >00,>00,>00,>80,>40,>00,>00,>00
+       byte >00,>00,>00,>00,>04,>0e,>19,>30
+       byte >00,>00,>00,>00,>03,>00,>00,>80
+       byte >00,>10,>38,>e6,>00,>00,>00,>00
+       byte >c0,>e0,>f0,>f8,>fc,>fe,>fe,>ff
+       byte >74,>74,>38,>38,>38,>38,>00,>00
+       byte >24,>28,>28,>28,>2a,>2a,>92,>94
+       byte >41,>74,>74,>74,>74,>74,>41,>21,>21 ; Colors
+       byte >ff,>ff,>ff,>ff,>7f,>1f,>00,>00
+       byte >ff,>ff,>ff,>ff,>f8,>80,>00,>00
+       byte >ff,>ff,>ff,>ff,>0f,>03,>00,>00
+       byte >9f,>ff,>ff,>ff,>ff,>ff,>ff,>1f
+       byte >00,>00,>00,>00,>0f,>00,>00,>00
+       byte >00,>20,>50,>c0,>08,>00,>00,>00
+       byte >ff,>ff,>ff,>fe,>fc,>f8,>f0,>80
+       byte >20,>a8,>54,>69,>51,>51,>60,>40
+       byte >94,>54,>58,>58,>30,>b0,>30,>30
+       byte >41,>41,>41,>41,>74,>74,>41,>21,>21 ; Colors
+mtl17:
+       byte >01,>03
+       byte >08,>08,>19,>19,>19,>09,>0a,>0a
+       byte >21                                ; Colors
+       byte >0a,>0a,>4a,>4a,>6a,>ac,>ac,>ac
+       byte >21                                ; Colors
+       byte >2c,>1c,>1c,>18,>9a,>5a,>3c,>1c
+       byte >21                                ; Colors
+mtl18:
+       byte >09,>03
+       byte >04,>06,>f2,>ec,>3e,>03,>fe,>1f
+       byte >20,>e0,>c3,>df,>be,>78,>c6,>fb
+       byte >00,>76,>37,>1c,>3e,>7e,>7e,>3c
+       byte >00,>00,>00,>02,>02,>02,>06,>0e
+       byte >04,>0c,>1c,>3c,>bc,>de,>df,>ef
+       byte >00,>00,>03,>00,>0f,>1f,>31,>00
+       byte >1c,>36,>2a,>dd,>7f,>ab,>ff,>ff
+       byte >00,>00,>f0,>80,>7c,>fc,>e2,>80
+       byte >0c,>0c,>ac,>92,>d4,>c7,>6c,>80
+       byte >21,>21,>d1,>21,>21,>61,>61,>61,>c1 ; Colors
+       byte >03,>03,>00,>03,>03,>04,>0e,>06
+       byte >bc,>de,>ef,>77,>73,>31,>30,>17
+       byte >3e,>3e,>1c,>3d,>3b,>1b,>36,>36
+       byte >1d,>3b,>f3,>c3,>81,>0e,>7f,>f8
+       byte >ef,>f7,>f7,>f6,>f5,>7a,>96,>e6
+       byte >8e,>ba,>56,>cd,>dd,>ba,>8b,>77
+       byte >00,>00,>f8,>fe,>87,>79,>ff,>c1
+       byte >11,>19,>1c,>1e,>4f,>66,>7a,>38
+       byte >c6,>9c,>b0,>01,>3e,>7c,>f8,>00
+       byte >61,>21,>21,>21,>21,>21,>ca,>c1,>c1 ; Colors
+       byte >18,>1e,>2c,>70,>bc,>d8,>e0,>f0
+       byte >27,>60,>87,>3f,>60,>0f,>3f,>f0
+       byte >d5,>7e,>bd,>d7,>ec,>3f,>dc,>38
+       byte >07,>38,>ff,>00,>f0,>fc,>06,>00
+       byte >0e,>ec,>5d,>bd,>d7,>56,>1d,>1a
+       byte >f7,>2e,>dc,>b8,>70,>e0,>c0,>00
+       byte >ab,>d5,>ab,>d5,>ab,>d5,>ab,>7e
+       byte >dc,>ed,>fa,>f0,>79,>33,>13,>01
+       byte >ff,>fe,>f8,>00,>f0,>fe,>fc,>e0
+       byte >61,>21,>21,>21,>21,>21,>a1,>c1,>c1 ; Colors
+mtl19:
+       byte >01,>05
+       byte >00,>00,>00,>00,>00,>00,>40,>c0
+       byte >a1                                ; Colors
+       byte >c8,>c8,>88,>88,>88,>08,>18,>18
+       byte >21                                ; Colors
+       byte >31,>71,>e3,>e7,>ce,>9e,>3c,>78
+       byte >21                                ; Colors
+       byte >f0,>e0,>80,>00,>f0,>f8,>3c,>0c
+       byte >21                                ; Colors
+       byte >06,>c2,>e0,>f0,>78,>18,>0c,>04
+       byte >71                                ; Colors
+* Changed colors in left side of hut
+mtl1a:
+       byte >06,>05
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >00,>00,>00,>00,>01,>06,>1d,>73
+       byte >01,>07,>1d,>7e,>bf,>7b,>3d,>8a
+       byte >80,>e0,>d8,>c6,>71,>d1,>77,>cc
+       byte >00,>00,>00,>00,>80,>e0,>18,>16
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >01,>b1,>b1,>a1,>a1,>01            ; Colors
+       byte >01,>07,>0d,>1c,>39,>34,>28,>33
+       byte >f7,>f9,>5c,>bf,>7e,>fd,>7a,>1d
+       byte >e0,>bf,>7c,>03,>e0,>6b,>ae,>b7
+       byte >00,>d9,>57,>57,>02,>6a,>ea,>69
+       byte >31,>60,>c0,>00,>00,>40,>02,>27
+       byte >80,>60,>50,>48,>48,>84,>84,>04
+       byte >b1,>b1,>b1,>a1,>a1,>a1            ; Colors
+       byte >17,>1f,>0f,>07,>0b,>08,>0e,>0a
+       byte >87,>e0,>d4,>b7,>ee,>fb,>1f,>c0
+       byte >76,>7b,>00,>c0,>ab,>6f,>fb,>ff
+       byte >d5,>d4,>00,>02,>d2,>52,>51,>ff
+       byte >3e,>f8,>c8,>40,>44,>27,>f8,>03
+       byte >08,>08,>10,>20,>c0,>10,>10,>50
+       byte >b1,>b1,>b1,>a1,>a1,>a1            ; Colors
+       byte >0a,>0b,>0a,>0e,>0b,>0a,>0f,>0a
+       byte >ef,>c7,>ff,>ef,>ef,>eb,>dd,>ef
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >f7,>f7,>e5,>f7,>e1,>e7,>f1,>f7
+       byte >50,>50,>50,>50,>50,>50,>50,>50
+       byte >81,>81,>01,>01,>61,>61            ; Colors
+       byte >0e,>0a,>0b,>0e,>02,>01,>00,>00
+       byte >df,>ed,>ef,>ef,>ff,>fa,>6f,>06
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >f5,>e3,>f7,>e7,>f3,>f5,>f6,>60
+       byte >50,>50,>70,>60,>40,>c0,>00,>00
+       byte >81,>81,>01,>01,>61,>61            ; Colors
+mtl1b:
+       byte >06,>05
+       byte >00,>00,>00,>00,>00,>03,>0f,>00
+       byte >00,>07,>1f,>3f,>ff,>ff,>80,>00
+       byte >00,>01,>7f,>f1,>3e,>3f,>ff,>fe
+       byte >30,>f8,>fe,>ff,>3f,>c7,>f8,>d4
+       byte >00,>00,>7e,>81,>e0,>f8,>fe,>18
+       byte >00,>00,>00,>00,>80,>40,>20,>10
+       byte >e1,>e1,>e1,>e1,>e1,>e1            ; Colors
+       byte >1f,>1f,>1f,>1f,>3f,>3f,>3e,>39
+       byte >00,>f8,>ff,>f9,>e7,>9f,>7f,>ff
+       byte >7f,>7f,>3f,>ff,>ff,>ff,>f8,>c7
+       byte >6a,>b5,>da,>ed,>ee,>df,>1c,>e5
+       byte >c8,>48,>c4,>44,>c4,>62,>92,>2a
+       byte >10,>08,>08,>08,>08,>08,>08,>08
+       byte >e1,>e1,>e1,>e1,>e1,>e1            ; Colors
+       byte >2d,>1b,>3b,>37,>37,>2f,>2f,>1f
+       byte >ff,>fc,>e3,>9e,>fe,>fc,>b8,>b9
+       byte >3b,>cc,>30,>20,>40,>80,>80,>00
+       byte >1b,>06,>03,>03,>01,>01,>00,>00
+       byte >65,>8b,>01,>a0,>c0,>e0,>e0,>f0
+       byte >08,>18,>24,>24,>42,>32,>0d,>83
+       byte >e1,>e1,>e1,>e1,>e1,>e1            ; Colors
+       byte >1f,>37,>3b,>7c,>7e,>fe,>fc,>fc
+       byte >71,>76,>69,>71,>73,>7d,>f1,>e2
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >79,>42,>7c,>f8,>f0,>00,>e0,>70
+       byte >41,>41,>e1,>a2,>a2,>a2,>a2,>a4
+       byte >e1,>e1,>01,>01,>e1,>e1            ; Colors
+       byte >fc,>f8,>f8,>70,>30,>1f,>01,>01
+       byte >e6,>f9,>f1,>f9,>fa,>fe,>fc,>e0
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >38,>58,>61,>f9,>f9,>71,>31,>0f
+       byte >a4,>a4,>24,>24,>24,>18,>10,>e0
+       byte >e1,>e1,>01,>01,>e1,>e1            ; Colors
+mtl1c:
+       byte >04,>07
+       byte >7f,>ff,>ff,>ff,>f7,>ff,>ff,>ff
+       byte >ff,>ff,>ff,>7f,>ff,>ff,>ff,>ff
+       byte >ff,>f0,>fe,>ff,>ff,>ff,>f7,>ff
+       byte >fe,>39,>c7,>ff,>bf,>ff,>ff,>ff
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >fb,>ff,>7f,>80,>fe,>fe,>fe,>fe
+       byte >ff,>ff,>fb,>1f,>e7,>f8,>ff,>ff
+       byte >bf,>8f,>d7,>d7,>91,>06,>97,>87
+       byte >ff,>bf,>ff,>f8,>e3,>03,>e3,>e3
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >ef,>ef,>ef,>ef,>e7,>f7,>f7,>f7
+       byte >7f,>7f,>f3,>f3,>ff,>ff,>3f,>bf
+       byte >97,>87,>97,>87,>87,>87,>87,>c7
+       byte >e3,>e7,>67,>e7,>e7,>e7,>f7,>f5
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >f3,>f3,>fb,>f9,>f9,>fd,>bc,>fc
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >cf,>cf,>ce,>cf,>cf,>cf,>cf,>cf
+       byte >f7,>f7,>f7,>f7,>ff,>ff,>ff,>f9
+       byte >a1,>0a,>a1,>a1                    ; Colors
+       byte >f8,>f8,>f0,>f0,>f1,>f3,>f3,>e7
+       byte >7f,>7f,>7d,>7d,>7d,>3d,>3d,>3d
+       byte >cf,>cf,>cf,>ef,>ef,>ef,>ef,>ef
+       byte >f9,>ff,>df,>df,>9f,>9f,>9f,>0f
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >e7,>e7,>ef,>ef,>ef,>ef,>ff,>ff
+       byte >bd,>bd,>fc,>fc,>fc,>fc,>fc,>fc
+       byte >ef,>ef,>ef,>ff,>ff,>fb,>fd,>7d
+       byte >0f,>8f,>8f,>87,>87,>c7,>c7,>c7
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >ef,>ef,>ef,>ff,>7f,>00,>00,>00
+       byte >fc,>fc,>7c,>7e,>7e,>7e,>3e,>0e
+       byte >7d,>7f,>7f,>7f,>3b,>3b,>0b,>03
+       byte >cf,>cf,>cf,>c7,>87,>0c,>00,>00
+       byte >a1,>a1,>a1,>a1                    ; Colors
+mtl1d:
+       byte >04,>07
+       byte >00,>e0,>e7,>f3,>f3,>f1,>f9,>bb
+       byte >00,>00,>e0,>f9,>9f,>9f,>ff,>ff
+       byte >00,>00,>7b,>ff,>ff,>ff,>f9,>79
+       byte >00,>1f,>3f,>3b,>3f,>bf,>9f,>df
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >fb,>ff,>7f,>80,>fe,>fe,>fe,>fe
+       byte >ff,>ff,>fb,>1f,>e7,>f8,>ff,>ff
+       byte >bf,>8f,>d7,>d7,>91,>06,>97,>87
+       byte >ff,>bf,>ff,>f8,>e3,>03,>e3,>e3
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >ef,>ef,>ef,>ef,>e7,>f7,>f7,>f7
+       byte >7f,>7f,>f3,>f3,>ff,>ff,>3f,>bf
+       byte >97,>87,>97,>87,>87,>87,>87,>c7
+       byte >e3,>e7,>67,>e7,>e7,>e7,>f7,>f5
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >f3,>f3,>fb,>f9,>f9,>fd,>bc,>fc
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >cf,>cf,>ce,>cf,>cf,>cf,>cf,>cf
+       byte >f7,>f7,>f7,>f7,>ff,>ff,>ff,>f9
+       byte >a1,>0a,>a1,>a1                    ; Colors
+       byte >f8,>f8,>f0,>f0,>f1,>f3,>f3,>e7
+       byte >7f,>7f,>7d,>7d,>7d,>3d,>3d,>3d
+       byte >cf,>cf,>cf,>ef,>ef,>ef,>ef,>ef
+       byte >f9,>ff,>df,>df,>9f,>9f,>9f,>0f
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >e7,>e7,>ef,>ef,>ef,>ef,>ff,>ff
+       byte >bd,>bd,>fc,>fc,>fc,>fc,>fc,>fc
+       byte >ef,>ef,>ef,>ff,>ff,>fb,>fd,>7d
+       byte >0f,>8f,>8f,>87,>87,>c7,>c7,>c7
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >ef,>ef,>ef,>ff,>7f,>00,>00,>00
+       byte >fc,>fc,>7c,>7e,>7e,>7e,>3e,>0e
+       byte >7d,>7f,>7f,>7f,>3b,>3b,>0b,>03
+       byte >cf,>cf,>cf,>c7,>87,>0c,>00,>00
+       byte >a1,>a1,>a1,>a1                    ; Colors
+mtl1e:
+       byte >07,>07
+       byte >00,>00,>3f,>ff,>ff,>ff,>ff,>ff
+       byte >00,>00,>80,>e1,>ff,>7f,>e7,>e7
+       byte >00,>00,>3f,>ff,>ff,>e3,>e7,>ff
+       byte >3f,>e1,>ce,>b8,>b0,>d1,>ff,>ff
+       byte >80,>e3,>f7,>ff,>ff,>ff,>ff,>ff
+       byte >3f,>ff,>ff,>f7,>73,>7f,>3f,>3f
+       byte >00,>80,>80,>c0,>c0,>e0,>e0,>f0
+       byte >a1,>a1,>a1,>a1,>a1,>ea,>e1        ; Colors
+       byte >ff,>ff,>c0,>07,>07,>87,>87,>c7
+       byte >ff,>ff,>7f,>9f,>e0,>ff,>7f,>ff
+       byte >bf,>ff,>ff,>00,>ff,>ff,>ff,>fe
+       byte >ff,>30,>87,>07,>0f,>1f,>1f,>0f
+       byte >ff,>ff,>8c,>e3,>ff,>ff,>ff,>ff
+       byte >03,>3c,>3f,>1f,>0f,>73,>fd,>fe
+       byte >f0,>f8,>38,>cc,>f0,>98,>98,>f0
+       byte >a1,>a1,>a1,>a1,>a1,>ea,>e1        ; Colors
+       byte >c3,>83,>83,>83,>c7,>e7,>e7,>e3
+       byte >ff,>fc,>fc,>ff,>ff,>df,>ff,>ff
+       byte >ee,>ee,>df,>df,>bf,>be,>bf,>3f
+       byte >1f,>1f,>3f,>3f,>7f,>7f,>3f,>3f
+       byte >01,>03,>01,>1c,>3f,>7f,>ff,>ff
+       byte >ff,>df,>f6,>f6,>7c,>b8,>d8,>c0
+       byte >40,>00,>00,>00,>00,>00,>00,>00
+       byte >a1,>a1,>a1,>a1,>ea,>e1,>e1        ; Colors
+       byte >e3,>e3,>e3,>e3,>e3,>eb,>eb,>cd
+       byte >ff,>ff,>fd,>df,>fb,>ff,>df,>df
+       byte >7e,>7e,>7e,>7f,>3f,>1f,>9f,>cf
+       byte >00,>00,>01,>03,>07,>0f,>1f,>1f
+       byte >ff,>7b,>9f,>e7,>f9,>fd,>fe,>fe
+       byte >c0,>c0,>c0,>c0,>80,>00,>00,>00
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >a1,>a1,>a1,>ea,>e1,>e1,>01        ; Colors
+       byte >ed,>6d,>ed,>dd,>dd,>dd,>fd,>fd
+       byte >df,>df,>eb,>eb,>f3,>f7,>f7,>f7
+       byte >cf,>ef,>ec,>ec,>ef,>df,>df,>df
+       byte >1f,>0f,>07,>19,>3e,>3f,>3f,>7f
+       byte >fe,>ec,>0c,>e4,>78,>98,>e0,>f0
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >a1,>a1,>a1,>ea,>e1,>01,>01        ; Colors
+       byte >ff,>bf,>ff,>f3,>f3,>bf,>3f,>3f
+       byte >e3,>e3,>e3,>e7,>47,>c7,>c3,>c3
+       byte >ff,>ff,>ff,>ff,>ff,>7f,>ff,>ff
+       byte >7f,>7f,>7f,>3f,>1f,>00,>1f,>3f
+       byte >f8,>d8,>b8,>c8,>f8,>30,>c0,>f8
+       byte >00,>00,>01,>01,>03,>07,>06,>0f
+       byte >78,>fe,>ff,>cf,>ce,>fe,>dc,>fc
+       byte >a1,>a1,>a1,>ea,>e1,>e1,>e1        ; Colors
+       byte >3f,>3d,>3f,>3f,>1f,>47,>81,>00
+       byte >e3,>e3,>e1,>f1,>e4,>f8,>e0,>00
+       byte >ff,>ef,>ff,>ff,>ff,>7f,>03,>00
+       byte >3f,>3f,>3f,>3f,>1f,>1f,>0f,>03
+       byte >fe,>ff,>9f,>9d,>ff,>ff,>ff,>ff
+       byte >0f,>1f,>9c,>9e,>94,>9f,>8f,>00
+       byte >f8,>e0,>cf,>d9,>bb,>3e,>1c,>0c
+       byte >a1,>a1,>a1,>ea,>e1,>e1,>e1        ; Colors
+mtl1f:
+       byte >07,>07
+       byte >00,>01,>03,>07,>07,>0e,>0f,>1b
+       byte >3c,>fe,>fe,>fe,>fe,>fe,>fe,>fc
+       byte >00,>f8,>de,>ff,>ff,>e7,>67,>ff
+       byte >00,>00,>3f,>ff,>ef,>fe,>ff,>ff
+       byte >01,>07,>9f,>ff,>ff,>fd,>e6,>e6
+       byte >fc,>ff,>df,>ff,>f3,>f3,>ff,>7f
+       byte >00,>80,>98,>9f,>df,>df,>ff,>fb
+       byte >e1,>e1,>a1,>a1,>a1,>a1,>a1        ; Colors
+       byte >1e,>39,>27,>1f,>7f,>7b,>3f,>07
+       byte >3c,>cb,>f3,>f7,>e0,>ce,>3e,>ff
+       byte >ff,>3f,>8f,>e3,>f8,>ff,>ff,>ff
+       byte >f3,>bf,>ff,>00,>5f,>df,>df,>df
+       byte >ff,>ff,>fe,>78,>02,>fe,>fc,>fc
+       byte >3f,>00,>9e,>8f,>8f,>9f,>4f,>47
+       byte >ff,>ff,>3f,>80,>ff,>ff,>ff,>3f
+       byte >e1,>ea,>a1,>a1,>a1,>a1,>a1        ; Colors
+       byte >0a,>08,>00,>00,>00,>00,>00,>00
+       byte >e7,>e7,>de,>fd,>73,>2d,>0f,>0f
+       byte >80,>38,>fc,>fc,>fe,>fe,>fe,>fe
+       byte >ef,>ef,>ef,>f7,>f7,>fb,>fb,>ff
+       byte >fc,>7e,>76,>77,>af,>ae,>af,>af
+       byte >4f,>5f,>4f,>5f,>0f,>0f,>47,>0f
+       byte >3f,>ff,>ff,>ff,>7f,>7f,>7f,>7f
+       byte >e1,>e1,>ea,>a1,>a1,>a1,>a1        ; Colors
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >07,>07,>03,>01,>00,>00,>00,>00
+       byte >fc,>f3,>cf,>bf,>77,>ff,>9f,>9f
+       byte >00,>f0,>f8,>f8,>f0,>f0,>f8,>f8
+       byte >de,>df,>df,>df,>df,>bf,>bf,>bf
+       byte >5f,>1f,>89,>89,>8f,>8f,>87,>c7
+       byte >df,>df,>df,>df,>ef,>ef,>f7,>f7
+       byte >01,>e1,>e1,>ea,>a1,>a1,>a1        ; Colors
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >ff,>ff,>ff,>60,>1f,>33,>33,>7f
+       byte >f0,>e0,>00,>f8,>fc,>fe,>fe,>fe
+       byte >bf,>7b,>7b,>fd,>fc,>fc,>fc,>fe
+       byte >c7,>cf,>ef,>ef,>ef,>6f,>6f,>7f
+       byte >f7,>b7,>f7,>ff,>f9,>f9,>bf,>bf
+       byte >01,>01,>e1,>ea,>a1,>a1,>a1        ; Colors
+       byte >00,>00,>00,>00,>00,>00,>00,>0e
+       byte >00,>00,>00,>00,>00,>00,>00,>01
+       byte >7f,>7d,>5f,>7f,>3f,>00,>ff,>ff
+       byte >fe,>fc,>fc,>f8,>f8,>00,>80,>e0
+       byte >e6,>e7,>ff,>fe,>9e,>9e,>ff,>ff
+       byte >7f,>7f,>7f,>3f,>3f,>3f,>3f,>3f
+       byte >df,>df,>cf,>cf,>cf,>ef,>e7,>e7
+       byte >e1,>e1,>e1,>ea,>a1,>a1,>a1        ; Colors
+       byte >0e,>00,>0f,>1f,>3f,>3f,>3f,>0f
+       byte >03,>03,>83,>87,>c7,>c6,>c3,>01
+       byte >bf,>fb,>ff,>e7,>e7,>ff,>ff,>ff
+       byte >f0,>f8,>f8,>f8,>f8,>f0,>e0,>80
+       byte >fe,>fe,>f6,>fe,>fe,>ff,>fe,>80
+       byte >1f,>1f,>2f,>4f,>9f,>01,>00,>00
+       byte >e3,>e3,>f3,>f3,>f3,>fd,>63,>00
+       byte >e1,>e1,>e1,>ea,>a1,>a1,>a1        ; Colors
+mtl20:
+       byte >04,>03
+       byte >3f,>7f,>7f,>7f,>7f,>1f,>03,>78
+       byte >ff,>ff,>ff,>ff,>f3,>8f,>7f,>ff
+       byte >ff,>ff,>ff,>ff,>ff,>ff,>fe,>1e
+       byte >ff,>ff,>d9,>e2,>83,>73,>f3,>f3
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >7b,>3d,>1e,>67,>79,>ff,>ff,>ff
+       byte >ff,>ff,>ff,>ff,>ff,>ff,>ff,>f8
+       byte >e0,>fd,>fb,>fb,>fb,>fd,>9d,>7e
+       byte >fb,>7b,>7d,>bd,>dd,>df,>ed,>f7
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >7f,>7f,>7e,>3f,>3f,>1f,>1f,>1f
+       byte >f7,>ef,>1f,>df,>de,>ff,>ff,>ff
+       byte >fe,>fe,>fd,>c1,>3d,>fe,>fe,>fe
+       byte >77,>3f,>9f,>cf,>e7,>f7,>fe,>fc
+       byte >a1,>a1,>a1,>a1                    ; Colors
+mtl21:
+       byte >08,>03
+       byte >ff,>0f,>07,>f0,>f7,>f7,>f7,>f7
+       byte >ff,>ff,>ff,>00,>fd,>ff,>fe,>fe
+       byte >ff,>ff,>07,>36,>f1,>f7,>f7,>f7
+       byte >ff,>ff,>f0,>07,>e7,>e7,>e7,>ef
+       byte >ff,>c0,>3c,>ff,>ff,>ff,>7f,>7f
+       byte >ff,>ff,>1f,>87,>f8,>fb,>f3,>f7
+       byte >ff,>fc,>e0,>cf,>1f,>df,>df,>9f
+       byte >ff,>03,>f8,>ff,>ff,>ff,>ff,>ff
+       byte >a1,>a1,>a1,>a1,>a1,>a1,>a1,>a1    ; Colors
+       byte >f7,>7f,>f7,>f7,>ff,>ff,>ff,>cf
+       byte >fe,>fe,>fe,>f4,>f5,>f5,>e5,>e9
+       byte >f7,>f7,>f7,>f7,>f7,>f7,>ff,>ff
+       byte >ef,>ef,>ef,>af,>be,>be,>be,>be
+       byte >7f,>3d,>3d,>3b,>1b,>1b,>1b,>1b
+       byte >f7,>f7,>f7,>f7,>bf,>bf,>bf,>bf
+       byte >9f,>9f,>bf,>bf,>bf,>bf,>bf,>ff
+       byte >ff,>f7,>f7,>f7,>f7,>f7,>ef,>ef
+       byte >a1,>a1,>a1,>a1,>a1,>a1,>a1,>a1    ; Colors
+       byte >cf,>c7,>97,>97,>9f,>e0,>8d,>0d
+       byte >e9,>eb,>cb,>cf,>81,>79,>fc,>fc
+       byte >ff,>ff,>ff,>ff,>ff,>ff,>3f,>00
+       byte >be,>9c,>9c,>9c,>9c,>9c,>9a,>58
+       byte >1b,>13,>93,>5b,>30,>00,>00,>00
+       byte >bf,>9f,>9c,>9b,>0b,>6b,>e0,>e0
+       byte >ff,>0f,>f3,>fd,>e5,>85,>f8,>00
+       byte >ef,>ef,>e7,>c7,>c7,>e7,>07,>00
+       byte >a1,>a1,>a1,>a1,>a1,>a1,>a1,>a1    ; Colors
+mtl22:
+       byte >03,>03
+       byte >86,>b7,>0f,>ff,>ff,>f0,>ef,>ff
+       byte >47,>fe,>de,>d8,>5a,>bb,>fb,>d3
+       byte >8f,>6f,>f6,>f0,>70,>a0,>b0,>c0
+       byte >a1,>a1,>a1                        ; Colors
+       byte >ff,>ff,>ff,>ff,>ff,>f7,>f7,>f7
+       byte >dd,>dd,>de,>de,>df,>8e,>78,>7e
+       byte >80,>80,>00,>00,>00,>00,>00,>00
+       byte >a1,>a1,>a1                        ; Colors
+       byte >f7,>e7,>e7,>e7,>e7,>cf,>bf,>8d
+       byte >7e,>7c,>80,>be,>7e,>7f,>7f,>bf
+       byte >00,>00,>63,>ce,>de,>3e,>7c,>18
+       byte >a1,>a1,>a1                        ; Colors
+mtl23:
+       byte >03,>03
+       byte >0c,>1e,>bf,>ff,>fd,>33,>0f,>0f
+       byte >06,>7f,>7f,>7f,>3f,>bf,>87,>73
+       byte >1e,>f8,>df,>df,>df,>9f,>9f,>9f
+       byte >a1,>a1,>a1                        ; Colors
+       byte >06,>01,>01,>00,>00,>00,>00,>00
+       byte >fb,>fb,>f0,>ce,>3f,>7f,>7e,>70
+       byte >8f,>8f,>8f,>5f,>5f,>5f,>5b,>fb
+       byte >a1,>a1,>a1                        ; Colors
+       byte >00,>03,>67,>62,>3c,>7e,>7e,>4e
+       byte >07,>3f,>7f,>7e,>00,>7f,>ff,>fe
+       byte >6b,>6b,>7b,>79,>f9,>79,>7d,>85
+       byte >a1,>a1,>a1                        ; Colors
+mtl24:
+       byte >04,>03
+       byte >ff,>ff,>9b,>47,>c1,>ce,>cf,>bf
+       byte >ff,>ff,>ff,>ff,>ff,>ff,>7f,>78
+       byte >ff,>ff,>ff,>ff,>cf,>f1,>fe,>ff
+       byte >fc,>fe,>fe,>fe,>fe,>f8,>c0,>1e
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >df,>de,>be,>bd,>bb,>fb,>b7,>e7
+       byte >07,>bf,>df,>df,>df,>bf,>b9,>7e
+       byte >ff,>ff,>ff,>ff,>ff,>ff,>ff,>1f
+       byte >de,>bc,>78,>e6,>9e,>ff,>ff,>ff
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >ee,>fc,>f9,>f3,>e7,>ef,>7f,>3f
+       byte >7f,>7f,>bf,>83,>bc,>7f,>7f,>7f
+       byte >ef,>f7,>f8,>fb,>7b,>ff,>ff,>ff
+       byte >fe,>fe,>7e,>fc,>fc,>f8,>f8,>f8
+       byte >a1,>a1,>a1,>a1                    ; Colors
+mtl25:
+       byte >04,>06
+       byte >1f,>3f,>3f,>03,>7c,>7f,>3f,>3f
+       byte >ff,>ff,>ff,>ff,>ff,>3f,>ff,>ff
+       byte >fd,>fd,>fb,>fb,>fb,>fd,>fd,>fc
+       byte >fc,>dc,>ee,>ee,>f6,>f4,>f8,>fc
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >1f,>3f,>3f,>3f,>3f,>1f,>1f,>3f
+       byte >ff,>ff,>ff,>ff,>ff,>fc,>ff,>ff
+       byte >fc,>fd,>fd,>fb,>fb,>fb,>3b,>dd
+       byte >f8,>78,>6c,>ac,>b4,>fc,>fc,>fc
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >3f,>3f,>0f,>7f,>03,>7f,>7f,>7f
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >e1,>c6,>9e,>7e,>fe,>fd,>fd,>fd
+       byte >f8,>d8,>68,>70,>b8,>cc,>fe,>fe
+       byte >a1,>0a,>a1,>a1                    ; Colors
+       byte >7f,>3f,>3f,>18,>18,>1f,>1f,>1f
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >fd,>fd,>fd,>fb,>03,>fb,>f7,>f7
+       byte >fe,>fe,>b4,>d8,>ec,>f4,>f8,>fc
+       byte >a1,>0a,>a1,>a1                    ; Colors
+       byte >3f,>3f,>3f,>3f,>1f,>1f,>0f,>0f
+       byte >ff,>f8,>ff,>ff,>8f,>f3,>fc,>ff
+       byte >c7,>03,>fb,>fb,>fd,>fe,>ff,>ff
+       byte >f8,>f8,>78,>b0,>d0,>e8,>28,>10
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >1f,>01,>1f,>1f,>3f,>3f,>3f,>3f
+       byte >ff,>ff,>ff,>ff,>fc,>f3,>8c,>ff
+       byte >fe,>fe,>fe,>fe,>7f,>fe,>fe,>3e
+       byte >d8,>ec,>f6,>ff,>ff,>ff,>fe,>7e
+       byte >a1,>a1,>a1,>a1                    ; Colors
+mtl26:
+       byte >04,>06
+       byte >3f,>3b,>77,>77,>6f,>2f,>1f,>3f
+       byte >bf,>bf,>df,>df,>df,>bf,>bf,>3f
+       byte >ff,>ff,>ff,>ff,>ff,>fc,>fc,>fc
+       byte >f8,>fc,>fc,>c0,>3e,>fe,>fc,>fc
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >1f,>1e,>36,>35,>1d,>3f,>3f,>3f
+       byte >3f,>bf,>bf,>df,>df,>df,>dc,>bb
+       byte >ff,>ff,>ff,>ff,>ff,>3f,>ff,>ff
+       byte >f8,>fc,>fc,>fc,>fc,>f8,>f8,>fc
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >1f,>1b,>16,>0e,>1d,>33,>7f,>7f
+       byte >87,>63,>79,>7e,>7f,>bf,>bf,>bf
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >fc,>fc,>f0,>fe,>c0,>fe,>fe,>fe
+       byte >a1,>a1,>0a,>a1                    ; Colors
+       byte >7f,>7f,>2d,>1b,>37,>2f,>1f,>ef
+       byte >bf,>bf,>bf,>df,>c0,>df,>ef,>ef
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >fe,>fc,>fc,>e0,>18,>f8,>f8,>f8
+       byte >a1,>a1,>0a,>a1                    ; Colors
+       byte >1f,>1f,>1e,>0d,>0b,>17,>14,>08
+       byte >e3,>c0,>df,>df,>bf,>7f,>ff,>ff
+       byte >ff,>1f,>ff,>ff,>f1,>cf,>3f,>ff
+       byte >fc,>fc,>fc,>fc,>f8,>f8,>f0,>f0
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >1b,>37,>6f,>ff,>ff,>ff,>7f,>7e
+       byte >7f,>7f,>7f,>7f,>7e,>7f,>7f,>7c
+       byte >ff,>ff,>ff,>ff,>3f,>cf,>31,>ff
+       byte >f8,>80,>f8,>f8,>fc,>fc,>fc,>fc
+       byte >a1,>a1,>a1,>a1                    ; Colors
+mtl27:
+       byte >04,>03
+       byte >ff,>c3,>18,>d9,>d9,>d9,>d9,>db
+       byte >ff,>87,>31,>fc,>fe,>ff,>fd,>fd
+       byte >ff,>ff,>ff,>e1,>0e,>ff,>ff,>ff
+       byte >ff,>ff,>f0,>87,>0f,>8f,>8f,>cf
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >bb,>bb,>bb,>bf,>bf,>ff,>ff,>ff
+       byte >bd,>bd,>bd,>bd,>3d,>3b,>3b,>37
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >cf,>cf,>cf,>ef,>ef,>6f,>6f,>7f
+       byte >a1,>a1,>0a,>a1                    ; Colors
+       byte >fe,>fe,>fe,>fe,>fc,>fd,>3e,>00
+       byte >37,>3b,>3d,>3d,>7e,>1f,>0f,>03
+       byte >ff,>f7,>f7,>f6,>f6,>f6,>f6,>e0
+       byte >7f,>7f,>7f,>7f,>7f,>7f,>61,>00
+       byte >a1,>a1,>a1,>a1                    ; Colors
 

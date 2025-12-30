@@ -1,131 +1,233 @@
 ****************************************
-* Colorset Definitions                  
+* Colorset Definitions
 ****************************************
-OCOL0  DATA >F1F1,>F1F1,>F1F1,>F1F1    ;
-OCOL1  DATA >F1F1,>F1F1,>F131,>21C1    ;
-OCOL2  DATA >F1F1,>F1F1,>F1F1,>C1F1    ;
-OCOL3  DATA >F1F1,>F1F1,>F131,>21C1    ;
-OCOL4  DATA >F1F1,>F1F1,>F1C1,>C1F1    ;
-OCOL5  DATA >F1F1,>F131,>31C1,>C1C1    ;
-OCOL6  DATA >F1F1,>F1F1,>2121,>C1F1    ;
-OCOL7  DATA >F1F1,>3131,>2121,>C1C1    ;
-OCOL8  DATA >F1F1,>F121,>21C1,>C1F1    ;
-OCOL9  DATA >3131,>3121,>21C1,>C1C1    ;
-OCOL10 DATA >F1F1,>F121,>2121,>C1C1    ;
-OCOL11 DATA >F1F1,>F1F1,>F131,>3131    ;
-OCOL12 DATA >F1F1,>F1F1,>F131,>3131    ;
-OCOL13 DATA >3121,>2121,>21C1,>C1C1    ;
-OCOL14 DATA >F131,>3121,>2121,>C1C1    ;
-OCOL15 DATA >F1F1,>F131,>3131,>3121    ;
-OCOL16 DATA >F1F1,>F131,>3131,>31F1    ;
-OCOL17 DATA >2121,>2121,>21C1,>C1C1    ;
-OCOL18 DATA >3121,>21C1,>C1C1,>C1C1    ;
-OCOL19 DATA >8181,>8191,>8121,>2121    ;
-OCOL20 DATA >8181,>8191,>9181,>6161    ;
-OCOL21 DATA >9181,>8191,>9181,>8161    ;
-OCOL22 DATA >2121,>2121,>21C1,>C1C1    ;
-OCOL23 DATA >F131,>21C1,>C1C1,>C1C1    ;
-OCOL24 DATA >6161,>F1F1,>F1F1,>F1F1    ;
-OCOL25 DATA >4141,>4151,>4121,>2121    ;
-OCOL26 DATA >4141,>4151,>E141,>4141    ;
-OCOL27 DATA >5141,>4151,>5141,>4141    ;
-OCOL28 DATA >4141,>F1F1,>F1F1,>F1F1    ;
-OCOL29 DATA >A1A1,>A1B1,>A121,>2121    ;
-OCOL30 DATA >A1A1,>A1B1,>F1A1,>A1A1    ;
-OCOL31 DATA >B1A1,>A1B1,>B1A1,>A1A1    ;
-OCOL32 DATA >A1A1,>F1F1,>F1F1,>F1F1    ;
-OCOL33 DATA >D1D1,>D1D1,>D121,>2121    ;
-OCOL34 DATA >D1D1,>D1D1,>E8D1,>D1D1    ;
-OCOL35 DATA >D1D1,>D1E1,>D1D1,>D1D1    ;
-OCOL36 DATA >D1D1,>F1F1,>F1F1,>F1F1    ;
-OCOL37 DATA >E1E1,>E1E1,>F121,>2121    ;
-OCOL38 DATA >F1E1,>E1F1,>F1F1,>E1E1    ;
-OCOL39 DATA >F1E1,>E1F1,>F1F1,>F1E1    ;
-OCOL40 DATA >E1E1,>F1F1,>F1F1,>F1F1    ;
+ocol0:
+       data >f1f1,>f1f1,>f1f1,>f1f1    ;
+ocol1:
+       data >f1f1,>f1f1,>f131,>21c1    ;
+ocol2:
+       data >f1f1,>f1f1,>f1f1,>c1f1    ;
+ocol3:
+       data >f1f1,>f1f1,>f131,>21c1    ;
+ocol4:
+       data >f1f1,>f1f1,>f1c1,>c1f1    ;
+ocol5:
+       data >f1f1,>f131,>31c1,>c1c1    ;
+ocol6:
+       data >f1f1,>f1f1,>2121,>c1f1    ;
+ocol7:
+       data >f1f1,>3131,>2121,>c1c1    ;
+ocol8:
+       data >f1f1,>f121,>21c1,>c1f1    ;
+ocol9:
+       data >3131,>3121,>21c1,>c1c1    ;
+ocol10:
+       data >f1f1,>f121,>2121,>c1c1    ;
+ocol11:
+       data >f1f1,>f1f1,>f131,>3131    ;
+ocol12:
+       data >f1f1,>f1f1,>f131,>3131    ;
+ocol13:
+       data >3121,>2121,>21c1,>c1c1    ;
+ocol14:
+       data >f131,>3121,>2121,>c1c1    ;
+ocol15:
+       data >f1f1,>f131,>3131,>3121    ;
+ocol16:
+       data >f1f1,>f131,>3131,>31f1    ;
+ocol17:
+       data >2121,>2121,>21c1,>c1c1    ;
+ocol18:
+       data >3121,>21c1,>c1c1,>c1c1    ;
+ocol19:
+       data >8181,>8191,>8121,>2121    ;
+ocol20:
+       data >8181,>8191,>9181,>6161    ;
+ocol21:
+       data >9181,>8191,>9181,>8161    ;
+ocol22:
+       data >2121,>2121,>21c1,>c1c1    ;
+ocol23:
+       data >f131,>21c1,>c1c1,>c1c1    ;
+ocol24:
+       data >6161,>f1f1,>f1f1,>f1f1    ;
+ocol25:
+       data >4141,>4151,>4121,>2121    ;
+ocol26:
+       data >4141,>4151,>e141,>4141    ;
+ocol27:
+       data >5141,>4151,>5141,>4141    ;
+ocol28:
+       data >4141,>f1f1,>f1f1,>f1f1    ;
+ocol29:
+       data >a1a1,>a1b1,>a121,>2121    ;
+ocol30:
+       data >a1a1,>a1b1,>f1a1,>a1a1    ;
+ocol31:
+       data >b1a1,>a1b1,>b1a1,>a1a1    ;
+ocol32:
+       data >a1a1,>f1f1,>f1f1,>f1f1    ;
+ocol33:
+       data >d1d1,>d1d1,>d121,>2121    ;
+ocol34:
+       data >d1d1,>d1d1,>e8d1,>d1d1    ;
+ocol35:
+       data >d1d1,>d1e1,>d1d1,>d1d1    ;
+ocol36:
+       data >d1d1,>f1f1,>f1f1,>f1f1    ;
+ocol37:
+       data >e1e1,>e1e1,>f121,>2121    ;
+ocol38:
+       data >f1e1,>e1f1,>f1f1,>e1e1    ;
+ocol39:
+       data >f1e1,>e1f1,>f1f1,>f1e1    ;
+ocol40:
+       data >e1e1,>f1f1,>f1f1,>f1f1    ;
 ****************************************
-* Character OPATterns                    
+* Character OPATterns
 ****************************************
-OPAT0  DATA >0000,>0000,>0000,>0000    ;
-OPAT1  DATA >0000,>0000,>0005,>0303    ;
-OPAT2  DATA >0000,>0000,>0000,>C000    ;
-OPAT3  DATA >0000,>0000,>000D,>0303    ;
-OPAT4  DATA >0000,>0000,>0060,>8000    ;
-OPAT5  DATA >0000,>0001,>1905,>0303    ;
-OPAT6  DATA >0000,>0000,>70C0,>8000    ;
-OPAT7  DATA >0000,>0233,>3B1A,>0F03    ;
-OPAT8  DATA >0000,>0038,>70E0,>8000    ;
-OPAT9  DATA >0306,>0773,>3B1F,>0703    ;
-OPAT10 DATA >0000,>0038,>7040,>C0C0    ;
-OPAT11 DATA >0000,>0000,>0000,>0307    ;
-OPAT12 DATA >0000,>0000,>00C0,>C080    ;
-OPAT13 DATA >0606,>E6F7,>7B1B,>0B03    ;
-OPAT14 DATA >000C,>3C78,>7060,>6040    ;
-OPAT15 DATA >0000,>0001,>0303,>050E    ;
-OPAT16 DATA >0000,>00E0,>F0F0,>C000    ;
-OPAT17 DATA >0CCC,>EEF7,>FB7B,>3B1B    ;
-OPAT18 DATA >061E,>3C7C,>7870,>6040    ;
-OPAT19 DATA >0307,>070F,>1F03,>070E    ;
-OPAT20 DATA >7060,>9FFF,>FF3F,>C761    ;
-OPAT21 DATA >1CF8,>E1CF,>918F,>A19A    ;
-OPAT22 DATA >0CEE,>F7FB,>7D3D,>0D01    ;
-OPAT23 DATA >0007,>1FBF,>BEBC,>B0A0    ;
-OPAT24 DATA >C478,>0000,>0000,>0000    ;
-OPAT25 DATA >0307,>070F,>1F03,>070E    ;
-OPAT26 DATA >7060,>9FFF,>FF3F,>C761    ;
-OPAT27 DATA >1CF8,>E1CF,>918F,>A19A    ;
-OPAT28 DATA >C478,>0000,>0000,>0000    ;
-OPAT29 DATA >0307,>070F,>1F03,>070E    ;
-OPAT30 DATA >7060,>9FFF,>FF3F,>C761    ;
-OPAT31 DATA >1CF8,>E1CF,>918F,>A19A    ;
-OPAT32 DATA >C478,>0000,>0000,>0000    ;
-OPAT33 DATA >0107,>070F,>1F03,>070E    ;
-OPAT34 DATA >7060,>9FFF,>FF3F,>C761    ;
-OPAT35 DATA >1CF8,>E1CF,>918F,>A19A    ;
-OPAT36 DATA >C478,>0000,>0000,>0000    ;
-OPAT37 DATA >0307,>070F,>1F03,>070E    ;
-OPAT38 DATA >7060,>9FFF,>FF3F,>C761    ;
-OPAT39 DATA >1CF8,>E1CF,>918F,>A19A    ;
-OPAT40 DATA >C478,>0000,>0000,>0000    ;
+opat0:
+       data >0000,>0000,>0000,>0000    ;
+opat1:
+       data >0000,>0000,>0005,>0303    ;
+opat2:
+       data >0000,>0000,>0000,>c000    ;
+opat3:
+       data >0000,>0000,>000d,>0303    ;
+opat4:
+       data >0000,>0000,>0060,>8000    ;
+opat5:
+       data >0000,>0001,>1905,>0303    ;
+opat6:
+       data >0000,>0000,>70c0,>8000    ;
+opat7:
+       data >0000,>0233,>3b1a,>0f03    ;
+opat8:
+       data >0000,>0038,>70e0,>8000    ;
+opat9:
+       data >0306,>0773,>3b1f,>0703    ;
+opat10:
+       data >0000,>0038,>7040,>c0c0    ;
+opat11:
+       data >0000,>0000,>0000,>0307    ;
+opat12:
+       data >0000,>0000,>00c0,>c080    ;
+opat13:
+       data >0606,>e6f7,>7b1b,>0b03    ;
+opat14:
+       data >000c,>3c78,>7060,>6040    ;
+opat15:
+       data >0000,>0001,>0303,>050e    ;
+opat16:
+       data >0000,>00e0,>f0f0,>c000    ;
+opat17:
+       data >0ccc,>eef7,>fb7b,>3b1b    ;
+opat18:
+       data >061e,>3c7c,>7870,>6040    ;
+opat19:
+       data >0307,>070f,>1f03,>070e    ;
+opat20:
+       data >7060,>9fff,>ff3f,>c761    ;
+opat21:
+       data >1cf8,>e1cf,>918f,>a19a    ;
+opat22:
+       data >0cee,>f7fb,>7d3d,>0d01    ;
+opat23:
+       data >0007,>1fbf,>bebc,>b0a0    ;
+opat24:
+       data >c478,>0000,>0000,>0000    ;
+opat25:
+       data >0307,>070f,>1f03,>070e    ;
+opat26:
+       data >7060,>9fff,>ff3f,>c761    ;
+opat27:
+       data >1cf8,>e1cf,>918f,>a19a    ;
+opat28:
+       data >c478,>0000,>0000,>0000    ;
+opat29:
+       data >0307,>070f,>1f03,>070e    ;
+opat30:
+       data >7060,>9fff,>ff3f,>c761    ;
+opat31:
+       data >1cf8,>e1cf,>918f,>a19a    ;
+opat32:
+       data >c478,>0000,>0000,>0000    ;
+opat33:
+       data >0107,>070f,>1f03,>070e    ;
+opat34:
+       data >7060,>9fff,>ff3f,>c761    ;
+opat35:
+       data >1cf8,>e1cf,>918f,>a19a    ;
+opat36:
+       data >c478,>0000,>0000,>0000    ;
+opat37:
+       data >0307,>070f,>1f03,>070e    ;
+opat38:
+       data >7060,>9fff,>ff3f,>c761    ;
+opat39:
+       data >1cf8,>e1cf,>918f,>a19a    ;
+opat40:
+       data >c478,>0000,>0000,>0000    ;
 ****************************************
-* Map Data                              
+* Map Data
 ****************************************
-ORCFR0 DATA >FFFF,>FFFF                ;
-       DATA >0102,>FFFF                ;
-ORCFR1 DATA >FFFF,>FFFF                ;
-       DATA >0304,>FFFF                ;
-ORCFR2 DATA >FFFF,>FFFF                ;
-       DATA >0506,>FFFF                ;
-ORCFR3 DATA >FFFF,>FFFF                ;
-       DATA >0708,>FFFF                ;
-ORCFR4 DATA >FFFF,>FFFF                ;
-       DATA >090A,>FFFF                ;
-ORCFR5 DATA >0B0C,>FFFF                ;
-       DATA >0D0E,>FFFF                ;
-ORCFR6 DATA >0F10,>FFFF                ;
-       DATA >1112,>FFFF                ;
-ORCFR7 DATA >2526,>27FF                ; Full orchid
-       DATA >1617,>28FF                ;	   
-ORCFR8 DATA >0F10,>00FF                ;
-       DATA >1112,>00FF                ;
-ORCFR9 DATA >0B0C,>FFFF                ;
-       DATA >0D0E,>FFFF                ;
-ORCFRA DATA >0000,>FFFF                ;
-       DATA >090A,>FFFF                ;
-ORCFRB DATA >FFFF,>FFFF                ;
-       DATA >0708,>FFFF                ;
-ORCFRC DATA >FFFF,>FFFF                ;
-       DATA >0506,>FFFF                ;
-ORCFRD DATA >FFFF,>FFFF                ;
-       DATA >0304,>FFFF                ;
-ORCFRE DATA >FFFF,>FFFF                ;
-       DATA >0102,>FFFF                ;
-ORCWHI DATA >2526,>27FF                ;
-       DATA >1617,>28FF                ;
-ORCRED DATA >1314,>15FF                ;
-       DATA >1617,>18FF                ;
-ORCBLU DATA >191A,>1BFF                ;
-       DATA >1617,>1CFF                ;
-ORCYEL DATA >1D1E,>1FFF                ;
-       DATA >1617,>20FF                ;
-ORCPUR DATA >2122,>23FF                ;
-       DATA >1617,>24FF                ;
+orcfr0:
+       data >ffff,>ffff                ;
+       data >0102,>ffff                ;
+orcfr1:
+       data >ffff,>ffff                ;
+       data >0304,>ffff                ;
+orcfr2:
+       data >ffff,>ffff                ;
+       data >0506,>ffff                ;
+orcfr3:
+       data >ffff,>ffff                ;
+       data >0708,>ffff                ;
+orcfr4:
+       data >ffff,>ffff                ;
+       data >090a,>ffff                ;
+orcfr5:
+       data >0b0c,>ffff                ;
+       data >0d0e,>ffff                ;
+orcfr6:
+       data >0f10,>ffff                ;
+       data >1112,>ffff                ;
+orcfr7:
+       data >2526,>27ff                        ; Full orchid
+       data >1617,>28ff                ;
+orcfr8:
+       data >0f10,>00ff                ;
+       data >1112,>00ff                ;
+orcfr9:
+       data >0b0c,>ffff                ;
+       data >0d0e,>ffff                ;
+orcfra:
+       data >0000,>ffff                ;
+       data >090a,>ffff                ;
+orcfrb:
+       data >ffff,>ffff                ;
+       data >0708,>ffff                ;
+orcfrc:
+       data >ffff,>ffff                ;
+       data >0506,>ffff                ;
+orcfrd:
+       data >ffff,>ffff                ;
+       data >0304,>ffff                ;
+orcfre:
+       data >ffff,>ffff                ;
+       data >0102,>ffff                ;
+orcwhi:
+       data >2526,>27ff                ;
+       data >1617,>28ff                ;
+orcred:
+       data >1314,>15ff                ;
+       data >1617,>18ff                ;
+orcblu:
+       data >191a,>1bff                ;
+       data >1617,>1cff                ;
+orcyel:
+       data >1d1e,>1fff                ;
+       data >1617,>20ff                ;
+orcpur:
+       data >2122,>23ff                ;
+       data >1617,>24ff                ;
