@@ -1,0 +1,1463 @@
+***************************************************************
+*
+* Program stub
+*
+       bank 3,>6040
+       seto @bank7
+
+***************************************************************
+* 
+* Meta tiles
+*
+       bank 3,>6100
+mtl1e:
+       byte >07,>07
+       byte >00,>00,>3f,>ff,>ff,>ff,>ff,>ff
+       byte >00,>00,>80,>e1,>ff,>7f,>e7,>e7
+       byte >00,>00,>3f,>ff,>ff,>e3,>e7,>ff
+       byte >3f,>e1,>ce,>b8,>b0,>d1,>ff,>ff
+       byte >80,>e3,>f7,>ff,>ff,>ff,>ff,>ff
+       byte >3f,>ff,>ff,>f7,>73,>7f,>3f,>3f
+       byte >00,>80,>80,>c0,>c0,>e0,>e0,>f0
+       byte >a1,>a1,>a1,>a1,>a1,>ea,>e1        ; Colors
+       byte >ff,>ff,>c0,>07,>07,>87,>87,>c7
+       byte >ff,>ff,>7f,>9f,>e0,>ff,>7f,>ff
+       byte >bf,>ff,>ff,>00,>ff,>ff,>ff,>fe
+       byte >ff,>30,>87,>07,>0f,>1f,>1f,>0f
+       byte >ff,>ff,>8c,>e3,>ff,>ff,>ff,>ff
+       byte >03,>3c,>3f,>1f,>0f,>73,>fd,>fe
+       byte >f0,>f8,>38,>cc,>f0,>98,>98,>f0
+       byte >a1,>a1,>a1,>a1,>a1,>ea,>e1        ; Colors
+       byte >c3,>83,>83,>83,>c7,>e7,>e7,>e3
+       byte >ff,>fc,>fc,>ff,>ff,>df,>ff,>ff
+       byte >ee,>ee,>df,>df,>bf,>be,>bf,>3f
+       byte >1f,>1f,>3f,>3f,>7f,>7f,>3f,>3f
+       byte >01,>03,>01,>1c,>3f,>7f,>ff,>ff
+       byte >ff,>df,>f6,>f6,>7c,>b8,>d8,>c0
+       byte >40,>00,>00,>00,>00,>00,>00,>00
+       byte >a1,>a1,>a1,>a1,>ea,>e1,>e1        ; Colors
+       byte >e3,>e3,>e3,>e3,>e3,>eb,>eb,>cd
+       byte >ff,>ff,>fd,>df,>fb,>ff,>df,>df
+       byte >7e,>7e,>7e,>7f,>3f,>1f,>9f,>cf
+       byte >00,>00,>01,>03,>07,>0f,>1f,>1f
+       byte >ff,>7b,>9f,>e7,>f9,>fd,>fe,>fe
+       byte >c0,>c0,>c0,>c0,>80,>00,>00,>00
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >a1,>a1,>a1,>ea,>e1,>e1,>01        ; Colors
+       byte >ed,>6d,>ed,>dd,>dd,>dd,>fd,>fd
+       byte >df,>df,>eb,>eb,>f3,>f7,>f7,>f7
+       byte >cf,>ef,>ec,>ec,>ef,>df,>df,>df
+       byte >1f,>0f,>07,>19,>3e,>3f,>3f,>7f
+       byte >fe,>ec,>0c,>e4,>78,>98,>e0,>f0
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >a1,>a1,>a1,>ea,>e1,>01,>01        ; Colors
+       byte >ff,>bf,>ff,>f3,>f3,>bf,>3f,>3f
+       byte >e3,>e3,>e3,>e7,>47,>c7,>c3,>c3
+       byte >ff,>ff,>ff,>ff,>ff,>7f,>ff,>ff
+       byte >7f,>7f,>7f,>3f,>1f,>00,>1f,>3f
+       byte >f8,>d8,>b8,>c8,>f8,>30,>c0,>f8
+       byte >00,>00,>01,>01,>03,>07,>06,>0f
+       byte >78,>fe,>ff,>cf,>ce,>fe,>dc,>fc
+       byte >a1,>a1,>a1,>ea,>e1,>e1,>e1        ; Colors
+       byte >3f,>3d,>3f,>3f,>1f,>47,>81,>00
+       byte >e3,>e3,>e1,>f1,>e4,>f8,>e0,>00
+       byte >ff,>ef,>ff,>ff,>ff,>7f,>03,>00
+       byte >3f,>3f,>3f,>3f,>1f,>1f,>0f,>03
+       byte >fe,>ff,>9f,>9d,>ff,>ff,>ff,>ff
+       byte >0f,>1f,>9c,>9e,>94,>9f,>8f,>00
+       byte >f8,>e0,>cf,>d9,>bb,>3e,>1c,>0c
+       byte >a1,>a1,>a1,>ea,>e1,>e1,>e1        ; Colors
+mtl1f:
+       byte >07,>07
+       byte >00,>01,>03,>07,>07,>0e,>0f,>1b
+       byte >3c,>fe,>fe,>fe,>fe,>fe,>fe,>fc
+       byte >00,>f8,>de,>ff,>ff,>e7,>67,>ff
+       byte >00,>00,>3f,>ff,>ef,>fe,>ff,>ff
+       byte >01,>07,>9f,>ff,>ff,>fd,>e6,>e6
+       byte >fc,>ff,>df,>ff,>f3,>f3,>ff,>7f
+       byte >00,>80,>98,>9f,>df,>df,>ff,>fb
+       byte >e1,>e1,>a1,>a1,>a1,>a1,>a1        ; Colors
+       byte >1e,>39,>27,>1f,>7f,>7b,>3f,>07
+       byte >3c,>cb,>f3,>f7,>e0,>ce,>3e,>ff
+       byte >ff,>3f,>8f,>e3,>f8,>ff,>ff,>ff
+       byte >f3,>bf,>ff,>00,>5f,>df,>df,>df
+       byte >ff,>ff,>fe,>78,>02,>fe,>fc,>fc
+       byte >3f,>00,>9e,>8f,>8f,>9f,>4f,>47
+       byte >ff,>ff,>3f,>80,>ff,>ff,>ff,>3f
+       byte >e1,>ea,>a1,>a1,>a1,>a1,>a1        ; Colors
+       byte >0a,>08,>00,>00,>00,>00,>00,>00
+       byte >e7,>e7,>de,>fd,>73,>2d,>0f,>0f
+       byte >80,>38,>fc,>fc,>fe,>fe,>fe,>fe
+       byte >ef,>ef,>ef,>f7,>f7,>fb,>fb,>ff
+       byte >fc,>7e,>76,>77,>af,>ae,>af,>af
+       byte >4f,>5f,>4f,>5f,>0f,>0f,>47,>0f
+       byte >3f,>ff,>ff,>ff,>7f,>7f,>7f,>7f
+       byte >e1,>e1,>ea,>a1,>a1,>a1,>a1        ; Colors
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >07,>07,>03,>01,>00,>00,>00,>00
+       byte >fc,>f3,>cf,>bf,>77,>ff,>9f,>9f
+       byte >00,>f0,>f8,>f8,>f0,>f0,>f8,>f8
+       byte >de,>df,>df,>df,>df,>bf,>bf,>bf
+       byte >5f,>1f,>89,>89,>8f,>8f,>87,>c7
+       byte >df,>df,>df,>df,>ef,>ef,>f7,>f7
+       byte >01,>e1,>e1,>ea,>a1,>a1,>a1        ; Colors
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >ff,>ff,>ff,>60,>1f,>33,>33,>7f
+       byte >f0,>e0,>00,>f8,>fc,>fe,>fe,>fe
+       byte >bf,>7b,>7b,>fd,>fc,>fc,>fc,>fe
+       byte >c7,>cf,>ef,>ef,>ef,>6f,>6f,>7f
+       byte >f7,>b7,>f7,>ff,>f9,>f9,>bf,>bf
+       byte >01,>01,>e1,>ea,>a1,>a1,>a1        ; Colors
+       byte >00,>00,>00,>00,>00,>00,>00,>0e
+       byte >00,>00,>00,>00,>00,>00,>00,>01
+       byte >7f,>7d,>5f,>7f,>3f,>00,>ff,>ff
+       byte >fe,>fc,>fc,>f8,>f8,>00,>80,>e0
+       byte >e6,>e7,>ff,>fe,>9e,>9e,>ff,>ff
+       byte >7f,>7f,>7f,>3f,>3f,>3f,>3f,>3f
+       byte >df,>df,>cf,>cf,>cf,>ef,>e7,>e7
+       byte >e1,>e1,>e1,>ea,>a1,>a1,>a1        ; Colors
+       byte >0e,>00,>0f,>1f,>3f,>3f,>3f,>0f
+       byte >03,>03,>83,>87,>c7,>c6,>c3,>01
+       byte >bf,>fb,>ff,>e7,>e7,>ff,>ff,>ff
+       byte >f0,>f8,>f8,>f8,>f8,>f0,>e0,>80
+       byte >fe,>fe,>f6,>fe,>fe,>ff,>fe,>80
+       byte >1f,>1f,>2f,>4f,>9f,>01,>00,>00
+       byte >e3,>e3,>f3,>f3,>f3,>fd,>63,>00
+       byte >e1,>e1,>e1,>ea,>a1,>a1,>a1        ; Colors
+mtl20:
+       byte >04,>03
+       byte >3f,>7f,>7f,>7f,>7f,>1f,>03,>78
+       byte >ff,>ff,>ff,>ff,>f3,>8f,>7f,>ff
+       byte >ff,>ff,>ff,>ff,>ff,>ff,>fe,>1e
+       byte >ff,>ff,>d9,>e2,>83,>73,>f3,>f3
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >7b,>3d,>1e,>67,>79,>ff,>ff,>ff
+       byte >ff,>ff,>ff,>ff,>ff,>ff,>ff,>f8
+       byte >e0,>fd,>fb,>fb,>fb,>fd,>9d,>7e
+       byte >fb,>7b,>7d,>bd,>dd,>df,>ed,>f7
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >7f,>7f,>7e,>3f,>3f,>1f,>1f,>1f
+       byte >f7,>ef,>1f,>df,>de,>ff,>ff,>ff
+       byte >fe,>fe,>fd,>c1,>3d,>fe,>fe,>fe
+       byte >77,>3f,>9f,>cf,>e7,>f7,>fe,>fc
+       byte >a1,>a1,>a1,>a1                    ; Colors
+mtl21:
+       byte >08,>03
+       byte >ff,>0f,>07,>f0,>f7,>f7,>f7,>f7
+       byte >ff,>ff,>ff,>00,>fd,>ff,>fe,>fe
+       byte >ff,>ff,>07,>36,>f1,>f7,>f7,>f7
+       byte >ff,>ff,>f0,>07,>e7,>e7,>e7,>ef
+       byte >ff,>c0,>3c,>ff,>ff,>ff,>7f,>7f
+       byte >ff,>ff,>1f,>87,>f8,>fb,>f3,>f7
+       byte >ff,>fc,>e0,>cf,>1f,>df,>df,>9f
+       byte >ff,>03,>f8,>ff,>ff,>ff,>ff,>ff
+       byte >a1,>a1,>a1,>a1,>a1,>a1,>a1,>a1    ; Colors
+       byte >f7,>7f,>f7,>f7,>ff,>ff,>ff,>cf
+       byte >fe,>fe,>fe,>f4,>f5,>f5,>e5,>e9
+       byte >f7,>f7,>f7,>f7,>f7,>f7,>ff,>ff
+       byte >ef,>ef,>ef,>af,>be,>be,>be,>be
+       byte >7f,>3d,>3d,>3b,>1b,>1b,>1b,>1b
+       byte >f7,>f7,>f7,>f7,>bf,>bf,>bf,>bf
+       byte >9f,>9f,>bf,>bf,>bf,>bf,>bf,>ff
+       byte >ff,>f7,>f7,>f7,>f7,>f7,>ef,>ef
+       byte >a1,>a1,>a1,>a1,>a1,>a1,>a1,>a1    ; Colors
+       byte >cf,>c7,>97,>97,>9f,>e0,>8d,>0d
+       byte >e9,>eb,>cb,>cf,>81,>79,>fc,>fc
+       byte >ff,>ff,>ff,>ff,>ff,>ff,>3f,>00
+       byte >be,>9c,>9c,>9c,>9c,>9c,>9a,>58
+       byte >1b,>13,>93,>5b,>30,>00,>00,>00
+       byte >bf,>9f,>9c,>9b,>0b,>6b,>e0,>e0
+       byte >ff,>0f,>f3,>fd,>e5,>85,>f8,>00
+       byte >ef,>ef,>e7,>c7,>c7,>e7,>07,>00
+       byte >a1,>a1,>a1,>a1,>a1,>a1,>a1,>a1    ; Colors
+mtl22:
+       byte >03,>03
+       byte >86,>b7,>0f,>ff,>ff,>f0,>ef,>ff
+       byte >47,>fe,>de,>d8,>5a,>bb,>fb,>d3
+       byte >8f,>6f,>f6,>f0,>70,>a0,>b0,>c0
+       byte >a1,>a1,>a1                        ; Colors
+       byte >ff,>ff,>ff,>ff,>ff,>f7,>f7,>f7
+       byte >dd,>dd,>de,>de,>df,>8e,>78,>7e
+       byte >80,>80,>00,>00,>00,>00,>00,>00
+       byte >a1,>a1,>a1                        ; Colors
+       byte >f7,>e7,>e7,>e7,>e7,>cf,>bf,>8d
+       byte >7e,>7c,>80,>be,>7e,>7f,>7f,>bf
+       byte >00,>00,>63,>ce,>de,>3e,>7c,>18
+       byte >a1,>a1,>a1                        ; Colors
+mtl23:
+       byte >03,>03
+       byte >0c,>1e,>bf,>ff,>fd,>33,>0f,>0f
+       byte >06,>7f,>7f,>7f,>3f,>bf,>87,>73
+       byte >1e,>f8,>df,>df,>df,>9f,>9f,>9f
+       byte >a1,>a1,>a1                        ; Colors
+       byte >06,>01,>01,>00,>00,>00,>00,>00
+       byte >fb,>fb,>f0,>ce,>3f,>7f,>7e,>70
+       byte >8f,>8f,>8f,>5f,>5f,>5f,>5b,>fb
+       byte >a1,>a1,>a1                        ; Colors
+       byte >00,>03,>67,>62,>3c,>7e,>7e,>4e
+       byte >07,>3f,>7f,>7e,>00,>7f,>ff,>fe
+       byte >6b,>6b,>7b,>79,>f9,>79,>7d,>85
+       byte >a1,>a1,>a1                        ; Colors
+mtl24:
+       byte >04,>03
+       byte >ff,>ff,>9b,>47,>c1,>ce,>cf,>bf
+       byte >ff,>ff,>ff,>ff,>ff,>ff,>7f,>78
+       byte >ff,>ff,>ff,>ff,>cf,>f1,>fe,>ff
+       byte >fc,>fe,>fe,>fe,>fe,>f8,>c0,>1e
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >df,>de,>be,>bd,>bb,>fb,>b7,>e7
+       byte >07,>bf,>df,>df,>df,>bf,>b9,>7e
+       byte >ff,>ff,>ff,>ff,>ff,>ff,>ff,>1f
+       byte >de,>bc,>78,>e6,>9e,>ff,>ff,>ff
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >ee,>fc,>f9,>f3,>e7,>ef,>7f,>3f
+       byte >7f,>7f,>bf,>83,>bc,>7f,>7f,>7f
+       byte >ef,>f7,>f8,>fb,>7b,>ff,>ff,>ff
+       byte >fe,>fe,>7e,>fc,>fc,>f8,>f8,>f8
+       byte >a1,>a1,>a1,>a1                    ; Colors
+mtl25:
+       byte >04,>06
+       byte >1f,>3f,>3f,>03,>7c,>7f,>3f,>3f
+       byte >ff,>ff,>ff,>ff,>ff,>3f,>ff,>ff
+       byte >fd,>fd,>fb,>fb,>fb,>fd,>fd,>fc
+       byte >fc,>dc,>ee,>ee,>f6,>f4,>f8,>fc
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >1f,>3f,>3f,>3f,>3f,>1f,>1f,>3f
+       byte >ff,>ff,>ff,>ff,>ff,>fc,>ff,>ff
+       byte >fc,>fd,>fd,>fb,>fb,>fb,>3b,>dd
+       byte >f8,>78,>6c,>ac,>b4,>fc,>fc,>fc
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >3f,>3f,>0f,>7f,>03,>7f,>7f,>7f
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >e1,>c6,>9e,>7e,>fe,>fd,>fd,>fd
+       byte >f8,>d8,>68,>70,>b8,>cc,>fe,>fe
+       byte >a1,>0a,>a1,>a1                    ; Colors
+       byte >7f,>3f,>3f,>18,>18,>1f,>1f,>1f
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >fd,>fd,>fd,>fb,>03,>fb,>f7,>f7
+       byte >fe,>fe,>b4,>d8,>ec,>f4,>f8,>fc
+       byte >a1,>0a,>a1,>a1                    ; Colors
+       byte >3f,>3f,>3f,>3f,>1f,>1f,>0f,>0f
+       byte >ff,>f8,>ff,>ff,>8f,>f3,>fc,>ff
+       byte >c7,>03,>fb,>fb,>fd,>fe,>ff,>ff
+       byte >f8,>f8,>78,>b0,>d0,>e8,>28,>10
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >1f,>01,>1f,>1f,>3f,>3f,>3f,>3f
+       byte >ff,>ff,>ff,>ff,>fc,>f3,>8c,>ff
+       byte >fe,>fe,>fe,>fe,>7f,>fe,>fe,>3e
+       byte >d8,>ec,>f6,>ff,>ff,>ff,>fe,>7e
+       byte >a1,>a1,>a1,>a1                    ; Colors
+mtl26:
+       byte >04,>06
+       byte >3f,>3b,>77,>77,>6f,>2f,>1f,>3f
+       byte >bf,>bf,>df,>df,>df,>bf,>bf,>3f
+       byte >ff,>ff,>ff,>ff,>ff,>fc,>fc,>fc
+       byte >f8,>fc,>fc,>c0,>3e,>fe,>fc,>fc
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >1f,>1e,>36,>35,>1d,>3f,>3f,>3f
+       byte >3f,>bf,>bf,>df,>df,>df,>dc,>bb
+       byte >ff,>ff,>ff,>ff,>ff,>3f,>ff,>ff
+       byte >f8,>fc,>fc,>fc,>fc,>f8,>f8,>fc
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >1f,>1b,>16,>0e,>1d,>33,>7f,>7f
+       byte >87,>63,>79,>7e,>7f,>bf,>bf,>bf
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >fc,>fc,>f0,>fe,>c0,>fe,>fe,>fe
+       byte >a1,>a1,>0a,>a1                    ; Colors
+       byte >7f,>7f,>2d,>1b,>37,>2f,>1f,>ef
+       byte >bf,>bf,>bf,>df,>c0,>df,>ef,>ef
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >fe,>fc,>fc,>e0,>18,>f8,>f8,>f8
+       byte >a1,>a1,>0a,>a1                    ; Colors
+       byte >1f,>1f,>1e,>0d,>0b,>17,>14,>08
+       byte >e3,>c0,>df,>df,>bf,>7f,>ff,>ff
+       byte >ff,>1f,>ff,>ff,>f1,>cf,>3f,>ff
+       byte >fc,>fc,>fc,>fc,>f8,>f8,>f0,>f0
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >1b,>37,>6f,>ff,>ff,>ff,>7f,>7e
+       byte >7f,>7f,>7f,>7f,>7e,>7f,>7f,>7c
+       byte >ff,>ff,>ff,>ff,>3f,>cf,>31,>ff
+       byte >f8,>80,>f8,>f8,>fc,>fc,>fc,>fc
+       byte >a1,>a1,>a1,>a1                    ; Colors
+mtl27:
+       byte >04,>03
+       byte >ff,>c3,>18,>d9,>d9,>d9,>d9,>db
+       byte >ff,>87,>31,>fc,>fe,>ff,>fd,>fd
+       byte >ff,>ff,>ff,>e1,>0e,>ff,>ff,>ff
+       byte >ff,>ff,>f0,>87,>0f,>8f,>8f,>cf
+       byte >a1,>a1,>a1,>a1                    ; Colors
+       byte >bb,>bb,>bb,>bf,>bf,>ff,>ff,>ff
+       byte >bd,>bd,>bd,>bd,>3d,>3b,>3b,>37
+       byte >00,>00,>00,>00,>00,>00,>00,>00
+       byte >cf,>cf,>cf,>ef,>ef,>6f,>6f,>7f
+       byte >a1,>a1,>0a,>a1                    ; Colors
+       byte >fe,>fe,>fe,>fe,>fc,>fd,>3e,>00
+       byte >37,>3b,>3d,>3d,>7e,>1f,>0f,>03
+       byte >ff,>f7,>f7,>f6,>f6,>f6,>f6,>e0
+       byte >7f,>7f,>7f,>7f,>7f,>7f,>61,>00
+       byte >a1,>a1,>a1,>a1                    ; Colors
+
+***************************************************************
+* 
+* Screens: 3902 bytes
+* 
+* A screen starts with one word specifying the
+* number of metatiles n that the screen consists of.
+* This is followed by a list of n references to
+* the metatiles, each consisting of three words.
+* First word is the offset in the VDP pattern table
+* where the metatile should be displayed.
+* Second word is the ROM bank select address
+* of the metatile definition.
+* Third word is the address of the metatile
+* definition.
+* After the list of metatile references there
+* are two byte specifying the y and x position
+* of the orchid on the screen if any. If no
+* orchid both coordinates are 0.
+* Next is a word pointing to the sprite layout
+* definition for the screen.
+
+scr00:
+       data >0014
+       data >0500,bank2,mtl00
+       data >0238,bank2,mtl01
+       data >02d0,bank2,mtl01
+       data >0268,bank2,mtl02
+       data >02b8,bank2,mtl02
+       data >0200,bank2,mtl03
+       data >0280,bank2,mtl03
+       data >0850,bank2,mtl07
+       data >08f0,bank2,mtl07
+       data >0860,bank2,mtl08
+       data >08c8,bank2,mtl08
+       data >0888,bank2,mtl09
+       data >1140,bank2,mtl0a
+       data >11a8,bank2,mtl0a
+       data >1170,bank2,mtl0b
+       data >11d8,bank2,mtl0b
+       data >1180,bank2,mtl0c
+       data >11e8,bank2,mtl0d
+       data >0880,bank2,mtl19
+       data >08e8,bank2,mtl19
+       byte 48,56                              ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr01:
+       data >0016
+       data >0238,bank2,mtl01
+       data >02d0,bank2,mtl01
+       data >0268,bank2,mtl02
+       data >02b8,bank2,mtl02
+       data >0200,bank2,mtl03
+       data >0280,bank2,mtl03
+       data >0868,bank2,mtl07
+       data >0878,bank2,mtl07
+       data >08f0,bank2,mtl07
+       data >0800,bank2,mtl08
+       data >0888,bank2,mtl08
+       data >0828,bank2,mtl09
+       data >08b0,bank2,mtl09
+       data >1100,bank2,mtl0a
+       data >1130,bank2,mtl0b
+       data >1170,bank2,mtl0d
+       data >11e8,bank2,mtl0d
+       data >1140,bank2,mtl14
+       data >1188,bank2,mtl14
+       data >11b8,bank2,mtl14
+       data >0820,bank2,mtl19
+       data >08a8,bank2,mtl19
+       byte >00,>00                            ; Orchid y,x
+       data sprlc                              ; Sprite layout
+
+scr02:
+       data >0014
+       data >0218,bank2,mtl01
+       data >02d0,bank2,mtl01
+       data >0200,bank2,mtl02
+       data >0248,bank2,mtl02
+       data >0260,bank2,mtl03
+       data >0298,bank2,mtl03
+       data >0800,bank2,mtl07
+       data >08a0,bank2,mtl07
+       data >08f0,bank2,mtl07
+       data >0810,bank2,mtl08
+       data >0878,bank2,mtl08
+       data >0838,bank2,mtl09
+       data >08b0,bank2,mtl09
+       data >1130,bank2,mtl0a
+       data >1160,bank2,mtl0b
+       data >0d90,bank2,mtl12
+       data >1100,bank2,mtl14
+       data >11d0,bank2,mtl14
+       data >0830,bank2,mtl19
+       data >0898,bank2,mtl19
+       byte 112,32                             ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr03:
+       data >000f
+       data >0200,bank2,mtl01
+       data >0298,bank2,mtl01
+       data >0230,bank2,mtl02
+       data >0280,bank2,mtl02
+       data >0248,bank2,mtl03
+       data >02c8,bank2,mtl03
+       data >0840,bank2,mtl07
+       data >0850,bank2,mtl07
+       data >08a0,bank2,mtl08
+       data >0800,bank2,mtl09
+       data >08c0,bank2,mtl09
+       data >0d30,bank2,mtl12
+       data >0d90,bank2,mtl12
+       data >1100,bank2,mtl14
+       data >11d0,bank2,mtl14
+       byte 48,72                              ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr04:
+       data >0013
+       data >0200,bank2,mtl01
+       data >0230,bank2,mtl01
+       data >0260,bank2,mtl02
+       data >02b0,bank2,mtl02
+       data >0278,bank2,mtl03
+       data >02c8,bank2,mtl03
+       data >0898,bank2,mtl08
+       data >0800,bank2,mtl09
+       data >0840,bank2,mtl09
+       data >08c0,bank2,mtl09
+       data >1190,bank2,mtl0a
+       data >11c0,bank2,mtl0b
+       data >1100,bank2,mtl0c
+       data >1168,bank2,mtl0c
+       data >05b0,bank2,mtl0e
+       data >0598,bank2,mtl10
+       data >0d28,bank2,mtl12
+       data >11d0,bank2,mtl14
+       data >08b8,bank2,mtl19
+       byte 112,128                            ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr05:
+       data >0013
+       data >05c8,bank2,mtl00
+       data >0200,bank2,mtl01
+       data >0230,bank2,mtl01
+       data >0298,bank2,mtl02
+       data >0260,bank2,mtl03
+       data >02c8,bank2,mtl03
+       data >0800,bank2,mtl07
+       data >0890,bank2,mtl07
+       data >0868,bank2,mtl08
+       data >08a0,bank2,mtl08
+       data >0810,bank2,mtl09
+       data >1188,bank2,mtl0a
+       data >11b8,bank2,mtl0b
+       data >1100,bank2,mtl0c
+       data >1140,bank2,mtl0c
+       data >1128,bank2,mtl0d
+       data >02b0,bank2,mtl10
+       data >0888,bank2,mtl19
+       data >08c0,bank2,mtl19
+       byte 104,80                             ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr06:
+       data >0014
+       data >0500,bank2,mtl00
+       data >0200,bank2,mtl03
+       data >0838,bank2,mtl07
+       data >0848,bank2,mtl07
+       data >08b0,bank2,mtl08
+       data >08d8,bank2,mtl08
+       data >0870,bank2,mtl09
+       data >11c0,bank2,mtl0a
+       data >11f0,bank2,mtl0b
+       data >1138,bank2,mtl0c
+       data >0238,bank2,mtl0e
+       data >02b0,bank2,mtl0e
+       data >0268,bank2,mtl0f
+       data >0278,bank2,mtl10
+       data >0290,bank2,mtl11
+       data >02e0,bank2,mtl11
+       data >0538,bank2,mtl11
+       data >0d80,bank2,mtl12
+       data >08d0,bank2,mtl19
+       data >08f8,bank2,mtl19
+       byte 64,88                              ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr07:
+       data >0019
+       data >0828,bank2,mtl07
+       data >0860,bank2,mtl07
+       data >08c8,bank2,mtl07
+       data >0800,bank2,mtl08
+       data >0838,bank2,mtl08
+       data >08d8,bank2,mtl08
+       data >0888,bank2,mtl09
+       data >1100,bank2,mtl0a
+       data >1130,bank2,mtl0b
+       data >0218,bank2,mtl0e
+       data >0588,bank2,mtl0e
+       data >0248,bank2,mtl0f
+       data >05d0,bank2,mtl0f
+       data >0200,bank2,mtl10
+       data >05b8,bank2,mtl10
+       data >0258,bank2,mtl11
+       data >02c0,bank2,mtl11
+       data >02e0,bank2,mtl11
+       data >0d90,bank2,mtl12
+       data >1140,bank2,mtl14
+       data >11d0,bank2,mtl14
+       data >0278,bank2,mtl18
+       data >0820,bank2,mtl19
+       data >0858,bank2,mtl19
+       data >08f8,bank2,mtl19
+       byte 112,96                             ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr08:
+       data >0019
+       data >08b0,bank2,mtl07
+       data >0800,bank2,mtl08
+       data >0848,bank2,mtl08
+       data >08d8,bank2,mtl08
+       data >0870,bank2,mtl09
+       data >11c0,bank2,mtl0a
+       data >11f0,bank2,mtl0b
+       data >0260,bank2,mtl0e
+       data >0548,bank2,mtl0e
+       data >0218,bank2,mtl0f
+       data >0590,bank2,mtl0f
+       data >0200,bank2,mtl10
+       data >0248,bank2,mtl10
+       data >02b0,bank2,mtl10
+       data >02e8,bank2,mtl10
+       data >0578,bank2,mtl10
+       data >0290,bank2,mtl11
+       data >02c8,bank2,mtl11
+       data >0d30,bank2,mtl12
+       data >0228,bank2,mtl13
+       data >1100,bank2,mtl14
+       data >1190,bank2,mtl14
+       data >0820,bank2,mtl19
+       data >0868,bank2,mtl19
+       data >08f8,bank2,mtl19
+       byte 112,192                            ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr09:
+       data >0018
+       data >0868,bank2,mtl07
+       data >0800,bank2,mtl08
+       data >0890,bank2,mtl08
+       data >08d8,bank2,mtl08
+       data >0828,bank2,mtl09
+       data >1100,bank2,mtl0a
+       data >1148,bank2,mtl0a
+       data >1130,bank2,mtl0d
+       data >1178,bank2,mtl0d
+       data >0210,bank2,mtl0e
+       data >0288,bank2,mtl0e
+       data >0200,bank2,mtl0f
+       data >02f0,bank2,mtl0f
+       data >0590,bank2,mtl0f
+       data >0240,bank2,mtl10
+       data >02d8,bank2,mtl10
+       data >05a0,bank2,mtl10
+       data >0258,bank2,mtl11
+       data >0d90,bank2,mtl12
+       data >02b8,bank2,mtl13
+       data >11d0,bank2,mtl14
+       data >0820,bank2,mtl19
+       data >08b0,bank2,mtl19
+       data >08f8,bank2,mtl19
+       byte >00,>00                            ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr0a:
+       data >0019
+       data >0800,bank2,mtl07
+       data >0810,bank2,mtl07
+       data >0820,bank2,mtl07
+       data >08b0,bank2,mtl07
+       data >0870,bank2,mtl09
+       data >08c0,bank2,mtl09
+       data >1100,bank2,mtl0a
+       data >1190,bank2,mtl0a
+       data >1130,bank2,mtl0b
+       data >11c0,bank2,mtl0b
+       data >02c8,bank2,mtl0f
+       data >02f0,bank2,mtl0f
+       data >0210,bank2,mtl10
+       data >02d8,bank2,mtl10
+       data >0288,bank2,mtl11
+       data >02a8,bank2,mtl11
+       data >0230,bank2,mtl13
+       data >0250,bank2,mtl13
+       data >1140,bank2,mtl14
+       data >11d0,bank2,mtl14
+       data >0d28,bank2,mtl15
+       data >0d48,bank2,mtl15
+       data >0270,bank2,mtl17
+       data >0570,bank2,mtl17
+       data >0e68,bank2,mtl17
+       byte 112,192                            ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr0b:
+       data >0017
+       data >0858,bank2,mtl07
+       data >0868,bank2,mtl07
+       data >08a0,bank2,mtl07
+       data >0cd0,bank2,mtl07
+       data >0878,bank2,mtl08
+       data >0800,bank2,mtl09
+       data >1128,bank2,mtl0a
+       data >1158,bank2,mtl0b
+       data >1100,bank2,mtl0c
+       data >1168,bank2,mtl0c
+       data >11a8,bank2,mtl0c
+       data >1190,bank2,mtl0d
+       data >02a8,bank2,mtl0f
+       data >02d0,bank2,mtl0f
+       data >0248,bank2,mtl10
+       data >02b8,bank2,mtl10
+       data >05c8,bank2,mtl10
+       data >02e0,bank2,mtl13
+       data >11d0,bank2,mtl14
+       data >0de0,bank2,mtl15
+       data >0200,bank2,mtl18
+       data >0260,bank2,mtl18
+       data >0898,bank2,mtl19
+       byte 112,128                            ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr0c:
+       data >0017
+       data >0850,bank2,mtl07
+       data >0888,bank2,mtl07
+       data >08f0,bank2,mtl07
+       data >0860,bank2,mtl08
+       data >0898,bank2,mtl09
+       data >1198,bank2,mtl0a
+       data >11c8,bank2,mtl0b
+       data >1130,bank2,mtl0c
+       data >1170,bank2,mtl0c
+       data >11d8,bank2,mtl0c
+       data >1158,bank2,mtl0d
+       data >0220,bank2,mtl0f
+       data >02f0,bank2,mtl0f
+       data >0e20,bank2,mtl0f
+       data >0278,bank2,mtl10
+       data >02d8,bank2,mtl10
+       data >0520,bank2,mtl10
+       data >0200,bank2,mtl13
+       data >1100,bank2,mtl14
+       data >0d00,bank2,mtl15
+       data >0230,bank2,mtl18
+       data >0290,bank2,mtl18
+       data >0880,bank2,mtl19
+       byte 112,104                            ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr0d:
+       data >0016
+       data >0800,bank2,mtl07
+       data >0838,bank2,mtl07
+       data >08d0,bank2,mtl07
+       data >08e0,bank2,mtl07
+       data >08f0,bank2,mtl07
+       data >0810,bank2,mtl08
+       data >08a8,bank2,mtl08
+       data >0848,bank2,mtl09
+       data >1118,bank2,mtl0a
+       data >1148,bank2,mtl0b
+       data >1100,bank2,mtl0d
+       data >1158,bank2,mtl0d
+       data >0248,bank2,mtl0e
+       data >02f0,bank2,mtl0f
+       data >05a8,bank2,mtl11
+       data >0d90,bank2,mtl12
+       data >0288,bank2,mtl13
+       data >11d0,bank2,mtl14
+       data >0200,bank2,mtl18
+       data >02a8,bank2,mtl18
+       data >0830,bank2,mtl19
+       data >08c8,bank2,mtl19
+       byte 112,216                            ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr0e:
+       data >0016
+       data >0800,bank2,mtl07
+       data >0810,bank2,mtl07
+       data >08c8,bank2,mtl07
+       data >0820,bank2,mtl08
+       data >08d8,bank2,mtl08
+       data >0848,bank2,mtl09
+       data >0888,bank2,mtl09
+       data >1100,bank2,mtl0a
+       data >1130,bank2,mtl0b
+       data >1140,bank2,mtl0d
+       data >11e8,bank2,mtl0d
+       data >0280,bank2,mtl0e
+       data >02b0,bank2,mtl0e
+       data >0220,bank2,mtl10
+       data >0200,bank2,mtl11
+       data >02e0,bank2,mtl11
+       data >1158,bank2,mtl14
+       data >1188,bank2,mtl14
+       data >11b8,bank2,mtl14
+       data >0238,bank2,mtl18
+       data >0840,bank2,mtl19
+       data >08f8,bank2,mtl19
+       byte 48,120                             ; Orchid y,x
+       data sprlb                              ; Sprite layout
+
+scr0f:
+       data >0011
+       data >0828,bank2,mtl07
+       data >0800,bank2,mtl08
+       data >08c0,bank2,mtl09
+       data >1130,bank2,mtl0a
+       data >1190,bank2,mtl0a
+       data >1160,bank2,mtl0b
+       data >11c0,bank2,mtl0b
+       data >02d0,bank2,mtl0f
+       data >02e0,bank2,mtl0f
+       data >02f0,bank2,mtl0f
+       data >0248,bank2,mtl10
+       data >0260,bank2,mtl10
+       data >1100,bank2,mtl14
+       data >11d0,bank2,mtl14
+       data >0200,bank2,mtl18
+       data >0288,bank2,mtl18
+       data >0820,bank2,mtl19
+       byte 112,176                            ; Orchid y,x
+       data sprla                              ; Sprite layout
+
+scr10:
+       data >0017
+       data >05c8,bank2,mtl00
+       data >02c8,bank2,mtl03
+       data >0800,bank2,mtl07
+       data >0838,bank2,mtl07
+       data >0890,bank2,mtl07
+       data >08a0,bank2,mtl07
+       data >0810,bank2,mtl08
+       data >0868,bank2,mtl08
+       data >1100,bank2,mtl0a
+       data >1140,bank2,mtl0a
+       data >1180,bank2,mtl0a
+       data >1130,bank2,mtl0b
+       data >1170,bank2,mtl0b
+       data >11b0,bank2,mtl0b
+       data >02a0,bank2,mtl0f
+       data >0288,bank2,mtl10
+       data >02b0,bank2,mtl10
+       data >0248,bank2,mtl13
+       data >0268,bank2,mtl17
+       data >0280,bank2,mtl17
+       data >0200,bank2,mtl18
+       data >0830,bank2,mtl19
+       data >0888,bank2,mtl19
+       byte 112,48                             ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr11:
+       data >0018
+       data >0500,bank2,mtl00
+       data >0200,bank2,mtl03
+       data >08a0,bank2,mtl07
+       data >08b0,bank2,mtl07
+       data >08e0,bank2,mtl07
+       data >08f0,bank2,mtl07
+       data >0838,bank2,mtl08
+       data >0878,bank2,mtl08
+       data >11c0,bank2,mtl0a
+       data >11f0,bank2,mtl0b
+       data >1138,bank2,mtl0c
+       data >0238,bank2,mtl0e
+       data >0590,bank2,mtl0e
+       data >02b0,bank2,mtl0f
+       data >0298,bank2,mtl10
+       data >0548,bank2,mtl10
+       data >0578,bank2,mtl10
+       data >0278,bank2,mtl11
+       data >02e0,bank2,mtl11
+       data >0d80,bank2,mtl12
+       data >02c0,bank2,mtl13
+       data >0d40,bank2,mtl15
+       data >0858,bank2,mtl19
+       data >0898,bank2,mtl19
+       byte 112,216                            ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr12:
+       data >0014
+       data >0878,bank2,mtl07
+       data >08f0,bank2,mtl07
+       data >08c8,bank2,mtl08
+       data >0838,bank2,mtl09
+       data >1100,bank2,mtl0a
+       data >1130,bank2,mtl0b
+       data >0230,bank2,mtl0e
+       data >0220,bank2,mtl0f
+       data >0260,bank2,mtl10
+       data >02e8,bank2,mtl10
+       data >05c8,bank2,mtl10
+       data >02c8,bank2,mtl11
+       data >0d90,bank2,mtl12
+       data >0200,bank2,mtl13
+       data >0288,bank2,mtl13
+       data >02a8,bank2,mtl13
+       data >1140,bank2,mtl14
+       data >11d0,bank2,mtl14
+       data >0d00,bank2,mtl15
+       data >08e8,bank2,mtl19
+       byte 48,32                              ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr13:
+       data >000d
+       data >0230,bank2,mtl0e
+       data >0220,bank2,mtl0f
+       data >05d0,bank2,mtl0f
+       data >02c8,bank2,mtl10
+       data >0520,bank2,mtl10
+       data >02a8,bank2,mtl11
+       data >0d00,bank2,mtl12
+       data >0dc0,bank2,mtl12
+       data >0200,bank2,mtl13
+       data >02e0,bank2,mtl13
+       data >1140,bank2,mtl14
+       data >1190,bank2,mtl14
+       data >0260,bank2,mtl18
+       byte 80,120                             ; Orchid y,x
+       data sprla                              ; Sprite layout
+
+scr14:
+       data >0018
+       data >08c8,bank2,mtl07
+       data >0800,bank2,mtl08
+       data >08d8,bank2,mtl08
+       data >0828,bank2,mtl09
+       data >11c0,bank2,mtl0a
+       data >11f0,bank2,mtl0b
+       data >0238,bank2,mtl0e
+       data >02a8,bank2,mtl0e
+       data >05d0,bank2,mtl0e
+       data >0268,bank2,mtl0f
+       data >02f0,bank2,mtl0f
+       data >0568,bank2,mtl0f
+       data >0200,bank2,mtl10
+       data >02d8,bank2,mtl10
+       data >0218,bank2,mtl11
+       data >0288,bank2,mtl11
+       data >0d30,bank2,mtl12
+       data >1100,bank2,mtl14
+       data >1190,bank2,mtl14
+       data >0de0,bank2,mtl15
+       data >0868,bank2,mtl16
+       data >0520,bank2,mtl18
+       data >0820,bank2,mtl19
+       data >08f8,bank2,mtl19
+       byte 112,176                            ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr15:
+       data >0010
+       data >05c8,bank2,mtl00
+       data >02c8,bank2,mtl03
+       data >0800,bank2,mtl07
+       data >0850,bank2,mtl07
+       data >0860,bank2,mtl07
+       data >0810,bank2,mtl09
+       data >1100,bank2,mtl0c
+       data >1140,bank2,mtl0c
+       data >1128,bank2,mtl0d
+       data >0200,bank2,mtl0e
+       data >0250,bank2,mtl10
+       data >0230,bank2,mtl11
+       data >0268,bank2,mtl11
+       data >0d88,bank2,mtl12
+       data >0288,bank2,mtl13
+       data >02a8,bank2,mtl13
+       byte 112,32                             ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+* This is the hut screen
+scr16:
+       data >0018
+       data >05d0,bank2,mtl07
+       data >1130,bank2,mtl0a
+       data >11c0,bank2,mtl0a
+       data >1160,bank2,mtl0b
+       data >11f0,bank2,mtl0b
+       data >1100,bank2,mtl0d
+       data >1118,bank2,mtl0d
+       data >1190,bank2,mtl0d
+       data >11a8,bank2,mtl0d
+       data >0268,bank2,mtl0f
+       data >02a0,bank2,mtl0f
+       data >05c0,bank2,mtl0f
+       data >0e20,bank2,mtl0f
+       data >0288,bank2,mtl10
+       data >02b0,bank2,mtl10
+       data >02c8,bank2,mtl10
+       data >0520,bank2,mtl10
+       data >0ec8,bank2,mtl10
+       data >0200,bank2,mtl13
+       data >02e0,bank2,mtl13
+       data >0d00,bank2,mtl15
+       data >0de0,bank2,mtl15
+       data >0220,bank2,mtl18
+       data >0868,bank2,mtl1a
+       byte 112,168                            ; Orchid y,x
+       data sprlg                              ; Sprite layout
+
+scr17:
+       data >0018
+       data >0800,bank2,mtl07
+       data >0810,bank2,mtl07
+       data >0848,bank2,mtl07
+       data >0890,bank2,mtl07
+       data >08e0,bank2,mtl07
+       data >08f0,bank2,mtl07
+       data >0820,bank2,mtl08
+       data >08a0,bank2,mtl09
+       data >1170,bank2,mtl0d
+       data >11b8,bank2,mtl0d
+       data >0218,bank2,mtl0e
+       data >0288,bank2,mtl0e
+       data >0248,bank2,mtl0f
+       data >02f0,bank2,mtl0f
+       data >0200,bank2,mtl10
+       data >02d8,bank2,mtl10
+       data >02b8,bank2,mtl11
+       data >0538,bank2,mtl11
+       data >0d30,bank2,mtl12
+       data >0258,bank2,mtl13
+       data >1100,bank2,mtl14
+       data >1188,bank2,mtl14
+       data >11d0,bank2,mtl14
+       data >0840,bank2,mtl19
+       byte 112,200                            ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr18:
+       data >0017
+       data >05d0,bank2,mtl07
+       data >1118,bank2,mtl0a
+       data >1148,bank2,mtl0b
+       data >1100,bank2,mtl0d
+       data >11e8,bank2,mtl0d
+       data >02a0,bank2,mtl0e
+       data >0290,bank2,mtl0f
+       data >02d0,bank2,mtl0f
+       data >0520,bank2,mtl0f
+       data >0e20,bank2,mtl0f
+       data >0240,bank2,mtl10
+       data >05b8,bank2,mtl10
+       data >0ec8,bank2,mtl10
+       data >0220,bank2,mtl11
+       data >0258,bank2,mtl11
+       data >0200,bank2,mtl13
+       data >02e0,bank2,mtl13
+       data >1158,bank2,mtl14
+       data >1188,bank2,mtl14
+       data >11b8,bank2,mtl14
+       data >0d00,bank2,mtl15
+       data >0de0,bank2,mtl15
+       data >0858,bank2,mtl16
+       byte 48,120                             ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr19:
+       data >0012
+       data >0800,bank2,mtl08
+       data >1118,bank2,mtl0a
+       data >11c0,bank2,mtl0a
+       data >1148,bank2,mtl0b
+       data >11f0,bank2,mtl0b
+       data >1100,bank2,mtl0d
+       data >1158,bank2,mtl0d
+       data >0248,bank2,mtl0e
+       data >05d0,bank2,mtl0f
+       data >02a8,bank2,mtl10
+       data >02c0,bank2,mtl10
+       data >0288,bank2,mtl11
+       data >02e0,bank2,mtl13
+       data >1190,bank2,mtl14
+       data >0de0,bank2,mtl15
+       data >02d8,bank2,mtl17
+       data >0200,bank2,mtl18
+       data >0820,bank2,mtl19
+       byte 112,80                             ; Orchid y,x
+       data sprla                              ; Sprite layout
+
+scr1a:
+       data >0010
+       data >0500,bank2,mtl00
+       data >0200,bank2,mtl03
+       data >0898,bank2,mtl08
+       data >08c0,bank2,mtl09
+       data >11a8,bank2,mtl0a
+       data >11d8,bank2,mtl0b
+       data >1138,bank2,mtl0c
+       data >1180,bank2,mtl0c
+       data >11e8,bank2,mtl0d
+       data >0238,bank2,mtl0e
+       data >0290,bank2,mtl0e
+       data >02d0,bank2,mtl0e
+       data >02c0,bank2,mtl0f
+       data >0278,bank2,mtl10
+       data >0850,bank2,mtl16
+       data >08b8,bank2,mtl19
+       byte 112,152                            ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+* This is the starting screen
+scr1b:
+       data >0015
+       data >0520,bank2,mtl07
+       data >0cd0,bank2,mtl07
+       data >1158,bank2,mtl0a
+       data >11c0,bank2,mtl0a
+       data >1188,bank2,mtl0b
+       data >11f0,bank2,mtl0b
+       data >1118,bank2,mtl0c
+       data >1198,bank2,mtl0c
+       data >1100,bank2,mtl0d
+       data >1140,bank2,mtl0d
+       data >0220,bank2,mtl0f
+       data >0288,bank2,mtl0f
+       data >0530,bank2,mtl0f
+       data >05c8,bank2,mtl10
+       data >0e20,bank2,mtl10
+       data >0200,bank2,mtl13
+       data >02e0,bank2,mtl13
+       data >0d00,bank2,mtl15
+       data >0de0,bank2,mtl15
+       data >0230,bank2,mtl18
+       data >0298,bank2,mtl18
+       byte 80,120                             ; Orchid y,x
+       data sprla                              ; Sprite layout
+
+scr1c:
+       data >0015
+       data >0800,bank2,mtl07
+       data >0810,bank2,mtl07
+       data >08c8,bank2,mtl07
+       data >0820,bank2,mtl08
+       data >08d8,bank2,mtl08
+       data >0848,bank2,mtl09
+       data >0888,bank2,mtl09
+       data >1100,bank2,mtl0a
+       data >11c0,bank2,mtl0a
+       data >1130,bank2,mtl0b
+       data >11f0,bank2,mtl0b
+       data >0280,bank2,mtl0e
+       data >02b0,bank2,mtl0e
+       data >0220,bank2,mtl10
+       data >0200,bank2,mtl11
+       data >02e0,bank2,mtl11
+       data >1140,bank2,mtl14
+       data >1190,bank2,mtl14
+       data >0238,bank2,mtl18
+       data >0840,bank2,mtl19
+       data >08f8,bank2,mtl19
+       byte 48,120                             ; Orchid y,x
+       data sprlb                              ; Sprite layout
+
+scr1d:
+       data >0016
+       data >0800,bank2,mtl07
+       data >0810,bank2,mtl07
+       data >0858,bank2,mtl07
+       data >0868,bank2,mtl07
+       data >0878,bank2,mtl08
+       data >08d8,bank2,mtl08
+       data >0288,bank2,mtl0e
+       data >0240,bank2,mtl0f
+       data >0268,bank2,mtl0f
+       data >0250,bank2,mtl10
+       data >02e0,bank2,mtl10
+       data >0200,bank2,mtl11
+       data >0220,bank2,mtl13
+       data >02b8,bank2,mtl13
+       data >0898,bank2,mtl19
+       data >08f8,bank2,mtl19
+       data >1100,bank2,mtl1c
+       data >11e0,bank2,mtl1c
+       data >1120,bank2,mtl1d
+       data >11c0,bank2,mtl1d
+       data >1140,bank3,mtl1e
+       data >1188,bank3,mtl1f
+       byte 112,120                            ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr1e:
+       data >0014
+       data >0800,bank2,mtl08
+       data >08d8,bank2,mtl08
+       data >0840,bank2,mtl09
+       data >0898,bank2,mtl09
+       data >0220,bank2,mtl0f
+       data >02d0,bank2,mtl10
+       data >02e8,bank2,mtl10
+       data >0200,bank2,mtl11
+       data >0230,bank2,mtl18
+       data >0288,bank2,mtl18
+       data >0820,bank2,mtl19
+       data >08f8,bank2,mtl19
+       data >1100,bank2,mtl1d
+       data >1120,bank2,mtl1d
+       data >1140,bank2,mtl1d
+       data >1160,bank2,mtl1d
+       data >1180,bank2,mtl1d
+       data >11a0,bank2,mtl1d
+       data >11c0,bank2,mtl1d
+       data >11e0,bank2,mtl1d
+       byte 112,128                            ; Orchid y,x
+       data sprlc                              ; Sprite layout
+
+scr1f:
+       data >0015
+       data >05c8,bank2,mtl00
+       data >02c8,bank2,mtl03
+       data >0828,bank2,mtl07
+       data >0860,bank2,mtl07
+       data >08a8,bank2,mtl07
+       data >08b8,bank2,mtl07
+       data >0800,bank2,mtl08
+       data >0838,bank2,mtl08
+       data >1100,bank2,mtl0a
+       data >1130,bank2,mtl0b
+       data >1140,bank2,mtl0c
+       data >0228,bank2,mtl0e
+       data >0218,bank2,mtl0f
+       data >0200,bank2,mtl10
+       data >0258,bank2,mtl10
+       data >02a8,bank2,mtl10
+       data >0d88,bank2,mtl12
+       data >0288,bank2,mtl13
+       data >0280,bank2,mtl17
+       data >0820,bank2,mtl19
+       data >0858,bank2,mtl19
+       byte 112,112                            ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr20:
+       data >0012
+       data >0500,bank2,mtl00
+       data >0238,bank2,mtl02
+       data >0200,bank2,mtl03
+       data >08a0,bank2,mtl07
+       data >08b0,bank2,mtl07
+       data >0878,bank2,mtl08
+       data >0838,bank2,mtl09
+       data >08c0,bank2,mtl09
+       data >1138,bank2,mtl0c
+       data >11d8,bank2,mtl0c
+       data >1180,bank2,mtl0d
+       data >0278,bank2,mtl0e
+       data >02b8,bank2,mtl0e
+       data >02a8,bank2,mtl0f
+       data >0250,bank2,mtl10
+       data >02e8,bank2,mtl10
+       data >0d98,bank2,mtl12
+       data >0898,bank2,mtl19
+       byte 112,64                             ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr21:
+       data >0012
+       data >1100,bank2,mtl1c
+       data >11e0,bank2,mtl1c
+       data >1120,bank2,mtl1d
+       data >1140,bank2,mtl1d
+       data >1160,bank2,mtl1d
+       data >1180,bank2,mtl1d
+       data >11a0,bank2,mtl1d
+       data >11c0,bank2,mtl1d
+       data >0200,bank3,mtl20
+       data >0220,bank3,mtl21
+       data >02a0,bank3,mtl21
+       data >0260,bank3,mtl22
+       data >0288,bank3,mtl23
+       data >02e0,bank3,mtl24
+       data >0500,bank3,mtl25
+       data >0b00,bank3,mtl25
+       data >05e0,bank3,mtl26
+       data >0be0,bank3,mtl26
+       byte 112,192                            ; Orchid y,x
+       data sprla                              ; Sprite layout
+
+* This is the final screen
+scr22:
+       data >0012
+       data >0948,bank2,mtl15
+       data >0998,bank2,mtl15
+       data >0868,bank2,mtl1b
+       data >1100,bank2,mtl1c
+       data >11e0,bank2,mtl1c
+       data >1120,bank2,mtl1d
+       data >11c0,bank2,mtl1d
+       data >1140,bank3,mtl1e
+       data >1188,bank3,mtl1f
+       data >0200,bank3,mtl20
+       data >0220,bank3,mtl21
+       data >0260,bank3,mtl21
+       data >02a0,bank3,mtl21
+       data >02e0,bank3,mtl24
+       data >0500,bank3,mtl25
+       data >0b00,bank3,mtl25
+       data >05e0,bank3,mtl26
+       data >0be0,bank3,mtl26
+       byte 56,48                              ; Orchid y,x
+       data sprlf                              ; Sprite layout
+
+scr23:
+       data >0011
+       data >05c8,bank2,mtl00
+       data >02c8,bank2,mtl03
+       data >0800,bank2,mtl07
+       data >0890,bank2,mtl07
+       data >0870,bank2,mtl08
+       data >0810,bank2,mtl09
+       data >1188,bank2,mtl0a
+       data >11b8,bank2,mtl0b
+       data >1100,bank2,mtl0c
+       data >0200,bank2,mtl0e
+       data >0520,bank2,mtl0e
+       data >02b8,bank2,mtl0f
+       data >02a0,bank2,mtl10
+       data >0230,bank2,mtl11
+       data >0280,bank2,mtl11
+       data >0d28,bank2,mtl12
+       data >0250,bank2,mtl13
+       byte >00,>00                            ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr24:
+       data >0014
+       data >0840,bank2,mtl07
+       data >08e0,bank2,mtl07
+       data >08f0,bank2,mtl07
+       data >0850,bank2,mtl08
+       data >08b8,bank2,mtl08
+       data >0800,bank2,mtl09
+       data >0878,bank2,mtl09
+       data >1140,bank2,mtl0a
+       data >1170,bank2,mtl0b
+       data >1118,bank2,mtl0c
+       data >11b0,bank2,mtl0c
+       data >11d8,bank2,mtl0c
+       data >1100,bank2,mtl0d
+       data >1180,bank2,mtl14
+       data >0870,bank2,mtl19
+       data >08d8,bank2,mtl19
+       data >0200,bank3,mtl21
+       data >0240,bank3,mtl21
+       data >0280,bank3,mtl21
+       data >02c0,bank3,mtl21
+       byte 48,56                              ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr25:
+       data >0017
+       data >0868,bank2,mtl07
+       data >0878,bank2,mtl07
+       data >08b0,bank2,mtl07
+       data >0800,bank2,mtl08
+       data >0888,bank2,mtl08
+       data >0828,bank2,mtl09
+       data >08c0,bank2,mtl09
+       data >11c0,bank2,mtl0a
+       data >11f0,bank2,mtl0b
+       data >1148,bank2,mtl0c
+       data >1100,bank2,mtl0d
+       data >1118,bank2,mtl0d
+       data >1130,bank2,mtl0d
+       data >1190,bank2,mtl0d
+       data >11a8,bank2,mtl0d
+       data >0820,bank2,mtl19
+       data >08a8,bank2,mtl19
+       data >0220,bank3,mtl21
+       data >02a0,bank3,mtl21
+       data >0260,bank3,mtl22
+       data >0288,bank3,mtl23
+       data >0200,bank3,mtl27
+       data >02e0,bank3,mtl27
+       byte 112,216                            ; Orchid y,x
+       data sprlc                              ; Sprite layout
+
+scr26:
+       data >0014
+       data >0800,bank2,mtl08
+       data >1118,bank2,mtl0a
+       data >11c0,bank2,mtl0a
+       data >1148,bank2,mtl0b
+       data >11f0,bank2,mtl0b
+       data >1100,bank2,mtl0d
+       data >1158,bank2,mtl0d
+       data >0248,bank2,mtl0e
+       data >05d0,bank2,mtl0f
+       data >02a8,bank2,mtl10
+       data >02c0,bank2,mtl10
+       data >0288,bank2,mtl11
+       data >02e0,bank2,mtl13
+       data >1190,bank2,mtl14
+       data >0d28,bank2,mtl15
+       data >0de0,bank2,mtl15
+       data >0828,bank2,mtl16
+       data >02d8,bank2,mtl17
+       data >0200,bank2,mtl18
+       data >0820,bank2,mtl19
+       byte 48,64                              ; Orchid y,x
+       data sprla                              ; Sprite layout
+
+scr27:
+       data >0011
+       data >0500,bank2,mtl00
+       data >0200,bank2,mtl03
+       data >0850,bank2,mtl08
+       data >08b8,bank2,mtl09
+       data >1138,bank2,mtl0a
+       data >1168,bank2,mtl0b
+       data >1178,bank2,mtl0c
+       data >0238,bank2,mtl0e
+       data >05b8,bank2,mtl0e
+       data >02f0,bank2,mtl0f
+       data >05f0,bank2,mtl0f
+       data >02d8,bank2,mtl10
+       data >02b8,bank2,mtl11
+       data >0dc0,bank2,mtl12
+       data >0278,bank2,mtl13
+       data >0298,bank2,mtl13
+       data >0870,bank2,mtl19
+       byte 112,160                            ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr28:
+       data >000f
+       data >0500,bank2,mtl00
+       data >0200,bank2,mtl03
+       data >1438,bank2,mtl04
+       data >1140,bank2,mtl05
+       data >1180,bank2,mtl05
+       data >11c0,bank2,mtl05
+       data >0838,bank2,mtl07
+       data >0848,bank2,mtl07
+       data >08f0,bank2,mtl07
+       data >0858,bank2,mtl09
+       data >0898,bank2,mtl09
+       data >0298,bank2,mtl0f
+       data >0238,bank2,mtl10
+       data >0250,bank2,mtl18
+       data >02b8,bank2,mtl18
+       byte 112,80                             ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+scr29:
+       data >000f
+       data >1100,bank2,mtl05
+       data >1140,bank2,mtl05
+       data >1180,bank2,mtl05
+       data >11c0,bank2,mtl05
+       data >08f0,bank2,mtl07
+       data >08c8,bank2,mtl08
+       data >0800,bank2,mtl09
+       data >0888,bank2,mtl09
+       data >0248,bank2,mtl0e
+       data >0278,bank2,mtl11
+       data >02e0,bank2,mtl11
+       data >0840,bank2,mtl16
+       data >0200,bank2,mtl18
+       data >0298,bank2,mtl18
+       data >08e8,bank2,mtl19
+       byte 112,192                            ; Orchid y,x
+       data sprle                              ; Sprite layout
+
+scr2a:
+       data >0012
+       data >1100,bank2,mtl05
+       data >1140,bank2,mtl05
+       data >1180,bank2,mtl05
+       data >11c0,bank2,mtl05
+       data >0800,bank2,mtl07
+       data >0810,bank2,mtl08
+       data >0838,bank2,mtl08
+       data >0880,bank2,mtl09
+       data >08c0,bank2,mtl09
+       data >0200,bank2,mtl0e
+       data >0230,bank2,mtl0e
+       data >0580,bank2,mtl0e
+       data >0280,bank2,mtl10
+       data >02e0,bank2,mtl11
+       data >0260,bank2,mtl13
+       data >0298,bank2,mtl18
+       data >0830,bank2,mtl19
+       data >0858,bank2,mtl19
+       byte >00,>00                            ; Orchid y,x
+       data sprle                              ; Sprite layout
+
+scr2b:
+       data >0012
+       data >1100,bank2,mtl05
+       data >1140,bank2,mtl05
+       data >1180,bank2,mtl05
+       data >11c0,bank2,mtl05
+       data >0800,bank2,mtl07
+       data >08b8,bank2,mtl07
+       data >08f0,bank2,mtl07
+       data >0850,bank2,mtl08
+       data >08c8,bank2,mtl08
+       data >0810,bank2,mtl09
+       data >0878,bank2,mtl09
+       data >0248,bank2,mtl0e
+       data >02d0,bank2,mtl10
+       data >02e8,bank2,mtl10
+       data >0200,bank2,mtl18
+       data >0288,bank2,mtl18
+       data >0870,bank2,mtl19
+       data >08e8,bank2,mtl19
+       byte 112,200                            ; Orchid y,x
+       data sprle                              ; Sprite layout
+
+scr2c:
+       data >0015
+       data >05c8,bank2,mtl00
+       data >02a8,bank2,mtl02                  ; Added 24-Oct-2014 (bugfix)
+       data >02c0,bank2,mtl03
+       data >1100,bank2,mtl05
+       data >1140,bank2,mtl05
+       data >1180,bank2,mtl05
+       data >14c0,bank2,mtl06
+       data >0828,bank2,mtl07
+       data >0838,bank2,mtl07
+       data >0800,bank2,mtl08
+       data >0888,bank2,mtl08
+       data >0848,bank2,mtl09
+       data >0520,bank2,mtl0e
+       data >0248,bank2,mtl0f
+       data >0258,bank2,mtl0f
+       data >0268,bank2,mtl0f
+       data >02a0,bank2,mtl0f
+       data >0288,bank2,mtl10
+       data >0200,bank2,mtl18
+       data >0820,bank2,mtl19
+       data >08a8,bank2,mtl19
+       byte >00,>00                            ; Orchid y,x
+       data sprld                              ; Sprite layout
+
+***************************************************************
+       even 
+       data >ffff
+       cend 

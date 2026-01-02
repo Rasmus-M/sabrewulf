@@ -1,0 +1,286 @@
+**
+* Constants
+*
+mapw:
+       equ  16                                 ; Map width in screens
+maph:
+       equ  16                                 ; Map height in screens
+scrw:
+       equ  32                                 ; Screen width in tiles
+scrh:
+       equ  22                                 ; Screen height in tiles
+nsprts:
+       equ  24                                 ; Number of sprites
+nenems:
+       equ  5                                  ; Number of enemies
+chzero:
+       equ  16                                 ; Index of 0 character
+chmmap:
+       equ  26                                 ; Index of 1st mini map character
+cnddur:
+       equ  400                                ; Duration of condition in frames
+pardur:
+       equ  200                                ; Duration of paralysis
+visfor:
+       equ  512                                ; Number of frames that enemy is visible
+** before disappearing automatically.
+
+**
+* Misc memory addresses
+vdprd:
+       equ  >8800                              ; VDP read data
+vdpsta:
+       equ  >8802                              ; VDP status
+vdpwd:
+       equ  >8c00                              ; VDP write data
+vdpwa:
+       equ  >8c02                              ; VDP set read/write address
+rndsd:
+       equ  >83c0                              ; Random number seed
+sound:
+       equ  >8400                              ; Sound
+
+**
+* VDP Memory Map
+ptrntb:
+       equ  >0000                              ; Pattern table base
+sprptb:
+       equ  >1800                              ; Sprite pattern table base
+colrtb:
+       equ  >2000                              ; Color table base
+nametb:
+       equ  >3800                              ; Name table base
+spratb:
+       equ  >3b00                              ; Sprite attribute table base
+pab:
+       equ  >3b80                              ; Peripheral access block
+* Top of VDP RAM is >3BE3
+
+**
+* Workspace
+wrksp:
+       equ  >8300                              ; Workspace
+r0lb:
+       equ  wrksp+1                            ; R0 low byte reqd for VDP routines
+r1lb:
+       equ  wrksp+3
+r2lb:
+       equ  wrksp+5
+r3lb:
+       equ  wrksp+7
+r4lb:
+       equ  wrksp+9
+r5lb:
+       equ  wrksp+11
+r6lb:
+       equ  wrksp+13
+r7lb:
+       equ  wrksp+15
+r8lb:
+       equ  wrksp+17
+r9lb:
+       equ  wrksp+19
+r10lb:
+       equ  wrksp+21
+r11lb:
+       equ  wrksp+23
+r12lb:
+       equ  wrksp+25
+r13lb:
+       equ  wrksp+27
+r14lb:
+       equ  wrksp+29
+r15lb:
+       equ  wrksp+31
+
+**
+* General Workspace Use:
+*
+* r10 Stack pointer
+* r11 Return address
+
+**
+* Scratch pad RAM use - Variables
+*
+pad:
+       equ  >8300                              ; Workspace
+* >831F        * Bottom of workspace
+stack:
+       equ  pad+32                             ; Subroutine stack, grows down (8 words)
+one:
+       equ  stack+16                           ; Constant 1
+b0:
+       equ  one                                ; Constant byte 0
+b1:
+       equ  b0+1                               ; Constant byte 1
+bm1:
+       equ  b1+1                               ; Constant byte -1
+bm2:
+       equ  bm1+1                              ; Constant byte -2
+b2:
+       equ  bm2+1                              ; Constant byte 2
+b4:
+       equ  b2+1                               ; Constant byte 4
+b8:
+       equ  b4+1                               ; Constant byte 8
+b12:
+       equ  b8+1                               ; Constant byte 12
+b16:
+       equ  b12+1                              ; Constant byte 16
+b20:
+       equ  b16+1                              ; Constant byte 20
+b24:
+       equ  b20+1                              ; Constant byte 24
+b32:
+       equ  b24+1                              ; Constant byte 32
+b160:
+       equ  b32+1                              ; Constant byte >A0
+b176:
+       equ  b160+1                             ; Constant byte >B0
+b192:
+       equ  b176+1                             ; Constant byte >C0
+b232:
+       equ  b192+1                             ; Constant byte >E8
+b240:
+       equ  b232+1                             ; Constant byte >F0
+b248:
+       equ  b240+1                             ; Constant byte >F8
+f18a:
+       equ  b248+1                             ; F18A detection flag
+coinc:
+       equ  f18a+2                             ; Coincidence flag
+tick:
+       equ  coinc+2                            ; Vsync counter
+randno:
+       equ  tick+2                             ; Random number
+keybrd:
+       equ  randno+2                           ; Keyboard control flag
+scrnx:
+       equ  keybrd+2                           ; X coordinate of current screen
+scrny:
+       equ  scrnx+2                            ; Y coordinate of current screen
+scrupd:
+       equ  scrny+2                            ; Flag to request screen update
+dy:
+       equ  scrupd+2                           ; Y movement direction
+dx:
+       equ  dy+1                               ; X movement direction
+oy:
+       equ  dx+1                               ; Y orientation
+ox:
+       equ  oy+1                               ; X orientation
+turned:
+       equ  ox+1                               ; Flag indicating if man has turned
+sword:
+       equ  turned+2                           ; Sword drawn flag
+cond:
+       equ  sword+2                            ; Condition of man
+immun:
+       equ  cond+2                             ; Immunity if <> 0. Sword disabled if < 0.
+died:
+       equ  immun+2                            ; Man died
+amucnt:
+       equ  died+2                             ; Number of collected amulet pieces
+itmcnt:
+       equ  amucnt+2                           ; Number of collected items
+cndcnt:
+       equ  itmcnt+2                           ; Condition countdown
+manani:
+       equ  cndcnt+2                           ; Animation counter
+slwcnt:
+       equ  manani+2                           ; Slow down counter
+orcfrm:
+       equ  slwcnt+2                           ; Orchid frame
+orccnt:
+       equ  orcfrm+2                           ; Orchid animation counter
+orctyp:
+       equ  orccnt+2                           ; Orchid type
+orcpos:
+       equ  orctyp+2                           ; Orchid position (y and x coordinates)
+sprlyo:
+       equ  orcpos+2                           ; Sprite layout for current screen
+flickc:
+       equ  sprlyo+2                           ; Flicker routine counter
+wolfd:
+       equ  flickc+2                           ; Wolf direction flag
+fireon:
+       equ  wolfd+2                            ; Is fire activated on screen?
+lives:
+       equ  fireon+2                           ; Number of lives
+sndad0:
+       equ  lives+2                            ; Sound player data address channel 0
+sndad1:
+       equ  sndad0+2                           ; Sound player data address channel 1
+sndad2:
+       equ  sndad1+2                           ; Sound player data address channel 2
+sndad3:
+       equ  sndad2+2                           ; Sound player data address channel 3
+spratt:
+       equ  sndad3+2                           ; Sprite attributes 96 bytes
+ypos0:
+       equ  spratt                             ; Man top
+xpos0:
+       equ  ypos0+1
+spat0:
+       equ  xpos0+1
+sclr0:
+       equ  spat0+1
+ypos1:
+       equ  sclr0+1                            ; Man bottom
+xpos1:
+       equ  ypos1+1
+spat1:
+       equ  xpos1+1
+sclr1:
+       equ  spat1+1
+ypos2:
+       equ  sclr1+1                            ; Sword
+xpos2:
+       equ  ypos2+1
+spat2:
+       equ  xpos2+1
+sclr2:
+       equ  spat2+1
+ypos3:
+       equ  sclr2+1                            ; Unused
+ypos4:
+       equ  ypos3+4                            ; Enemy 1
+ypos8:
+       equ  ypos4+16                           ; Enemy 2
+ypos12:
+       equ  ypos8+16                           ; Enemy 3
+ypos16:
+       equ  ypos12+16                          ; Enemy 4
+ypos20:
+       equ  ypos16+16                          ; Enemy 5
+vmbw4:
+       equ  spratt+96                          ; Fast VDP copy
+vsmw4:
+       equ  vmbw4+14                           ; Fast VDP write
+padmax:
+       equ  vsmw4+14                           ; Max PAD address used
+
+* Map tiles
+empty:
+       equ  0
+orchid:
+       equ  1
+foliag:
+       equ  2
+
+***************************************************************
+*
+* Cartridge header
+*
+       bank all, >6000
+
+       byte >aa,1,1,0
+       data 0
+       data swhdr
+       data 0,0
+swhdr:
+       data 0
+       data >6040
+       byte 10
+       text 'SABRE WULF'
+

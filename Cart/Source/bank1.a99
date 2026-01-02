@@ -1,0 +1,1748 @@
+***************************************************************
+* 
+* Program stub
+* 
+       bank 1,>6040
+       seto @bank7                             ; Switch to bank 7
+
+*********************************************************************
+* 
+* Generate a pseudo random number within the given interval
+* 
+* r1: Start of interval (0 - 255) inclusive
+* r2: End of interval (0 - 255) exclusive
+* 
+* On return r0 contains the number [r1; r2[
+* 
+* r1 is unchanged, r2 contains end - start, r14 and r15 are modified
+* 
+       bank 1,>6100
+       xorg >c000
+randi:
+       mov  r11,*r10+                          ; Push return address onto the stack
+       bl   @rand                              ; Generate a random number in R0
+       andi r0,>00ff                           ; Clear MSB: [0-255]
+       mov  r0,r14                             ; Copy to R14
+       s    r1,r2                              ; width = end - start
+       mpy  r2,r14                             ; width * [0-255]
+       srl  r15,8                              ; (width * [0-255]) / 256
+       mov  r15,r0                             ; Copy result back
+       a    r1,r0                              ; Add start of interval
+* Return
+       dect r10                                ; Pop return address off the stack
+       mov  *r10,r11
+       b    *r11
+* // RANDI
+
+*********************************************************************
+* 
+* Generate a pseudo random number within the given limit
+* 
+* r1: Maximum number (0 - 255) exclusive
+* 
+* On return r0 contains the number [0; r1[
+* 
+* r1 is unchanged. r14 and r15 are modified
+* 
+randl:
+       mov  r11,*r10+                          ; Push return address onto the stack
+       bl   @rand                              ; Generate a random number in R0
+       andi r0,>00ff                           ; Clear MSB: [0-255]
+       mov  r0,r14                             ; Copy to R14
+       mpy  r1,r14                             ; width * [0-255]
+       srl  r15,8                              ; (width * [0-255]) / 256
+       mov  r15,r0                             ; Copy result back
+* Return
+       dect r10                                ; Pop return address off the stack
+       mov  *r10,r11
+       b    *r11
+* // RANDL
+
+*********************************************************************
+* 
+* Generate a pseudo random number
+* 
+* On return r0 contains the number, which is also stored at @RANDNO
+* 
+* r14 and r15 are modified
+* 
+rand:
+       li   r14,28643                          ; A prime number to multiply by
+       mpy  @randno,r14                        ; Multiply by last random number
+       ai   r15,31873                          ; Add a prime number
+       mov  @tick,r0                           ; Use the VSYNC tick to mix it up a little
+       src  r15,0                              ; Mix up the number to break odd/even pattern
+rand1:
+       mov  r15,@randno                        ; Save this number for next time
+       mov  r15,r0
+       b    *r11
+* // RAND
+
+********************************************************************************
+* 
+* Set palette
+* 
+* r1: Address of palette to load
+* 
+setpal:
+       mov  r11,*r10+                          ; Push return address onto the stack
+* Load color paletttes
+       li   r0,>2fc1                           ; Reg 47, DPM = 1, AUTO INC = 1, start PR1
+       bl   @vwtr
+* Every two bytes written to the VDP now go to the palette registers.
+       li   r2,30                              ; Each 12-bit palette entry requires 2 bytes
+setpa1:
+       movb *r1+,@vdpwd
+       dec  r2
+       jne  setpa1
+       li   r0,>2f00                           ; Reg 47, exit DMP
+       bl   @vwtr
+* Return
+       dect r10                                ; Pop return address off the stack
+       mov  *r10,r11
+       b    *r11
+stdpal:
+       data >0000                              ; Black
+       data >02c3                              ; Medium Green
+       data >05d6                              ; Light Green
+       data >054f                              ; Dark Blue
+       data >076f                              ; Light Blue
+       data >0d54                              ; Dark Red
+       data >04ef                              ; Cyan
+       data >0f54                              ; Medium Red
+       data >0f76                              ; Light Red
+       data >0dc3                              ; Dark Yellow
+       data >0ed6                              ; Light Yellow
+       data >02b2                              ; Dark Green
+       data >0c5c                              ; Magenta
+       data >0ccc                              ; Gray
+       data >0fff                              ; White
+enhpal:
+       data >0000                              ; Black
+       data >00b0                              ; Medium Green
+       data >00f0                              ; Light Green
+       data >0008                              ; Dark Blue
+       data >000f                              ; Light Blue
+       data >0700                              ; Dark Red
+       data >00ff                              ; Cyan
+       data >0c00                              ; Medium Red
+       data >0f00                              ; Light Red
+       data >0bb0                              ; Dark Yellow
+       data >0ff0                              ; Light Yellow
+       data >0060                              ; Dark Green
+       data >0c0b                              ; Magenta
+       data >0ccc                              ; Gray
+       data >0fff                              ; White
+* // SETPAL
+
+********************************************************************************
+* 
+* F18A detection
+* 
+f18adt:
+       mov  r11,*r10+                          ; Push return address onto the stack
+* F18A Unlock
+       li   r0,>391c                           ; VR1/57, value 00011100
+       bl   @vwtr                              ; Write once
+       bl   @vwtr                              ; Write twice, unlock
+* Check the version status reg
+       mov  @vdpsta,r0                         ; Clear status
+       li   r0,>0f01                           ; Set to read reg 1, Identity
+       bl   @vwtr
+       movb @vdpsta,r0
+       andi r0,>f000
+       ci   r0,>e000
+       jne  f18ad1
+       seto @f18a
+       li   r0,>0f00                           ; Set to read reg 0
+       bl   @vwtr
+       jmp  f18ad2
+f18ad1:
+       clr  @f18a
+* Return
+f18ad2:
+       dect r10                                ; Pop return address off the stack
+       mov  *r10,r11
+       b    *r11
+* // F18ADT
+
+********************************************************************************
+* 
+* Set graphics mode
+* 
+gmode:
+       mov  r11,*r10+                          ; Push return address onto the stack
+       li   r0,>0002                           ; Reg 0: Bitmap mode,
+       bl   @vwtr                              ; external video off.
+       li   r0,>01e2                           ; Reg 1: 16K, display on, interrupt,
+       bl   @vwtr                              ; size = 1, mag = 0.
+       li   r0,>020e                           ; Reg 2: Screen Image (Name) Table
+       bl   @vwtr                              ; NAMETB = >3800 (>0E x >400), >300 byt
+       li   r0,>03ff                           ; Reg 3: Color Table
+       bl   @vwtr                              ; COLRTB = >2000, >1800 bytes
+       li   r0,>0403                           ; Reg 4: Pattern Table
+       bl   @vwtr                              ; PTRNTB = >0000, >1800 bytes
+       li   r0,>0576                           ; Reg 5: Sprite Attribute Table
+       bl   @vwtr                              ; SPRATB = >3B00 (>76 * >80)
+       li   r0,>0603                           ; Reg 6: Sprite Pattern Table
+       bl   @vwtr                              ; SPRPTB = >1800 (>03 * >800)
+       li   r0,>0700                           ; Reg 7: Text-mode color and backdrop color
+       bl   @vwtr                              ; Black
+* Disable sprites
+       li   r0,spratb
+       li   r1,>d000
+       bl   @vsbw
+* Init name table for bitmap mode
+       li   r0,nametb
+       bl   @vwad
+       clr  r1
+       li   r2,768
+gmode1:
+       movb r1,@vdpwd
+       ai   r1,>0100
+       dec  r2
+       jne  gmode1
+* Return
+       dect r10                                ; Pop return address off the stack
+       mov  *r10,r11
+       b    *r11
+* // GMODE
+
+********************************************************************************
+* 
+* Setup PAD copy routines
+* 
+padcp:
+       li   r0,vmbw4
+       li   r1,vmbw4x
+       li   r2,vmbw4e-vmbw4x
+padcp1:
+       mov  *r1+,*r0+
+       dect r2
+       jne  padcp1
+       li   r0,vsmw4
+       li   r1,vsmw4x
+       li   r2,vsmw4e-vsmw4x
+padcp2:
+       mov  *r1+,*r0+
+       dect r2
+       jne  padcp2
+       b    *r11
+* // PADCP
+
+********************************************************************************
+* 
+* Fast VDP copy
+* 
+* r1: Source address
+* r2: Number of 4 byte blocks to copy
+* r15: VDPWD
+* 
+vmbw4x:
+       movb *r1+,*r15
+       movb *r1+,*r15
+       movb *r1+,*r15
+       movb *r1+,*r15
+       dec  r2
+       jne  vmbw4x
+       b    *r11
+vmbw4e:
+       equ  $
+
+********************************************************************************
+* 
+* Fast VDP write
+* 
+* r1: Byte to write
+* r2: Number of 4 byte blocks to write
+* r15: VDPWD
+* 
+vsmw4x:
+       movb r1,*r15
+       movb r1,*r15
+       movb r1,*r15
+       movb r1,*r15
+       dec  r2
+       jne  vsmw4x
+       b    *r11
+vsmw4e:
+       equ  $
+
+********************************************************************************
+* 
+* VDP Set Write Address
+* 
+* r0: Address to set VDP address counter to
+* 
+vwad:
+       movb @r0lb,@vdpwa                       ; Send low byte of VDP RAM write address
+       ori  r0,>4000                           ; Set the two MSbits to 01 for write
+       movb r0,@vdpwa                          ; Send high byte of VDP RAM write address
+       andi r0,>3fff                           ; Restore R0 top two MSbits
+       b    *r11
+* // VWAD
+
+********************************************************************************
+* 
+* VDP Single Byte Write
+* 
+* r0: Write address in VDP RAM
+* r1: MSB of r1 sent to VDP RAM
+* 
+* r0 is modified, but can be restored with: ANDI r0,>3FFF
+* 
+vsbw:
+       movb @r0lb,@vdpwa                       ; Send low byte of VDP RAM write address
+       ori  r0,>4000                           ; Set read/write bits 14 and 15 to write (01)
+       movb r0,@vdpwa                          ; Send high byte of VDP RAM write address
+       movb r1,@vdpwd                          ; Write byte to VDP RAM
+       b    *r11
+* // VSBW
+
+********************************************************************************
+* 
+* VDP Multiple Byte Write
+* 
+* r0: Starting write address in VDP RAM
+* r1: Starting read address in CPU RAM
+* r2: Number of bytes to send to the VDP RAM
+* 
+* r0 is modified, but can be restored with: ANDI r0,>3FFF
+* 
+vmbw:
+       movb @r0lb,@vdpwa                       ; Send low byte of VDP RAM write address
+       ori  r0,>4000                           ; Set read/write bits 14 and 15 to write (01)
+       movb r0,@vdpwa                          ; Send high byte of VDP RAM write address
+vmbwlp:
+       movb *r1+,@vdpwd                        ; Write byte to VDP RAM
+       dec  r2                                 ; Byte counter
+       jne  vmbwlp                             ; Check if done
+       b    *r11
+* // VMBW
+
+*********************************************************************
+* 
+* VDP Single Byte Read
+* 
+* r0   Read address in VDP RAM
+* r1   MSB of r1 set to byte from VDP RAM
+* 
+vsbr:
+       swpb r0
+       movb r0,@vdpwa                          ; Send low byte of VDP RAM write address
+       swpb r0
+       movb r0,@vdpwa                          ; Send high byte of VDP RAM write address
+       movb @vdprd,r1                          ; Read byte from VDP RAM
+       b    *r11
+* // VSBR
+
+********************************************************************************
+* 
+* VDP Multiple Byte Read
+* 
+* r0: Starting read address in VDP RAM
+* r1: Starting write address in CPU RAM
+* r2: Number of bytes to read from VDP RAM
+* 
+vmbr:
+       movb @r0lb,@vdpwa                       ; Send low byte of VDP RAM write address
+       movb r0,@vdpwa                          ; Send high byte of VDP RAM write address
+       nop                                     ; To prevent warning in Classic99
+vmbrlp:
+       movb @vdprd,*r1+                        ; Read byte from VDP RAM
+       dec  r2                                 ; Byte counter
+       jne  vmbrlp                             ; Check if finished
+       b    *r11
+* // VMBR
+
+********************************************************************************
+* 
+* VDP Write To Register
+* 
+* r0 MSB: VDP register to write to
+* r0 LSB: Value to write
+* 
+vwtr:
+       movb @r0lb,@vdpwa                       ; Send low byte (value) to write to VDP register
+       ori  r0,>8000                           ; Set up a VDP register write operation (10)
+       movb r0,@vdpwa                          ; Send high byte (address) of VDP register
+       b    *r11
+* // VWTR
+
+*********************************************************************
+* 
+* Play sound
+* 
+* r0:  Address of sound data to play
+* r1:  Channel to use (0-3)
+* 
+plysnd:
+       sla  r1,1
+       mov  r0,@sndad0(r1)
+       mov  @one,@sndct0(r1)
+       b    *r11
+* // PLYSND
+
+*********************************************************************
+* 
+* Mute sound
+* 
+mtesnd:
+       clr  @sndad0                            ; Sound address channel 0
+       clr  @sndad1                            ; Sound address channel 1
+       clr  @sndad2                            ; Sound address channel 2
+       clr  @sndad3                            ; Sound address channel 3
+       clr  @sndrp0                            ; Repeat counters
+       clr  @sndrp1
+       clr  @sndrp2
+       clr  @sndrp3
+       li   r0,mutetb                          ; Mute all
+       li   r1,sound
+       movb *r0+,*r1
+       movb *r0+,*r1
+       movb *r0+,*r1
+       movb *r0+,*r1
+       b    *r11
+mutetb:
+       byte >9f,>bf,>df,>ff
+* //MTESND
+
+*********************************************************************
+* 
+* Sound player
+* 
+* Sound list format:
+* - Byte 0: Number of sound bytes to send to sound chip, or 0 for repeat
+* - Byte 1-n: Sound bytes
+* - Byte n+1: Duration (zero marks the end of the play list)
+* For repeat (where byte 0 is 0):
+* - Byte 1-2: Loop address (absolute)
+* - Byte 3: Number of repeats (in addition to first time). If negative repeat forever, i.e. 'goto'.
+* 
+* Modifies r0-r3
+* 
+sndplr:
+       li   r2,6                               ; R2 is the channel offset
+sndpl0:
+       mov  @sndad0(r2),r0                     ; R0 is the source address
+       jeq  sndpl3
+       dec  @sndct0(r2)
+       jgt  sndpl3
+       clr  r1
+       movb *r0+,r1                            ; Get number of bytes to read
+       jne  sndpl5
+* Repeat command found
+       mov  *r0+,r3                            ; Get loop address
+       mov  @sndrp0(r2),r1                     ; Get repeat counter
+       jne  sndpl6                             ; Check for repeat in progress
+* New repeat
+       movb *r0,@sndrp0+1(r2)                  ; Get 'number of repeats' byte
+       mov  r3,@sndad0(r2)                     ; Set player address to loop address
+       jmp  sndpl0
+* Repeat in progress
+sndpl6:
+       ci   r1,>00ff                           ; If repeat counter is >FF
+       jeq  sndpl8                             ; we don't decrement and loop forever
+       dec  @sndrp0(r2)                        ; Decrement repeat counter
+       jeq  sndpl7                             ; Check if last repetition
+sndpl8:
+       mov  r3,@sndad0(r2)                     ; Set player address to loop address
+       jmp  sndpl0
+* Repeat done
+sndpl7:
+       inc  r0                                 ; Skip 'number of repeats' byte
+       mov  r0,@sndad0(r2)
+       jmp  sndpl0
+sndpl5:
+       swpb r1
+sndpl1:
+       movb *r0+,@sound                        ; Play
+       dec  r1
+       jne  sndpl1
+       movb *r0+,r1                            ; Read duration
+       jne  sndpl2
+* End of sound data
+       clr  @sndad0(r2)
+       jmp  sndpl3
+* More sound data
+sndpl2:
+       swpb r1
+       mov  r1,@sndct0(r2)
+       mov  r0,@sndad0(r2)
+sndpl3:
+       dect r2
+       jlt  sndple
+       jmp  sndpl0
+sndple:
+       b    *r11
+* // SNDPLR
+
+*********************************************************************
+* 
+* Tursi's VGM music player
+* 
+* 60hz music-only player
+* 2014 by Tursi aka Mike Brent
+* Released to public domain, may be used freely
+* Asm994a version, may require additional work for Editor/Assembler
+
+* uses 124 bytes of RAM plus 32 bytes for a temporary workspace (156 total)
+* 608 bytes of code
+* cycle counting an average song gives a range of about 1000-10000 cycles per frame, with an
+* average of 2000 cycles. That's 333uS - 3333uS, average of 666uS. One scanline (out of 262)
+* is about 63.666uS, so the decompression takes from 5-52 scanlines, average of 10 scanlines.
+* That means about 2%-20% of the CPU, with an average of 4%, at 60Hz playback.
+
+* externally visible data (on return):
+* r7 (songwp+14) contains >FFFF if the song is still playing, and >0000 if it's done
+* r9-r10 (songwp+18-20) contains one byte for each voice's current volume
+* r12-r15 (songwp+24-30) contain the current frequency word (last channel is just a noise nibble)
+
+* r0 = return data, scratch       r8 = scratch
+* r1 = scratch                    r9 = user volume bytes 0-1
+* r2 = scratch                    r10= user volume bytes 2-3
+* r3 = stream base for fctn       r11= subroutine return
+* r4 = voice counter (0-3)        r12= voice 0 frequency
+* r5 = stream base pointer        r13= voice 1 frequency
+* r6 = time counter pointer       r14= voice 2 frequency
+* r7 = still playing flag         r15= noise type (byte)
+
+* this one ported to work with the gcc assembler,  and export data
+* def stinit
+* def ststop
+* def stplay
+
+* these are just intended to be read from the map file so they can be used for timing
+* def timingin
+* def timingout
+
+* must point to a workspace that the player can corrupt at will,
+* however,  the memory is not needed between calls
+* C runtime uses >8300, and >8320 is used to store 0s for my own hack
+* songwp equ >8322
+songwp:
+       equ  spratt
+
+* screen timeout register - we reset this every frame we run
+* we stop resetting it when the song ends
+scrnto:
+       equ  >83d6
+
+* dseg
+
+       even 
+* pointers,  in order streampos,  streamref,  streamcnt, streambase, repeated 12 times (for decompression)
+strm:
+       bss  96
+* time countdown for each of 4 channels (only need bytes, but using words for simplicity)
+tmcnt:
+       bss  8
+* count of override for timestreams (only need bytes)
+tmocnt:
+       bss  8
+* type of override for timestreams (only need bytes)
+tmovr:
+       bss  8
+* pointer to the song data (needed for offset fixups)
+songad:
+       bss  2
+* return address
+retad:
+       bss  2
+
+* pseg
+
+* get a compressed byte from a stream - stream data base in r3
+* note: assumes stream data is based at STRM
+* byte is return in r0 msb
+* uses r1, r2, may seto r7
+       even 
+getbyte:
+       mov  @2(r3), r1                         ; test streamref
+       jeq  getb1                              ; not set
+       ci   r1,>ffff                           ; test for repeat count
+       jeq  getb1                              ; not backref
+       movb *r1+, r0                           ; get back-referenced byte
+       mov  r1, @2(r3)                         ; write new value back
+       dec  @4(r3)                             ; decrement counter
+       jne  getb2                              ; not 0 yet
+       clr  @2(r3)                             ; out of bytes,  clear back reference ptr
+getb2:
+       b    *r11                               ; and return
+
+getb1:
+       mov  @4(r3), r1                         ; test streamcnt
+       jeq  getb3                              ; out of bytes,  need to figure out the next set
+
+       dec  @4(r3)                             ; count down
+       jeq  getb1inc                           ; increment always if last byte
+       mov  @2(r3), r1                         ; test streamref is 0
+       jeq  getb1inc                           ; increment if not a ref (it must have been >ffff here)
+
+* get byte with no increment
+       mov  *r3, r1                            ; get stream pointer
+       movb *r1, r0                            ; get byte from current run
+       b    *r11                               ; and return
+
+getb1inc:
+* get byte with increment
+       mov  *r3, r1                            ; get stream pointer
+       movb *r1+, r0                           ; get byte from current run
+       mov  r1, *r3                            ; write new value back
+       b    *r11                               ; and return
+
+nostream:
+       movb r2,r0                              ; return (r2 is expected to be zero!)
+       b    *r11
+
+getb3:
+* count is zero, need to get a new command
+       mov  *r3, r1                            ; get pointer to stream
+       clr  r2                                 ; prepare r2
+       movb *r1+, r2                           ; get new count byte
+       jeq  nostream                           ; was zero
+       jgt  getb4                              ; if high bit is clear (no >80)
+
+       coc  @dat40,r2                          ; check for 40 (indicates 2 byte reference)
+       jeq  getb3double
+
+* get single byte back reference
+       andi r2, >3f00                          ; mask it
+       swpb r2                                 ; store in the lsbyte
+       dec  r2                                 ; we are going to consume one byte below,  and we know it's at least 4
+       mov  r2, @4(r3)                         ; write it to count
+       clr  r2                                 ; prepare msb
+       movb *r1+, r2                           ; get backref pointer
+       swpb r2                                 ; put in correct order
+       a    @6(r3),r2                          ; add stream base, r2 now has the correct address
+       jmp  getb3fin
+
+getb3double:
+       andi r2, >3f00                          ; mask it
+       swpb r2                                 ; store in the lsbyte
+       dec  r2                                 ; we are going to consume one byte below,  and we know it's at least 4
+       mov  r2, @4(r3)                         ; write it back
+       movb *r1+, r2                           ; get backref pointer (can't use mov,  might be misaligned)
+       swpb r2
+       movb *r1+, r2
+       swpb r2                                 ; get back into correct order
+       a    @songad, r2                        ; make into a pointer
+
+getb3fin:
+       movb *r2+, r0                           ; get back-referenced byte
+       mov  r2, @2(r3)                         ; and store back reference pointer
+       mov  r1, *r3                            ; and save stream pointer
+       b    *r11                               ; and return
+
+getb4:
+* >80 is not set, check for just >40
+       coc  @dat40, r2
+       jeq  getb5                              ; it's set, so go process that
+
+* neither bit is set, so it's just a plain run
+       swpb r2                                 ; fix byte order (assumes no corruption,  lsbyte is already zero)
+       movb *r1+, r0                           ; get byte from current run
+       dec  r2                                 ; count down - no need to test here
+       mov  r2, @4(r3)                         ; save count
+       mov  r1, *r3                            ; save pointer
+       clr  @2(r3)                             ; make sure the streamref is zeroed
+       b    *r11                               ; and return
+
+getb5:
+* >40 is set - set up for a repeated character
+       andi r2, >3f00                          ; mask it
+       swpb r2                                 ; put in the correct byte
+       dec  r2                                 ; count down the one we are going to take
+       mov  r2,@4(r3)                          ; save the result
+       movb *r1, r0                            ; get the appropriate byte - note no increment!
+       mov  r1,*r3                             ; save it (necessary because we incremented above)
+       seto @2(r3)                             ; set the reference to >ffff
+       b    *r11                               ; and return
+
+
+* start a new tune,  with the pointer to the module in r1, and index of tune in r2 (usually 0)
+stinit:
+       mov  r1,@songwp                         ; save the address in our workspace's R0
+       mov  r2,@songwp+6                       ; save the index in our workspace's R3
+       lwpi songwp
+       li   r1, 12
+       li   r2, strm
+       mov  r0, @songad                        ; save it for later
+       mov  *r0, r0                            ; point to the table of pointers
+       li   r4,24                              ; 24 bytes per table
+       mpy  r3,r4                              ; get the offset to the requested stream table (into r4,r5)
+       a    r5,r0                              ; add it in
+       a    @songad, r0                        ; make a memory pointer
+sti1:
+       mov  *r0+, *r2                          ; get stream offset
+       a    @songad, *r2                       ; make it a pointer - when all four voices point to zero,  the tune is over
+       mov  *r2,@6(r2)                         ; copy into stream base pointer
+       inct r2
+       clr  *r2+                               ; clear reference
+       clr  *r2+                               ; clear count
+       inct r2                                 ; skip stream base pointer
+       dec  r1
+       jne  sti1
+
+       clr  *r2+                               ; clear four time counters
+       clr  *r2+
+       clr  *r2+
+       clr  *r2+
+
+       clr  *r2+                               ; clear four timer override counters
+       clr  *r2+
+       clr  *r2+
+       clr  *r2+
+
+* put sanish values in the user feedback registers
+       seto r7                                 ; playing flag
+       seto r9                                 ; volume bytes
+       seto r10
+       clr  r12                                ; tone words
+       clr  r13
+       clr  r14
+       clr  r15
+
+       lwpi >8300                              ; c workspace
+       b    *r11                               ; back to caller
+
+* call to stop the tune or initialize to silence
+* uses r0, r1
+ststop:
+       lwpi songwp
+
+       li   r1, 52                             ; 12*4 + 4
+       li   r0, strm
+sts1:
+       clr  *r0+                               ; get stream offset
+       dec  r1
+       jne  sts1
+
+       clr  r7                                 ; clear playing flag
+       lwpi >8300                              ; c workspace
+       b    *r11                               ; back to caller
+
+
+dat80:
+       data >8000
+dat40:
+       data >4000
+dat01:
+       data >0001
+tonemk:
+       data >80a0, >c0e0
+volmk:
+       data >90b0, >d0f0
+specdt:
+       data >4142, >4300
+
+* call every vblank to update the music
+* intended to be called from vblank hook - returns with
+* the workspace changed to songwp
+stplay:
+       equ  $
+timingin:
+** temp hack - measuring time **
+* li r0, >0487
+* movb r0, @>8c02
+* swpb r0
+* movb r0, @>8c02
+*********************************
+
+       mov  r11, @retad                        ; save return address
+       lwpi songwp                             ; get 'our' workspace
+
+* seto @scrnto    * reset the screen timeout (and make odd)
+
+       clr  r7                                 ; flag for caller - if 0,  the song is over (songwp+14)
+
+       clr  r4                                 ; counter for 4 voices
+       li   r5, strm                           ; pointing to first stream object
+       li   r6, tmcnt                          ; pointing to first time counter
+
+stpl1:
+       mov  @64(r5), r0                        ; test time stream pointer (stream 8,  8 bytes per stream,  8*8)
+       jeq  stpl2                              ; skip if empty
+
+       seto r7                                 ; found valid data,  flag for caller
+
+       dec  *r6                                ; decrement timer
+       joc  stpl2                              ; was not zero,  next loop (this will catch 0 -> -1, as desired)
+
+stplx1:
+       mov  r5, r3
+       ai   r3, 64                             ; pointer to time stream (stream 8)
+
+       mov  @8(r6),r0                          ; tmocnt
+       jeq  stplx2                             ; no override active
+
+       dec  @8(r6)                             ; tmocnt (count down)
+       jmp  postld                             ; go get the data
+
+stplx2:
+       bl   @getbyte                           ; get a compressed byte
+       movb r0, r0                             ; test the result
+       jne  stpl3                              ; was not zero
+
+       clr  *r3                                ; zero the timestream pointer
+       jmp  stpl2                              ; next loop
+
+stpl3:
+       clr  r8
+       movb r0, r8                             ; save the command
+
+       ci   r8,>7a00                           ; test for special range
+       jl   stlp3b
+       jeq  stshrt
+       ci   r8,>7f00
+       jh   stlp3b
+
+       ci   r8,>7d00
+       jl   stborc
+
+       clr  @16(r6)                            ; tmovr
+       movb @specdt,@16(r6)                    ; was >7d,>7e,>7f
+       ai   r8,->7c00
+       swpb r8
+       mov  r8,@8(r6)                          ; tmocnt
+       jmp  postld
+
+stborc:
+       clr  @16(r6)                            ; tmovr
+       movb @specdt+1,@16(r6)                  ; was >7b or >7c
+       ai   r8,->7a00
+       swpb r8
+       mov  r8,@8(r6)                          ; tmocnt
+       jmp  postld
+
+stshrt:
+       clr  @16(r6)                            ; tmovr
+       movb @specdt+2,@16(r6)                  ; was a >7a
+       mov  @dat01,@8(r6)                      ; tmocnt
+
+postld:
+       movb @16(r6),r8                         ; tmovr - get the override byte
+
+stlp3b:
+       coc  @dat80, r8                         ; check for tone
+       jne  stpl4                              ; not set,  skip
+
+       mov  r5, r3                             ; base stream is tones
+       clr  r0                                 ; prepare for tone index (not needed if noise)
+       bl   @getbyte                           ; get it
+
+       ci   r4, 3                              ; check for noise channel
+       jne  sttone
+
+* noise channel
+       socb @tonemk+3, r0                      ; or in the sound command nibble (we know we are on channel 3, save some code+time)
+       movb r0, @>8400                         ; move to the sound chip
+       swpb r0                                 ; swap data so we can save it off
+       jmp  stpl4a
+
+sttone:
+       swpb r0                                 ; get into correct byte
+       sla  r0,1                               ; make index
+       mov  @songad,r1                         ; we need this address twice
+       a    r1,r0                              ; make pointer
+       inct r1                                 ; pointer to the frequency table
+       a    *r1,r0                             ; and add the offset to the pointer table
+       mov  *r0, r0                            ; get the frequency data
+       socb @tonemk(r4), r0                    ; or in the sound command nibble
+       movb r0, @>8400                         ; move to the sound chip
+       swpb r0                                 ; swap data so we can save it off
+       movb r0, @>8400                         ; move the second byte
+
+stpl4a:
+       sla  r4,1                               ; make an index
+       mov  r0,@songwp+24(r4)                  ; save it (r12->r15)
+       srl  r4,1                               ; change it back
+
+stpl4:
+       coc  @dat40, r8                         ; check for volume
+       jne  stpl5
+
+       mov  r5, r3
+       ai   r3, 32                             ; 4 streams up,  4*8
+       bl   @getbyte                           ; get it
+       socb @volmk(r4), r0                     ; or in the sound command nibble
+       movb r0, @>8400                         ; move to the sound chip
+       movb r0, @songwp+18(r4)                 ; save it off (r9->r10)
+
+stpl5:
+       andi r8, >3f00                          ; mask off the count
+       swpb r8                                 ; make int
+       dec  r8                                 ; decement for this tick
+       mov  r8, *r6                            ; save it off
+
+stpl2:
+       ai   r5, 8                              ; next stream struct
+       inct r6                                 ; next timer
+       inc  r4                                 ; next loop
+       ci   r4, 4                              ; are we done?
+       jne  stpl1                              ; not yet
+
+** temp hack - measuring time **
+* li r0, >0287
+* movb r0, @>8c02
+* swpb r0
+* movb r0, @>8c02
+*********************************
+
+       mov  @retad, r11                        ; get return address back
+
+timingout:
+       b    *r11                               ; now done 1 tick
+
+* end
+
+********************************************************************************
+* 
+* Constants
+* 
+const:
+       byte >00,>01,>ff,>fe,>02,>04,>08,>0c
+       byte >10,>14,>18,>20,>a0,>b0,>c0,>e8
+       byte >f0,>f8
+
+*******************************************************************************
+* 
+* Orchids/conditions
+* 
+cndnon:
+       equ  0                                  ; White: no condition / cure all
+cndimm:
+       equ  1                                  ; Red: immunity
+cndspd:
+       equ  2                                  ; Blue: speed
+cndpar:
+       equ  3                                  ; Yellow: sickness / paralysis
+cndcnf:
+       equ  4                                  ; Purple: confusion
+
+orcclr:
+       byte 15,6,4,10,13
+
+********************************************************************************
+* 
+* Scores
+* 
+* Stored as low-endian 6 byte digit sequences
+* 
+       even 
+score:
+       byte 0,0,0,0,0,0                        ; Score current player
+hscore:
+       byte 0,0,0,1,0,0                        ; High score
+lscore:
+       byte 0,0,0,0,0,0                        ; Last score
+dspbuf:
+       bss  6                                  ; Display buffer
+sc0010:
+       byte 0,1,0,0,0,0                        ; 10 points
+sc0025:
+       byte 5,2,0,0,0,0                        ; 25 points
+sc0050:
+       byte 0,5,0,0,0,0                        ; 50 points
+sc0075:
+       byte 5,7,0,0,0,0                        ; 75 points
+sc0100:
+       byte 0,0,1,0,0,0                        ; 100 points
+itmscr:
+       data sc0010,sc0010,sc0010,sc0010
+       data sc0025,sc0025,sc0025,sc0025
+       data sc0050,sc0050,sc0075,sc0075
+       data sc0100,sc0100,sc0100,sc0100
+
+********************************************************************************
+* 
+* Sprite attributes
+* 
+* General attribute layout:
+* 0-2: man (3 sprites)
+* 3: unused
+* 4-7: enemy 1
+* 8-11: enemy 2
+* 12-15: enemy 3
+* 16-19: enemy 4
+* 20-23: enemy 5
+* No matter the size of the actual enemy,
+* the sticks and puffs always use 2x2 sprites,
+* so we allocate four sprites for each enemy.
+* 
+* General pattern layout:
+* 0-2: man (3 sprites)
+* 3: empty
+* 4-31: enemies (allocated depending on enemy size)
+* 32-47: sticks
+* 48-63: puffs
+
+* Initialization of Sabreman
+manatt:
+       .ifeq seeend,1
+       byte >20,>78,>00,>0f                    ; Man top
+       byte >30,>78,>04,>0f                    ; Man bottom
+       .else 
+       byte >60,>78,>00,>0f                    ; Man top
+       byte >70,>78,>04,>0f                    ; Man bottom
+       .endif 
+       byte >c0,>00,>08,>0f                    ; Sword
+
+********************************************************************************
+* 
+* Screen sprite layouts
+* 
+* Each definition starts with one word specifying the number of sprites, n,
+* followed by n sprite definitions.
+* 
+* Sprite definition structure
+sdenl:
+       equ  0                                  ; Pointer to enemy definition list
+sdsz:
+       equ  2                                  ; Size, see above
+sdatt:
+       equ  4                                  ; Attribute index (0-31)
+sdpat:
+       equ  5                                  ; Pattern attribute (0,4,8,...)
+sdsize:
+       equ  6                                  ; Structure size
+
+* Layout A: 3 small, 1 medium 32x16, 1 medium 16x32
+sprla:
+       data 5
+       data ep1616,sz1616,>0410
+       data ep1616,sz1616,>0820
+       data ep1616,sz1616,>0c30
+       data ep3216,sz3216,>1040
+       data ep1632,sz1632,>1460
+
+* Layout B: 1 small, 1 medium 32x16, 1 large
+sprlb:
+       data 3
+       data ep1616,sz1616,>0410
+       data ep3232,sz3232,>0c40
+       data ep3216,sz3216,>0820
+
+* Layout C: 1 small, 1 medium 16x32, 1 large
+sprlc:
+       data 3
+       data ep1616,sz1616,>0410
+       data ep3232,sz3232,>0c40
+       data ep1632,sz1632,>0820
+
+* Layout D: 1 small, 2 medium 32x16, 1 medium 16x32
+sprld:
+       data 4
+       data ep1616,sz1616,>0410
+       data ep3216,sz3216,>0820
+       data ep3216,sz3216,>0c40
+       data ep1632,sz1632,>1060
+
+* Layout E: 1 small, 1 medium 32x16, 1 large (wolf)
+sprle:
+       data 3
+       data ep1616,sz1616,>0410
+       data epwolf,sz3232,>0c40
+       data ep3216,sz3216,>0820
+
+* Layout F: 1 large (guardian)
+sprlf:
+       data 1
+       data epguar,sz3232,>0410
+
+* Layout G: 1 medium (zulu), 1 medium 32x16, 1 medium 16x32
+sprlg:
+       data 3
+       data epzulu,sz1632,>0410
+       data ep3216,sz3216,>0830
+       data ep1632,sz1632,>0c50
+
+* Animation of sabreman
+anilft:
+       data man0l0,man1l0,man2l0,man1l0
+anilfs:
+       data man3l0,man6l0,man4l0,man7l0,man5l0,man8l0,man4l0,man7l0
+anirgt:
+       data man0r0,man1r0,man2r0,man1r0
+anirgs:
+       data man3r0,man6r0,man4r0,man7r0,man5r0,man8r0,man4r0,man7r0
+aniup:
+       data man0u0,man1u0,man2u0,man1u0
+anidwn:
+       data man0d0,man1d0,man2d0,man1d0
+
+********************************************************************************
+* 
+* Enemies
+* 
+* Enemy structure
+* 
+enattr:
+       equ  0                                  ; Pointer to sprite attributes
+enpat:
+       equ  2                                  ; Pattern attribute (0,4,8,...) (MSB)
+ensz:
+       equ  4                                  ; Size, see below
+enlst:
+       equ  6                                  ; Pointer to enemy definition list
+enhgt:
+       equ  8                                  ; Original sprite height (byte)
+enwdt:
+       equ  9                                  ; Original sprite width (byte)
+entype:
+       equ  10                                 ; Enemy type
+enstat:
+       equ  12                                 ; Enemy status (-1 = inactive, 0 = appear, 1 = visible, 2 = disappear)
+enani:
+       equ  14                                 ; Animation counter
+endy:
+       equ  16                                 ; Y movement direction (byte)
+endx:
+       equ  17                                 ; X movement direction (byte)
+endy0:
+       equ  18                                 ; Original Y movement direction (byte)
+endx0:
+       equ  19                                 ; Original X movement direction (byte)
+ensize:
+       equ  20                                 ; Structure size
+
+* Enemy sizes
+sz1616:
+       equ  0                                  ; 1x1 sprite
+sz3216:
+       equ  1                                  ; 2x1 sprites
+sz1632:
+       equ  2                                  ; 1x2 sprites
+sz3232:
+       equ  3                                  ; 2x2 sprites
+
+* Enemy status
+esinac:
+       equ  -1                                 ; Inactive
+esappr:
+       equ  0                                  ; Appear (sticks)
+esvisi:
+       equ  1                                  ; Visible
+esdsap:
+       equ  2                                  ; Disappear (puffs)
+
+* List of max 5 enemy structures followed by zero.
+enmlst:
+       bss  nenems*ensize
+       data >0000
+
+********************************************************************************
+* 
+* Enemy definitions
+* 
+* First word is number of enemies, followed by a list of enemy definitions
+* Each enemy consists of a pointer to the pattern
+* followed by the original width and height of the sprite.
+* 
+edpat:
+       equ  0                                  ; Pattern pointer
+edhgt:
+       equ  2                                  ; Original height
+edwdt:
+       equ  3                                  ; Original width
+eddy:
+       equ  4                                  ; Initial Y movement direction
+eddx:
+       equ  5                                  ; Initial X movement direction
+edtype:
+       equ  6                                  ; Enemy type
+edsize:
+       equ  8                                  ; Structure size
+
+etbat:
+       equ  0
+etinse:
+       equ  1
+etmant:
+       equ  2
+etspid:
+       equ  3
+etearw:
+       equ  4
+etfrog:
+       equ  5
+etliza:
+       equ  6
+etsnak:
+       equ  7
+etrat:
+       equ  8
+etmonk:
+       equ  9
+etparr:
+       equ  10
+etzulu:
+       equ  11
+etfire:
+       equ  12
+etscor:
+       equ  13
+etbird:
+       equ  14
+etskun:
+       equ  15
+ethipp:
+       equ  16
+etboar:
+       equ  17
+etrhin:
+       equ  18
+etwolf:
+       equ  19
+etguar:
+       equ  20
+
+* 16x16
+ep1616:
+       data 3                                  ; Number of enemies
+* Bat
+       data bat1                               ; Pattern pointer
+       byte 16,16,1,1                          ; Height, width, dy, dx
+       data etbat
+* Insect
+       data insec1
+       byte 16,16,1,-1
+       data etinse
+* Mantise
+       data manti1
+       byte 16,16,-1,1
+       data etmant
+* 32x16
+ep3216:
+       data 6
+* Spider
+       data spid10
+       byte 16,24,-1,-1
+       data etspid
+* Earwig
+       data earw10
+       byte 16,24,1,1
+       data etearw
+* Frog
+       data frog10
+       byte 12,24,1,-1
+       data etfrog
+* Lizard
+       data liza10
+       byte 13,24,-1,1
+       data etliza
+* Snake
+       data snak10
+       byte 13,24,-1,-1
+       data etsnak
+* Rat
+       data rat10
+       byte 9,24,1,1
+       data etsnak
+* 16x32
+ep1632:
+       data 2
+* Monkey
+       data monk10
+       byte 20,16,1,1
+       data etmonk
+* Parrot
+       data parr10
+       byte 19,16,1,-1
+       data etparr
+* Zulu
+       data zulu10
+       byte 22,16,-1,1
+       data etzulu
+* Fire
+       data fire20
+       byte 20,16,-1,-1
+       data etfire
+* 32x32
+ep3232:
+       data 6
+* Scorpion
+       data scor10
+       byte 21,24,-1,-1
+       data etscor
+* Bird
+       data bird10
+       byte 18,24,1,1
+       data etbird
+* Skunk
+       data skun10
+       byte 20,24,1,-1
+       data etskun
+* Hippo
+       data hipp10
+       byte 19,32,0,-1
+       data ethipp
+* Wild boar
+       data boar10
+       byte 18,32,0,1
+       data etboar
+* Rhino
+       data rhin10
+       byte 19,32,0,-1
+       data etrhin
+epwolf:
+       data 1
+* Wolf/wulf
+       data wolf10
+       byte 23,32,0,1
+       data etwolf
+* 32x32
+epguar:
+       data 1
+* Guardian
+       data guar10
+       byte 32,32,0,0
+       data etguar
+epzulu:
+       data 1
+* Zulu
+       data zulu10
+       byte 22,16,-1,1
+       data etzulu
+
+********************************************************************************
+* 
+* Amulet flags
+* 
+amupc1:
+       data >0000
+amupc2:
+       data >0000
+amupc3:
+       data >0000
+amupc4:
+       data >0000
+
+****************************************
+* 
+* Orchid maps
+* 
+orcfr0:
+       data >ffff,>ffff                ;
+       data >0102,>ffff                ;
+orcfr1:
+       data >ffff,>ffff                ;
+       data >0304,>ffff                ;
+orcfr2:
+       data >ffff,>ffff                ;
+       data >0506,>ffff                ;
+orcfr3:
+       data >ffff,>ffff                ;
+       data >0708,>ffff                ;
+orcfr4:
+       data >ffff,>ffff                ;
+       data >090a,>ffff                ;
+orcfr5:
+       data >0b0c,>ffff                ;
+       data >0d0e,>ffff                ;
+orcfr6:
+       data >0f10,>ffff                ;
+       data >1112,>ffff                ;
+orcfr7:
+       data >2526,>27ff                        ; Full orchid
+       data >1617,>28ff                ;
+orcfr8:
+       data >0f10,>00ff                ;
+       data >1112,>00ff                ;
+orcfr9:
+       data >0b0c,>ffff                ;
+       data >0d0e,>ffff                ;
+orcfra:
+       data >0000,>ffff                ;
+       data >090a,>ffff                ;
+orcfrb:
+       data >ffff,>ffff                ;
+       data >0708,>ffff                ;
+orcfrc:
+       data >ffff,>ffff                ;
+       data >0506,>ffff                ;
+orcfrd:
+       data >ffff,>ffff                ;
+       data >0304,>ffff                ;
+orcfre:
+       data >ffff,>ffff                ;
+       data >0102,>ffff                ;
+orcwhi:
+       data >2526,>27ff                ;
+       data >1617,>28ff                ;
+orcred:
+       data >1314,>15ff                ;
+       data >1617,>18ff                ;
+orcblu:
+       data >191a,>1bff                ;
+       data >1617,>1cff                ;
+orcyel:
+       data >1d1e,>1fff                ;
+       data >1617,>20ff                ;
+orcpur:
+       data >2122,>23ff                ;
+       data >1617,>24ff                ;
+
+********************************************************************************
+* 
+* Sound player variables
+* 
+sndct0:
+       data 0                                  ; Sound player counter channel 0
+sndct1:
+       data 0                                  ; Sound player counter channel 1
+sndct2:
+       data 0                                  ; Sound player counter channel 2
+sndct3:
+       data 0                                  ; Sound player counter channel 3
+sndrp0:
+       data 0                                  ; Sound player repeat counter channel 0
+sndrp1:
+       data 0                                  ; Sound player repeat counter channel 1
+sndrp2:
+       data 0                                  ; Sound player repeat counter channel 2
+sndrp3:
+       data 0                                  ; Sound player repeat counter channel 3
+
+********************************************************************************
+* 
+* Sound data
+* 
+sndsta:
+       byte >08,>8d,>17,>91,>aa,>2f,>b6,>e4,>f6,>03 ; d21, d12, w0
+       byte >02,>90,>f8,>03
+       byte >04,>91,>ac,>1f,>ff,>06            ; A12
+       byte >03,>92,>a1,>28,>06                ; F12
+       byte >02,>ac,>1f,>06                    ; A12
+       byte >07,>8c,>1f,>91,>aa,>2f,>e6,>f4,>03 ; A11, D12, W2
+       byte >02,>90,>f6,>03
+       byte >04,>91,>ac,>1f,>ff,>06            ; A12
+       byte >07,>8c,>1a,>91,>a1,>28,>e4,>f6,>03 ; C21, F12, W0
+       byte >02,>90,>f8,>03
+       byte >04,>91,>ac,>1f,>ff,>06            ; A12
+       byte >07,>8d,>17,>91,>aa,>2f,>e4,>f6,>03 ; D21, D12, W0
+       byte >02,>90,>f8,>03
+       byte >04,>91,>ac,>1f,>ff,>06            ; A12
+       byte >03,>92,>a1,>28,>06                ; F12
+       byte >02,>ac,>1f,>06                    ; A12
+       byte >07,>8c,>1f,>91,>aa,>2f,>e6,>f4,>03 ; A11, D12, W2
+       byte >02,>90,>f6,>03
+       byte >04,>91,>ac,>1f,>ff,>06            ; A12
+       byte >05,>8c,>1a,>91,>a1,>28,>03        ; C21, F12
+       byte >01,>90,>03
+       byte >03,>91,>ac,>1f,>06                ; A12
+       byte >07,>8d,>17,>91,>aa,>2f,>e4,>f6,>03 ; D21, D12, W0
+       byte >02,>90,>f8,>03
+       byte >04,>91,>ac,>1f,>ff,>06            ; A12
+       byte >05,>80,>14,>91,>a1,>28,>03        ; F21, F12
+       byte >01,>90,>03
+       byte >03,>91,>ac,>1f,>06                ; A12
+       byte >07,>8c,>1f,>91,>aa,>2f,>e6,>f4,>03 ; A11, D12, W2
+       byte >02,>90,>f6,>03
+       byte >04,>91,>ac,>1f,>ff,>06            ; A12
+       byte >07,>80,>14,>91,>a1,>28,>e4,>f6,>03 ; F21, F12, W0
+       byte >02,>90,>f8,>03
+       byte >04,>91,>ac,>1f,>ff,>06            ; A12
+       byte >07,>8d,>17,>91,>aa,>2f,>e4,>f6,>03 ; D21, D12, W0
+       byte >02,>90,>f8,>03
+       byte >04,>91,>ac,>1f,>ff,>06            ; A12
+       byte >03,>92,>a1,>28,>06                ; F12
+       byte >02,>ac,>1f,>06                    ; A12
+       byte >04,>9f,>bf,>df,>ff,>00
+
+sndwlk:
+       byte >02,>e6,>f4,>01                    ; W2
+       byte >01,>f8,>01
+       byte >01,>fc,>01
+       byte >01,>ff,>01
+       byte >02,>e4,>f4,>01                    ; W0
+       byte >01,>f8,>01
+       byte >01,>fc,>01
+       byte >01,>ff,>00
+
+sndapp:
+       byte >03,>8c,>1f,>92,>01                ; A11
+       byte >02,>85,>1c,>01                    ; B11
+       byte >02,>84,>19,>01                    ; C#21
+       byte >02,>88,>16,>01                    ; D#21
+       byte >02,>85,>1c,>01                    ; B11
+       byte >02,>84,>19,>01                    ; C#21
+       byte >02,>88,>16,>01                    ; D#21
+       byte >02,>80,>14,>01                    ; F21
+       byte >02,>84,>19,>01                    ; C#21
+       byte >02,>88,>16,>01                    ; D#21
+       byte >02,>80,>14,>01                    ; F21
+       byte >02,>8d,>11,>01                    ; G21
+       byte >02,>88,>16,>01                    ; D#21
+       byte >02,>80,>14,>01                    ; F21
+       byte >02,>8d,>11,>01                    ; G21
+       byte >02,>8e,>0f,>01                    ; A21
+       byte >02,>80,>14,>01                    ; F21
+       byte >02,>8d,>11,>01                    ; G21
+       byte >02,>8e,>0f,>01                    ; A21
+       byte >02,>82,>0e,>01                    ; B21
+       byte >01,>9f,>00
+
+sndhit:
+       byte >03,>ab,>06,>ba,>01                ; C42
+       byte >03,>a5,>05,>b8,>01                ; E42
+       byte >03,>a7,>04,>b6,>01                ; G42
+       byte >03,>a5,>03,>b4,>01                ; C52
+       byte >03,>aa,>02,>b2,>01                ; E52
+       byte >03,>a4,>02,>b0,>01                ; G52
+       byte >03,>ab,>01,>b2,>01                ; C62
+       byte >01,>bf,>00
+
+snditm:
+       byte >03,>cf,>07,>d2,>08                ; A33
+       byte >01,>d4,>08
+       byte >01,>d6,>06
+       byte >01,>d8,>06
+       byte >01,>da,>04
+       byte >01,>dc,>04
+       byte >01,>de,>02
+       byte >01,>df,>00
+
+snddie:
+       byte >03,>cb,>06,>d0,>02                ; C43
+       byte >02,>c1,>07,>02                    ; B33
+       byte >02,>c8,>07,>02                    ; A#33
+       byte >02,>cf,>07,>02                    ; A33
+       byte >02,>c7,>08,>02                    ; G#33
+       byte >02,>cf,>08,>02                    ; G33
+       byte >02,>c7,>09,>02                    ; F#33
+       byte >02,>c0,>0a,>02                    ; F33
+       byte >02,>ca,>0a,>02                    ; E33
+       byte >02,>c4,>0b,>02                    ; D#33
+       byte >02,>ce,>0b,>02                    ; D33
+       byte >02,>ca,>0c,>02                    ; C#33
+       byte >02,>c6,>0d,>02                    ; C33
+       byte >02,>c2,>0e,>02                    ; B23
+       byte >02,>c0,>0f,>02                    ; A#23
+       byte >02,>ce,>0f,>02                    ; A23
+       byte >02,>cd,>10,>02                    ; G#23
+       byte >02,>cd,>11,>02                    ; G23
+       byte >02,>ce,>12,>02                    ; F#23
+       byte >02,>c0,>14,>02                    ; F23
+       byte >02,>c3,>15,>02                    ; E23
+       byte >02,>c8,>16,>02                    ; D#23
+       byte >02,>cd,>17,>02                    ; D23
+       byte >02,>c4,>19,>02                    ; C#23
+       byte >02,>cc,>1a,>02                    ; C23
+       byte >01,>df,>00
+
+snddea:
+       byte >09,>8c,>1a,>90,>ab,>23,>b2,>cf,>2c,>d4,>20 ; c21, g12, d#13
+       byte >02,>80,>1e,>10                    ; A#11
+       byte >02,>8b,>21,>10                    ; G#11
+       byte >06,>8b,>23,>aa,>2f,>ca,>38,>20    ; G11, D12, B03
+       byte >02,>81,>28,>10                    ; F11
+       byte >02,>8f,>2c,>10                    ; D#11
+       byte >06,>8a,>2f,>a1,>28,>ca,>38,>20    ; D11, F12, B03
+       byte >02,>8a,>38,>20                    ; B01
+       byte >06,>87,>35,>af,>2c,>cb,>23,>20    ; C11, D#12, G13
+       byte >03,>91,>b3,>d5,>20
+       byte >03,>92,>b4,>d6,>20
+       byte >03,>93,>b5,>d7,>20
+       byte >03,>9f,>bf,>df,>00
+
+sndorc:
+       byte >03,>c9,>3f,>d2,>01                ; A03
+       byte >02,>cb,>23,>01                    ; G13
+       byte >02,>c0,>14,>01                    ; F23
+       byte >02,>c4,>0b,>01                    ; D#33
+       byte >02,>c5,>06,>01                    ; C#43
+       byte >03,>9f,>bf,>df,>00
+
+* From Blasto
+sndend:
+       byte >04,>9f,>bf,>df,>ff,>01
+       byte >03,>ca,>2f,>d1,>0c                ; D13
+       byte >02,>c7,>2a,>0c                    ; E13
+       byte >02,>cd,>25,>0c                    ; F#13
+       byte >08,>8f,>08,>93,>a0,>0f,>b3,>cb,>23,>1b ; g31, a#22, g13
+       byte >02,>cd,>25,>09                    ; F#13
+       byte >06,>80,>0f,>ad,>17,>cb,>23,>1b    ; A#21, D22, G13
+       byte >02,>cd,>1f,>09
+       byte >06,>8e,>0b,>ad,>11,>c0,>1e,>1b    ; D31, G22, A#13
+       byte >02,>cd,>1f,>09
+       byte >06,>8f,>08,>a0,>0f,>c0,>1e,>1b    ; G31, A#22, A#13
+       byte >02,>cb,>23,>09                    ; G13
+       byte >07,>8f,>07,>91,>ae,>0b,>c1,>28,>12 ; A31, D32, F13
+       byte >02,>8e,>0b,>06                    ; D31
+       byte >02,>80,>0a,>06                    ; F31
+       byte >02,>8f,>07,>06                    ; A31
+       byte >02,>8f,>05,>12                    ; D41
+       byte >06,>80,>0a,>a0,>0f,>ca,>2f,>12    ; F31, A#22, D13
+       byte >06,>8e,>0b,>ae,>0f,>c1,>28,>12    ; D31, A22, F13
+       byte >02,>8f,>05,>06                    ; D41
+       byte >02,>8f,>07,>06                    ; A31
+       byte >02,>80,>0a,>06                    ; F31
+       byte >02,>8e,>0b,>12                    ; D31
+       byte >03,>bf,>ca,>2f,>12                ; D13
+       byte >08,>8f,>08,>93,>a0,>0f,>b3,>cb,>23,>0c ; g31, a#22, g13
+       byte >02,>cd,>1f,>0c
+       byte >02,>cd,>25,>0c                    ; F#13
+       byte >06,>80,>0f,>ad,>17,>cb,>23,>1b    ; A#21, D22, G13
+       byte >02,>cd,>1f,>09
+       byte >06,>8e,>0b,>ad,>11,>c0,>1e,>1b    ; D31, G22, A#13
+       byte >02,>cd,>1f,>09
+       byte >06,>8f,>08,>a0,>0f,>c0,>1e,>12    ; G31, A#22, A#13
+       byte >01,>bf,>09
+       byte >02,>cc,>1a,>09                    ; C23
+       byte >08,>80,>0a,>92,>a0,>0f,>b3,>cd,>17,>0c ; f31, a#22, d23
+       byte >02,>8e,>0b,>0c                    ; D31
+       byte >02,>84,>0b,>0c                    ; D#31
+       byte >02,>80,>0a,>12                    ; F31
+       byte >02,>c0,>1e,>12                    ; A#13
+       byte >06,>87,>09,>ae,>0f,>cd,>17,>0c    ; F#31, A22, D23
+       byte >02,>8e,>0b,>0c                    ; D31
+       byte >02,>8a,>0a,>0c                    ; E31
+       byte >02,>87,>09,>12                    ; F#31
+       byte >02,>c0,>1e,>09                    ; A#13
+       byte >02,>cc,>1a,>09                    ; C23
+       byte >07,>8f,>08,>93,>a0,>0f,>cd,>17,>09 ; G31, A#22, D23
+       byte >01,>df,>09
+       byte >03,>cd,>17,>d0,>09                ; D23
+       byte >01,>df,>09
+       byte >07,>8e,>0b,>ad,>11,>cd,>17,>d0,>0c ; D31, G22, D23
+       byte >02,>cc,>1a,>0c                    ; C23
+       byte >02,>c0,>1e,>0c                    ; A#13
+       byte >06,>80,>0a,>ae,>0f,>cc,>1a,>09    ; F31, A22, C23
+       byte >01,>df,>09
+       byte >03,>cc,>1a,>d0,>09                ; C23
+       byte >01,>df,>09
+       byte >07,>86,>0d,>a0,>14,>cc,>1a,>d0,>0c ; C31, F22, C23
+       byte >02,>c0,>1e,>0c                    ; A#13
+       byte >02,>cd,>1f,>0c
+       byte >06,>84,>0b,>ad,>11,>c0,>1e,>0c    ; D#31, G22, A#13
+       byte >02,>cd,>1f,>0c
+       byte >02,>cb,>23,>0c                    ; G13
+       byte >06,>80,>0f,>a8,>16,>c0,>1e,>0c    ; A#21, D#22, A#13
+       byte >02,>cd,>1f,>0c
+       byte >02,>cb,>23,>0c                    ; G13
+       byte >06,>8e,>0b,>ad,>11,>cd,>1f,>09    ; D31, G22
+       byte >01,>df,>12
+       byte >03,>cd,>1f,>d2,>09
+       byte >04,>ae,>12,>ca,>2f,>12            ; F#22, D13
+       byte >03,>80,>0f,>90,>09                ; A#21
+       byte >02,>86,>0d,>09                    ; C31
+       byte >06,>8e,>0b,>ad,>11,>c0,>3c,>0c    ; D31, G22, A#03
+       byte >02,>c9,>3f,>0c                    ; A03
+       byte >02,>c0,>3c,>0c                    ; A#03
+       byte >06,>86,>0d,>a8,>16,>c7,>35,>0c    ; C31, D#22, C13
+       byte >02,>c0,>3c,>0c                    ; A#03
+       byte >02,>c7,>35,>0c                    ; C13
+       byte >06,>80,>0f,>ad,>17,>ca,>2f,>0c    ; A#21, D22, D13
+       byte >02,>c0,>3c,>0c                    ; A#03
+       byte >02,>c7,>35,>0c                    ; C13
+       byte >06,>8e,>0f,>ac,>1a,>ca,>2f,>0c    ; A21, C22, D13
+       byte >02,>c7,>2a,>0c                    ; E13
+       byte >02,>cd,>25,>0c                    ; F#13
+       byte >06,>8d,>17,>a0,>1e,>cb,>23,>0c    ; D21, A#12, G13
+       byte >02,>8d,>11,>0c                    ; G21
+       byte >02,>8e,>12,>0c                    ; F#21
+       byte >06,>8d,>11,>ad,>1f,>c7,>35,>0c    ; G21, C13
+       byte >02,>88,>16,>0c                    ; D#21
+       byte >02,>80,>14,>0c                    ; F21
+       byte >06,>8d,>11,>a0,>1e,>cb,>23,>48    ; G21, A#12, G13
+       byte >03,>9f,>bf,>df,>00
+
+********************************************************************************
+* 
+* Text
+* 
+txtsbw:
+       text 'SABRE WULF'
+txtjoy:
+       text '> JOYSTICK'
+txtkbd:
+       text '2 KEYBOARD'
+txtstd:
+       text '3 STANDARD COLORS'
+txtenh:
+       text '4 ENHANCED COLORS'
+txtfts:
+       text 'PRESS FIRE TO START'
+txtgmo:
+       text 'GAME OVER'
+txtcmp:
+       text 'ADVENTURE COMPLETED'
+txtycm:
+       text 'YOU COMPLETED  0/'
+
+txta01:
+       byte 22
+       text 'YOU HAVE NOT FOUND ANY'
+txta02:
+       byte 24
+       text 'PIECES OF THE AMULET YET'
+txta03:
+       byte 21
+       text 'YOU NEED TO FIND FOUR'
+txta04:
+       byte 16
+       text 'PIECES TO ESCAPE'
+
+txta11:
+       byte 25
+       text 'ONE PIECE IS ALL THAT YOU'
+txta12:
+       byte 10
+       text 'HAVE FOUND'
+txta13:
+       byte 22
+       text 'COLLECT THREE MORE AND'
+txta14:
+       byte 13
+       text 'OUTWARD BOUND'
+
+txta21:
+       byte 26
+       text 'TWO PIECES FOUND ARE YOURS'
+txta22:
+       byte 7
+       text 'TO KEEP'
+txta23:
+       byte 24
+       text 'THIS SCORE AGAIN IS WHAT'
+txta24:
+       byte 8
+       text 'YOU SEEK'
+
+txta31:
+       byte 19
+       text 'ONE PIECE MORE MUST'
+txta32:
+       byte 9
+       text 'YOU AMASS'
+txta33:
+       byte 23
+       text 'AND FIND THE KEEPER YOU'
+txta34:
+       byte 8
+       text 'MAY PASS'
+
+txta41:
+       byte 26
+       text 'FOUR PIECES FOUND HAVE NOW'
+txta42:
+       byte 10
+       text 'MADE WHOLE'
+txta43:
+       byte 24
+       text 'TO FIND THE CAVE MUST BE'
+txta44:
+       byte 9
+       text 'YOUR GOAL'
+
+txten1:
+       text 'THE NEXT'
+txten2:
+       text 'ADVENTURES OF SABREMAN'
+txten3:
+       text 'WILL BE CONTINUED IN'
+txten4:
+       text 'THE UNDER-WURLDE'
+
+***************************************************************

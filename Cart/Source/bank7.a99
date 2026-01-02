@@ -1,0 +1,927 @@
+boffs:
+       equ  >100                               ; Bank offset where data starts
+boffsl:
+       equ  >100                               ; Bank offset for highest bank
+bsize:
+       equ  >2000                              ; Bank size
+bdata:
+       equ  bsize-boffs                        ; Bank space for data and programs
+
+romcpp:
+       equ  >8320                              ; Address of ROM copy routine in PAD
+
+hstart:
+       equ  >a000                              ; High memory start
+
+***************************************************************
+*
+* Program stub
+*
+       bank 7,>6040
+       b    @cmain
+
+***************************************************************
+* 
+* Main program starts here
+* (loaded into highest ROM bank only)
+* 
+       bank 7,>6100
+cmain:
+       limi 0
+       lwpi >8300
+* Test for 32K RAM
+       li   r0,>1234
+       mov  r0,@hstart
+       c    @hstart,r0
+       jne  err32k
+* Copy ROM copy to scratch pad
+       li   r0,romcpp
+       li   r1,romcpy
+       li   r2,romcpe-romcpy
+cmain1:
+       mov  *r1+,*r0+
+       dect r2
+       jne  cmain1
+* Copy program bank 0
+       li   r12,datsbw
+       bl   @romcpp
+* Copy program bank 1
+       ai   r12,csize
+       bl   @romcpp
+* Run program
+run:
+       b    @hstart
+
+***************************************************************
+* 
+* ROM to RAM copy
+* 
+* r12: Contains address of copy info structure
+* 
+romcpy:
+       mov  @cbank(r12),r3                     ; Bank
+       jeq  romcp4                             ; Skip if null
+       li   r0,>6000                           ; Source address
+       a    @coffs(r12),r0                     ; Add offset in bank
+       mov  @clen(r12),r4                      ; Total bytes to copy
+       li   r2,bsize                           ; Max bytes to copy in bank
+       s    @coffs(r12),r2                     ; Bank size minus offset
+       mov  @cdest(r12),r1                     ; Destination address
+romcp1:
+       mov  *r3,*r3                            ; Select ROM bank
+romcp2:
+       movb *r0+,*r1+                          ; Copy byte to RAM
+       dec  r4
+       jeq  romcp4                             ; End of data?
+       dec  r2
+       jne  romcp2                             ; End of bank?
+       dect r3                                 ; Next bank
+       li   r2,bdata                           ; Max bytes to copy in bank
+       ci   r3,>6000                           ; Check for highest bank
+       jeq  romcp3
+       li   r0,>6000+boffs                     ; Reset source address
+       jmp  romcp1
+romcp3:
+       li   r0,>6000+boffsl                    ; Reset source address
+       jmp  romcp1
+romcp4:
+       seto @bank7                             ; Select highest ROM bank
+       b    *r11                               ; Return
+romcpe:
+       equ  $
+
+***************************************************************
+* 
+* Error - no 32K
+* 
+err32k:
+       li   r0,11*32+>4000                     ; VDP RAM write address
+       swpb r0
+       movb r0,@vdpwa                          ; Send low byte of VDP RAM write address
+       swpb r0
+       movb r0,@vdpwa                          ; Send high byte of VDP RAM write address
+* Display error message
+       li   r1,msg
+       li   r2,32
+err1:
+       movb *r1+,@vdpwd
+       dec  r2
+       jne  err1
+* Wait for Quit
+err2:
+       clr  r0                                 ; Test column 0
+       li   r12,>0024                          ; Address for column selection
+       ldcr r0,3                               ; Select column
+       li   r12,>0006                          ; Address to read rows
+       stcr r0,8
+       andi r0,>1100
+       jne  err2
+* Quit
+       lwpi >83e0
+       limi 2
+       blwp @>0000
+msg:
+       text ' 32K MEMORY EXPANSION REQUIRED. '
+
+***************************************************************
+* 
+* Copy info structure
+* 
+cbank:
+       equ  0                                  ; Bank select address
+coffs:
+       equ  2                                  ; Bank offset
+clen:
+       equ  4                                  ; Total size
+cdest:
+       equ  6                                  ; Destination address
+csize:
+       equ  8                                  ; Structure size
+
+* Sabre wulf
+datsbw:
+       data bank0,>0100,>1f00,>a000            ; Program bank 0
+       data bank1,>0100,>1f00,>c000            ; Program bank 1
+
+***************************************************************
+* 
+* Data section
+* 
+       aorg >6200
+
+***************************************************************
+* 
+* Loading screen colors
+* 
+lscrcl:
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>d1d1
+       data >11d1,>d1d1,>d1dd,>dddd
+       data >dddd,>dddd,>fdfd,>fdfd
+       data >dddd,>dddf,>ffff,>fddd
+       data >dddd,>dddd,>dfdf,>dffd
+       data >dddd,>dddd,>fdfd,>fdfd
+       data >111d,>1ddd,>dddd,>dddd
+       data >1111,>1111,>1d1d,>1d1d
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1f11,>f1f1,>f1f1,>f1f1
+       data >1111,>11f1,>f1f1,>f11f
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1131,>3131
+       data >1131,>3131,>3133,>1313
+       data >3133,>3333,>3333,>3113
+       data >1313,>1333,>3333,>3333
+       data >1111,>1113,>1313,>1313
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >d1d1,>d1d1,>d1d1,>d1d1
+       data >dddd,>dddd,>dddd,>ddfd
+       data >fdfd,>fdfd,>dfdf,>dfdf
+       data >dfdf,>dddd,>fdfd,>fdfd
+       data >fdfd,>dddd,>dfdf,>fdfd
+       data >dfdf,>fdfd,>fdfd,>fdfd
+       data >dfdf,>dfdf,>dfdf,>dddd
+       data >1ddd,>dddd,>dddd,>dddd
+       data >111d,>dddd,>dddd,>dddd
+       data >1111,>dddd,>dddd,>dddd
+       data >1111,>dddd,>dddd,>dddd
+       data >1111,>dddd,>dddd,>dddd
+       data >11d1,>dddd,>dddd,>dddd
+       data >11dd,>dddd,>dddd,>dddd
+       data >11dd,>dddd,>dddd,>dddd
+       data >11dd,>dddd,>dddd,>dddd
+       data >fdfd,>fdfd,>fdfd,>dddd
+       data >dfdf,>fdfd,>fddd,>fdfd
+       data >1d1d,>1ddd,>dddd,>dddd
+       data >1111,>111d,>1d1d,>1ddd
+       data >1111,>1111,>1131,>1111
+       data >3131,>3131,>1313,>3121
+       data >1313,>3133,>3333,>1311
+       data >3333,>3333,>3333,>3131
+       data >3113,>1313,>1313,>3333
+       data >1333,>3333,>3333,>3133
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >d1d1,>d1d1,>d1d1,>d1d1
+       data >fdfd,>fdfd,>fdfd,>fdfd
+       data >dfdf,>dfdf,>dfdd,>dddf
+       data >dfdf,>dfdf,>fdfd,>fdfd
+       data >fdfd,>dfdf,>ffff,>fddf
+       data >fdfd,>fddf,>dfdf,>dddd
+       data >dddd,>ddfd,>fdfd,>fdfd
+       data >dddd,>dddf,>ffff,>fddd
+       data >dddd,>dddd,>ffff,>ffdd
+       data >dddd,>ddfd,>dfff,>dffd
+       data >dddd,>fdff,>ffdf,>dddd
+       data >dddd,>dfdf,>dffd,>fdfd
+       data >dddd,>dddd,>dddd,>fddf
+       data >fdfd,>fdfd,>dfdf,>dfdf
+       data >dddf,>ffff,>fddd,>dddd
+       data >dddf,>dfff,>fdfd,>fdfd
+       data >dddd,>dddd,>dfdf,>dfdf
+       data >fdfd,>fdfd,>fddf,>dfdf
+       data >dddf,>dfdf,>fdfd,>fdfd
+       data >dddd,>dddd,>dddd,>dfdf
+       data >1d1d,>1d1d,>1d1d,>1d1d
+       data >2121,>2121,>2111,>1131
+       data >1131,>3131,>3131,>1313
+       data >3113,>3313,>3113,>1313
+       data >3333,>3113,>1221,>2222
+       data >1212,>2112,>1222,>1222
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>11d1,>d1d1
+       data >d1d1,>d1dd,>dddd,>dddd
+       data >fdfd,>dddd,>dddd,>ddfd
+       data >dfdf,>fdfd,>fdfd,>dddd
+       data >fddd,>dddf,>dfdf,>fdfd
+       data >dfdf,>fdfd,>fdfd,>dddd
+       data >dddd,>dddd,>dfdf,>dffd
+       data >fdfd,>fdfd,>fdfd,>fddf
+       data >dddd,>dddd,>fdfd,>fdfd
+       data >dddd,>fddf,>dffd,>fdfd
+       data >fdfd,>fdfd,>fdfd,>fdfd
+       data >ddfd,>fddf,>dfdf,>dfdf
+       data >fdfd,>dfdf,>fdfd,>dfdf
+       data >dfdf,>dfdf,>dfdf,>dfdf
+       data >dfdf,>dfdf,>dfdf,>dfdf
+       data >dddd,>ffff,>dfdf,>dfdf
+       data >fdfd,>dfdf,>fdfd,>fdfd
+       data >dfdf,>dffd,>fdfd,>fddf
+       data >dddd,>ddfd,>fdfd,>fdfd
+       data >fddd,>ddff,>ffdf,>dddd
+       data >dfdf,>dfdf,>dfdd,>dddd
+       data >1d1d,>1d1d,>1d1d,>1ddd
+       data >3121,>2121,>1111,>1111
+       data >3331,>3131,>2121,>2121
+       data >1212,>2122,>1212,>1212
+       data >1212,>1212,>2122,>2222
+       data >2122,>2212,>1212,>1212
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >d1d1,>d1d1,>d1d1,>d1d1
+       data >ddfd,>fdfd,>fdfd,>fdfd
+       data >dfff,>dfdf,>dffd,>fdfd
+       data >dddd,>dfdf,>dfdd,>dddd
+       data >fdfd,>fdfd,>fdfd,>fdfd
+       data >dddf,>dfdf,>dfdf,>dfdd
+       data >fdfd,>fdfd,>fdfd,>fdfd
+       data >dfdf,>dfdf,>dfdf,>dfdf
+       data >fdfd,>fddf,>dfdf,>dfdf
+       data >dfdf,>fddd,>dddd,>dddf
+       data >fdfd,>fdfd,>fdfd,>fdfd
+       data >dfdf,>dfdf,>dfdf,>dffd
+       data >dfdd,>dddd,>fdfd,>ffdf
+       data >dffd,>fdfd,>fdfd,>fdfd
+       data >dfdf,>dfdf,>dfdf,>dfdf
+       data >dffd,>fddd,>dddd,>ddfd
+       data >fdfd,>fdfd,>fdfd,>fddd
+       data >dfdf,>dfdf,>fddf,>dfdf
+       data >fdfd,>fddd,>ddfd,>fdfd
+       data >dfdf,>dfdf,>fddf,>dfdd
+       data >dddd,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>dddd,>dddd
+       data >1d1d,>1d1d,>1d1d,>1d1d
+       data >2121,>2121,>2121,>1212
+       data >1212,>2122,>2212,>1212
+       data >2222,>1212,>2112,>1212
+       data >1221,>1212,>1212,>1212
+       data >1111,>1111,>1111,>1111
+       data >1111,>1131,>3131,>3131
+       data >1111,>1111,>1111,>1111
+       data >1111,>111a,>b111,>1111
+       data >1111,>1111,>1111,>1111
+       data >d1d1,>d1d1,>dddd,>dddd
+       data >fdfd,>fdfd,>fdfd,>fdfd
+       data >fdfd,>fddd,>dddd,>dddf
+       data >dddf,>ffff,>fddd,>dddd
+       data >fdfd,>dfdf,>dfdd,>dddd
+       data >dddd,>dddd,>dddd,>fdfd
+       data >fdfd,>fdfd,>dfdf,>dfdf
+       data >dffd,>dddd,>ddfd,>fddf
+       data >dfdf,>dfdf,>fdfd,>ffff
+       data >dfdf,>dfdf,>dfdd,>dffd
+       data >fdfd,>fdfd,>fdfd,>dfff
+       data >fdfd,>fddd,>dddd,>ddfd
+       data >dfdf,>dfdf,>dddd,>fdfd
+       data >fdfd,>fdfd,>fdfd,>dfdf
+       data >dfdf,>dfdf,>dfdf,>dfdf
+       data >fdfd,>ffdf,>fdfd,>fddf
+       data >dddf,>dfdf,>fdfd,>fdfd
+       data >fdfd,>fdfd,>fdfd,>dddd
+       data >fdfd,>fddf,>dfdf,>dffd
+       data >ddff,>ffdd,>fdfd,>ddff
+       data >dddf,>dfdf,>dffd,>dfdf
+       data >fddf,>dfdf,>dfdf,>dddd
+       data >1d1d,>1d1d,>1d1d,>1111
+       data >1212,>2121,>2121,>1111
+       data >1221,>2121,>2112,>1212
+       data >2221,>2222,>2222,>2212
+       data >1212,>1212,>2112,>1212
+       data >1111,>1131,>3111,>1111
+       data >3131,>3113,>1331,>3113
+       data >1111,>1111,>3131,>1313
+       data >1111,>1111,>1111,>1111
+       data >d1d1,>d1d1,>d1d1,>d1d1
+       data >dddd,>dddd,>ddfd,>fdfd
+       data >dfdf,>dfdf,>dfdf,>dfdf
+       data >dfdf,>ffdf,>dfdf,>dfdf
+       data >dddd,>dddf,>dfff,>fdfd
+       data >dddd,>dddd,>fdff,>ffdf
+       data >fdfd,>fdfd,>dfdf,>dffd
+       data >dffd,>fdfd,>fdfd,>dfdf
+       data >dfdf,>fdfd,>fdfd,>fddd
+       data >dfdd,>dddd,>dfdf,>dfdf
+       data >ffff,>dffd,>fdfd,>fdfd
+       data >fddf,>dfdf,>dffd,>fdfd
+       data >fdfd,>fdfd,>fddf,>dfdf
+       data >ffdf,>dddd,>dddd,>dddd
+       data >dfdd,>dddd,>dddd,>dddd
+       data >dfdf,>dfdf,>dfdf,>dfdf
+       data >dfdf,>dfdd,>dddd,>ffff
+       data >fdfd,>dddd,>dddd,>ffff
+       data >dfdf,>dffd,>fdfd,>fddd
+       data >fdfd,>dddd,>dddf,>dffd
+       data >ffdf,>dddd,>dddf,>ffff
+       data >dffd,>fdfd,>dfdf,>fddf
+       data >1d1d,>1d1d,>1d1d,>1d1d
+       data >1111,>1111,>1111,>1111
+       data >2121,>2121,>2121,>2121
+       data >1212,>2112,>2212,>1221
+       data >8282,>8282,>2828,>2828
+       data >1212,>1212,>1212,>1221
+       data >3111,>1111,>2111,>1111
+       data >1331,>3131,>3131,>3131
+       data >1313,>3113,>3131,>1313
+       data >1111,>1111,>3113,>1313
+       data >d1d1,>d1d1,>d1d1,>d1d1
+       data >fdfd,>fdfd,>fdfd,>fdfd
+       data >dfdf,>dfdf,>dfdf,>dfdf
+       data >dfdf,>dfdd,>fdfd,>fdfd
+       data >dddd,>dddd,>ddff,>ffdf
+       data >dddd,>ddfd,>ffff,>dffd
+       data >fdfd,>fddf,>dffd,>fdff
+       data >dffd,>fdfd,>fddf,>dfdf
+       data >dfdf,>dfdf,>dfdf,>dfdf
+       data >dfdf,>dffd,>fdfd,>fdfd
+       data >fdfd,>fdfd,>fdfd,>fddf
+       data >fdfd,>fdfd,>fdfd,>fddd
+       data >dfdd,>fddf,>fddf,>dffd
+       data >dddd,>ffff,>ffdf,>dfdf
+       data >dddd,>dfdf,>fffd,>dfdf
+       data >dfdd,>ffff,>fffd,>fdfd
+       data >ffdf,>fddf,>dfdf,>dfdf
+       data >fffd,>fdfd,>fdfd,>fdfd
+       data >dddd,>fdfd,>fdfd,>fdfd
+       data >fdff,>dfdf,>dfdd,>dddd
+       data >dfdf,>dddd,>dddd,>fdff
+       data >dfdf,>dfdf,>fdfd,>fddf
+       data >1d1d,>1d1d,>1d1d,>1d1d
+       data >1111,>11a1,>f111,>1111
+       data >1111,>11a1,>f111,>1111
+       data >c181,>8181,>8181,>8181
+       data >2828,>2828,>8888,>8888
+       data >1212,>1212,>1211,>1111
+       data >1111,>1111,>1111,>3131
+       data >1131,>1131,>3131,>1313
+       data >3113,>1331,>1313,>3113
+       data >1331,>3113,>1313,>1331
+       data >d1d1,>d1d1,>d1d1,>d1d1
+       data >fdfd,>fdfd,>fdfd,>fdfd
+       data >dfdf,>dfdf,>dfdf,>dfdf
+       data >fddd,>dddd,>dddd,>dddd
+       data >fffd,>fddd,>dddd,>dddd
+       data >ffff,>dfdd,>dddd,>dddd
+       data >dfdf,>dddd,>dddd,>dddd
+       data >dddd,>ddfd,>fdfd,>fdfd
+       data >dfdf,>dfdf,>dfdf,>dffd
+       data >dfff,>ffdf,>dfdf,>dfdf
+       data >dfdf,>fdfd,>fdfd,>fdfd
+       data >dddd,>fdfd,>fdfd,>fdfd
+       data >fdfd,>fddf,>dfdf,>fdfd
+       data >dfdf,>dffd,>fddf,>dfdf
+       data >dfdf,>dffd,>fdfd,>fdfd
+       data >fdfd,>fdfd,>fdfd,>fdfd
+       data >fdfd,>fdfd,>fdfd,>fdfd
+       data >fdfd,>fdfd,>fdfd,>fdfd
+       data >fdfd,>fdfd,>fdfd,>fddf
+       data >fdfd,>fdfd,>fdfd,>fdfd
+       data >ffdf,>dfdd,>dddd,>dddf
+       data >dfdf,>fddd,>dddd,>dddd
+       data >1d1d,>dddd,>dddd,>dddd
+       data >1111,>111d,>1d1d,>1d1d
+       data >1111,>1111,>1111,>1111
+       data >8181,>8181,>8181,>8181
+       data >8181,>8888,>8888,>1881
+       data >1111,>1111,>1111,>1818
+       data >3131,>1313,>1313,>1331
+       data >1331,>1313,>1313,>1313
+       data >1313,>1313,>3131,>1313
+       data >1313,>1311,>1313,>1311
+       data >d1d1,>d1d1,>d1d1,>d1d1
+       data >fdfd,>fdfd,>fdfd,>fdfd
+       data >dfdf,>dfdf,>dfdf,>dfdf
+       data >dddd,>dfdf,>dfdf,>dfdf
+       data >dddd,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>ddfd,>fdfd
+       data >fdfd,>fdfd,>dfdf,>dfdd
+       data >fdfd,>fdfd,>fddd,>dddd
+       data >dddd,>dddd,>fdfd,>ddfd
+       data >fdfd,>dfdf,>dfdd,>fdfd
+       data >fdfd,>fdfd,>fddf,>dfdf
+       data >fdfd,>fddf,>dfdf,>dfdf
+       data >dffd,>fdfd,>fdfd,>fdfd
+       data >fdfd,>fdfd,>dfdf,>dfdd
+       data >fdfd,>fdfd,>fdfd,>fdfd
+       data >fdfd,>fdfd,>fdfd,>fdfd
+       data >fdfd,>fdfd,>fdfd,>fdfd
+       data >dfdf,>dfdf,>dffd,>dfdf
+       data >fdfd,>dddd,>fdfd,>fdfd
+       data >dfdf,>fdfd,>dfdf,>dfdd
+       data >dddd,>dddd,>ddfd,>fdfd
+       data >dddd,>fdfd,>dfdf,>dfdf
+       data >1d1d,>1d1d,>1d1d,>1d1d
+       data >1111,>1111,>1111,>1111
+       data >8181,>8181,>8181,>8181
+       data >8188,>1818,>1818,>1888
+       data >1818,>1818,>1818,>1818
+       data >3131,>3131,>1313,>1313
+       data >1313,>3131,>1313,>1313
+       data >3133,>1311,>1313,>3113
+       data >1113,>1111,>1111,>1111
+       data >d1d1,>d1d1,>d111,>1111
+       data >dddd,>dddd,>dddd,>dddd
+       data >dfdf,>dfdf,>fdfd,>fdfd
+       data >dfdf,>dfdf,>dfdf,>dffd
+       data >dddd,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>ddfd,>fdfd
+       data >fdfd,>fdfd,>dfff,>ffff
+       data >dddd,>dddd,>ddff,>ffff
+       data >ddfd,>fdfd,>fdff,>ffff
+       data >dfdf,>dfdf,>dfff,>ffff
+       data >fdfd,>fdfd,>ddff,>ffff
+       data >dfdf,>dfdf,>dfdf,>dfdf
+       data >dfdf,>fdfd,>fdfd,>fdfd
+       data >dddd,>dddd,>ddff,>ffff
+       data >dddd,>ddfd,>dfff,>dffd
+       data >fdfd,>fdfd,>fdff,>ffdf
+       data >fdfd,>dfdf,>dffd,>fddf
+       data >fddd,>dddd,>dddd,>fdff
+       data >fffd,>fddd,>dddd,>dddf
+       data >dfdf,>ffff,>fdfd,>dddd
+       data >dddd,>fdff,>ffdf,>dddd
+       data >fdff,>dfdf,>fdfd,>fddf
+       data >dfdf,>dddd,>dddd,>dddd
+       data >1d1d,>1d1d,>1d1d,>1d11
+       data >1111,>1111,>1111,>1111
+       data >1111,>1121,>2121,>2122
+       data >8868,>6868,>6662,>6262
+       data >1616,>1616,>6166,>6616
+       data >1331,>3113,>1313,>1313
+       data >3131,>3113,>1331,>1313
+       data >3113,>1112,>1211,>1221
+       data >1111,>1111,>1111,>1111
+       data >1111,>11a1,>f111,>1111
+       data >ddd1,>d1d1,>d1d1,>d1d1
+       data >fdfd,>fdfd,>fdfd,>fdfd
+       data >fdfd,>fdfd,>fdfd,>dfdf
+       data >dddd,>dddd,>dddd,>dfdf
+       data >dddd,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>dddd,>fddd
+       data >fdfd,>fdfd,>fddf,>dfdd
+       data >ffff,>dfdf,>dddd,>dddd
+       data >ffdd,>dddd,>dddd,>dddd
+       data >dfff,>fdfd,>fdfd,>fdfd
+       data >dddf,>ffff,>fddd,>fdfd
+       data >fdfd,>ffdf,>dfdd,>dddd
+       data >dfdf,>dddd,>dddd,>dddd
+       data >1d1d,>1d1d,>1d1d,>1d1d
+       data >1111,>1111,>11b1,>b1b1
+       data >1111,>11b1,>bbbb,>bbbb
+       data >2222,>222b,>2b2b,>2bbb
+       data >6262,>6262,>6262,>6262
+       data >1616,>1616,>6116,>6666
+       data >3131,>1313,>1313,>1313
+       data >1313,>3131,>1221,>2112
+       data >1212,>1212,>2121,>1212
+       data >1111,>1121,>2121,>2121
+       data >1111,>1112,>1212,>1212
+       data >d1d1,>d1d1,>d1d1,>d111
+       data >fdfd,>dddd,>dddd,>dddd
+       data >dfdf,>dffd,>fdfd,>fdfd
+       data >dfdf,>fdfd,>fdfd,>fdfd
+       data >dddd,>dddd,>dddd,>dfdf
+       data >dddd,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>ddfd,>fdfd
+       data >dddd,>dddd,>dddf,>dfdf
+       data >dddd,>dddd,>ddfd,>fddd
+       data >dddd,>dddd,>dddf,>dfff
+       data >dddd,>dddd,>dddd,>dddf
+       data >dddd,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>dddd,>fdfd
+       data >ddfd,>fdfd,>fdfd,>dfdf
+       data >dfdf,>dfdf,>dddd,>dddd
+       data >fdfd,>fdfd,>fdfd,>fddf
+       data >dddd,>dddd,>dddd,>1d1d
+       data >dd1d,>1d1d,>1d11,>1111
+       data >1111,>1111,>1111,>1111
+       data >b1b1,>b1b1,>b1b1,>b1b1
+       data >bbbb,>bb2b,>2bbb,>bbbb
+       data >2b2b,>22b2,>bb2b,>2b2b
+       data >6262,>6262,>6262,>6222
+       data >6616,>1616,>1616,>1666
+       data >1212,>1212,>1212,>1112
+       data >1212,>1212,>1212,>2121
+       data >1212,>1212,>1221,>2121
+       data >1212,>1212,>1212,>2121
+       data >1111,>1111,>1121,>2121
+       data >1111,>1111,>1212,>2122
+       data >d1d1,>d1d1,>d1d1,>d111
+       data >fdfd,>dddd,>dddd,>dddd
+       data >dfdf,>dfdf,>fdfd,>fdfd
+       data >dffd,>fdfd,>dddf,>dfdf
+       data >dddd,>dfdf,>fffd,>fddd
+       data >dddd,>dddd,>ddff,>ffdd
+       data >dddd,>ddfd,>fddf,>dfdd
+       data >ddfd,>fddf,>dffd,>fdfd
+       data >fddf,>dffd,>dfdf,>dfdd
+       data >dfdf,>fdfd,>fdfd,>fdfd
+       data >dddd,>dddd,>dddd,>dddd
+       data >fdfd,>fdfd,>fddd,>dddd
+       data >ffff,>fddf,>dffd,>fdfd
+       data >ddff,>ffdd,>dddd,>dfff
+       data >ffdf,>dfdd,>dddd,>ddff
+       data >dfdd,>dddd,>ddfd,>fdff
+       data >fdfd,>fdfd,>fddf,>dfdf
+       data >dfdf,>dfdd,>dddd,>dddd
+       data >1d1d,>1d1d,>1d1d,>1d1d
+       data >1111,>1111,>1111,>1111
+       data >1111,>8181,>9111,>1111
+       data >1111,>1111,>11a1,>a111
+       data >a1a1,>a1a1,>aaaa,>aaa1
+       data >2a22,>a2a2,>2a2a,>2aaa
+       data >2222,>2a22,>a2a2,>2a2a
+       data >6662,>6262,>6262,>6262
+       data >2828,>2828,>2828,>2888
+       data >1212,>1212,>1212,>1212
+       data >1212,>2112,>1212,>1212
+       data >1212,>1212,>1212,>2121
+       data >1212,>2121,>2122,>1212
+       data >2112,>1212,>1221,>2121
+       data >1111,>1111,>1112,>1212
+       data >d1d1,>d1d1,>d111,>1111
+       data >dddd,>dddd,>dddd,>d1d1
+       data >fdfd,>fddd,>dddd,>dddd
+       data >dfdf,>fffd,>dddd,>dddd
+       data >dddd,>ffff,>ffdd,>dddd
+       data >fdfd,>ffff,>dddd,>dddd
+       data >dfdf,>dddd,>dddd,>dddd
+       data >dddd,>dd1d,>1d1d,>1d1d
+       data >dddd,>ddd1,>d1d1,>d111
+       data >dddd,>dddd,>dd1d,>1d11
+       data >dddd,>dd1d,>1d11,>1111
+       data >dddd,>dddd,>ddd1,>d111
+       data >fdfd,>dddd,>dddd,>dddd
+       data >ffff,>dddd,>dddd,>dddd
+       data >dfdf,>dddd,>dddd,>dddd
+       data >dddd,>dddd,>dddd,>1d11
+       data >dd1d,>1d1d,>1d11,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>11a1,>1111,>1111
+       data >a1a1,>aaaa,>a1a1,>1111
+       data >aaaa,>aaaa,>aaaa,>1a11
+       data >aa1a,>1a1a,>1a1a,>a111
+       data >6161,>6161,>6161,>1111
+       data >8a8a,>8a8a,>8a8a,>8aaa
+       data >2828,>2828,>2828,>2888
+       data >1212,>1221,>2121,>2121
+       data >2121,>1212,>1221,>1221
+       data >1212,>2112,>1221,>2121
+       data >2112,>1212,>1212,>2112
+       data >2112,>1212,>1221,>2222
+       data >1111,>1212,>1222,>2212
+       data >d1d1,>1111,>1111,>1111
+       data >dddd,>d1d1,>d111,>1111
+       data >dddd,>dddd,>ddd1,>d111
+       data >dddd,>dddd,>dddd,>dd11
+       data >dddd,>dddd,>dd1d,>1111
+       data >dddd,>1d1d,>1d11,>1111
+       data >1111,>1111,>f1f1,>f1f1
+       data >1111,>1111,>ffff,>ee11
+       data >1111,>1111,>ffff,>ee11
+       data >1111,>1111,>ffff,>ee11
+       data >1111,>1111,>ffff,>ee11
+       data >1111,>1111,>ffff,>ee11
+       data >1111,>1111,>ffff,>ee11
+       data >1111,>1111,>ffff,>ee11
+       data >1111,>1111,>ffff,>ee11
+       data >1111,>1111,>ffff,>ee11
+       data >1111,>1111,>ffff,>ee11
+       data >1111,>1111,>ffff,>ee11
+       data >1111,>1111,>ffff,>ee11
+       data >1111,>1111,>ffff,>ee11
+       data >1111,>1111,>ffff,>ee11
+       data >1111,>1111,>ffff,>ee11
+       data >1111,>1111,>ffff,>ee11
+       data >1111,>1111,>1f1f,>1ff1
+       data >a2a2,>a2a2,>a2a2,>a222
+       data >8a8a,>8a8a,>8a8a,>8aaa
+       data >2828,>2828,>2828,>2888
+       data >2112,>2121,>2112,>1222
+       data >1212,>1221,>2221,>1212
+       data >1221,>1212,>1212,>2122
+       data >2222,>1212,>2112,>1212
+       data >1212,>1112,>1c1c,>c11c
+       data >1111,>1aa1,>b111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>b1b1,>b1b1
+       data >1111,>11b1,>b1b1,>1b1b
+       data >1111,>111b,>1b1b,>1b1b
+       data >1111,>1111,>b11b,>b11b
+       data >f1f1,>f1f1,>f1f1,>f1f1
+       data >1111,>1717,>1717,>171f
+       data >1111,>7171,>7171,>71f1
+       data >1111,>7171,>7171,>71f1
+       data >1111,>7171,>7171,>1111
+       data >1111,>7777,>7777,>71f1
+       data >1111,>1717,>1717,>71f1
+       data >1111,>1717,>1717,>171f
+       data >1111,>1717,>7777,>77ff
+       data >1111,>7171,>7171,>171f
+       data >1111,>1717,>1717,>171f
+       data >1111,>7171,>7171,>71f1
+       data >1111,>1717,>1717,>171f
+       data >1111,>7171,>7171,>71f1
+       data >1111,>7777,>7777,>171f
+       data >1111,>1717,>1717,>71f1
+       data >1111,>7777,>7777,>171f
+       data >f1f1,>f1f1,>f1f1,>f1f1
+       data >2424,>2424,>2424,>2444
+       data >a2a2,>a2a2,>a2a2,>a222
+       data >8a8a,>8a8a,>8a8a,>8aaa
+       data >2828,>2828,>2828,>2888
+       data >1212,>1212,>2122,>1211
+       data >1212,>1221,>1c1c,>1c1c
+       data >c1cc,>ccc1,>1cc1,>c1c1
+       data >1c1c,>1cc1,>cccc,>cccc
+       data >1c1c,>1cc1,>111c,>1c1c
+       data >1111,>1111,>1111,>1313
+       data >b1b1,>b1b1,>b1b1,>b1b1
+       data >bb1b,>b11b,>1bb1,>1bb1
+       data >bb1b,>1b1b,>1b1b,>1b1b
+       data >1b1b,>1bb1,>1a1a,>a11a
+       data >f1f1,>f1f1,>f1f1,>f1f1
+       data >1717,>1717,>1771,>1717
+       data >7171,>7171,>7171,>7171
+       data >7171,>7171,>7171,>7171
+       data >1111,>1111,>1111,>1111
+       data >7171,>7171,>7171,>7171
+       data >7171,>7171,>7171,>7171
+       data >1717,>1717,>7171,>7171
+       data >7777,>7777,>7171,>7171
+       data >1717,>7777,>7717,>1771
+       data >1717,>1717,>1771,>7171
+       data >7171,>7171,>7171,>7171
+       data >7171,>1717,>7171,>7117
+       data >7171,>7171,>7171,>1717
+       data >1717,>1717,>1717,>7171
+       data >7171,>7171,>7171,>7171
+       data >1717,>7717,>1777,>1717
+       data >f1f1,>f1f1,>f1f1,>f1f1
+       data >4141,>4141,>4141,>4111
+       data >2424,>2424,>2424,>2444
+       data >a2a2,>a2a2,>a2a2,>a222
+       data >8a8a,>8a8a,>8a8a,>8aaa
+       data >c8c8,>c8c8,>c8c8,>c888
+       data >c11c,>1111,>1c1c,>1ccc
+       data >1cc1,>c11c,>c11c,>1c1c
+       data >ccc1,>1c1c,>1c1c,>c11c
+       data >1c1c,>1c1c,>c111,>1111
+       data >3131,>3131,>3131,>3131
+       data >1111,>1111,>c1c1,>c1c1
+       data >b11b,>b1b1,>b1b1,>b1b1
+       data >1b1b,>1b1b,>1bb1,>1b1b
+       data >1aa1,>1a1a,>1aa1,>a1a1
+       data >f1f1,>f1f1,>f1f1,>f1f1
+       data >1212,>1212,>21c1,>1111
+       data >2121,>2222,>121c,>1111
+       data >2121,>2121,>21c1,>1111
+       data >1111,>2222,>22cc,>1111
+       data >2121,>2121,>21c1,>1111
+       data >2121,>2121,>21c1,>1111
+       data >2121,>1212,>121c,>1111
+       data >2121,>1212,>121c,>1111
+       data >2121,>1212,>21c1,>1111
+       data >2121,>2121,>21c1,>1111
+       data >2121,>2121,>21c1,>1111
+       data >1222,>2121,>21c1,>1111
+       data >2112,>1212,>121c,>1111
+       data >2112,>1212,>121c,>1111
+       data >2121,>2121,>21c1,>1111
+       data >1212,>2222,>22cc,>1111
+       data >f1f1,>f1f1,>f1f1,>f1f1
+       data >1111,>1111,>1111,>1111
+       data >4141,>4141,>4141,>4111
+       data >2424,>2424,>2424,>2444
+       data >a2a2,>a2a2,>a2a2,>a222
+       data >8a8a,>8a8a,>8a8a,>8aaa
+       data >c8c8,>c8c8,>c8c8,>c888
+       data >c11c,>1ccc,>cccc,>cc1c
+       data >1c1c,>c11c,>1c1c,>1c1c
+       data >1111,>1c1c,>1c1c,>c1c1
+       data >c1c1,>c1c1,>c1c1,>c11c
+       data >c11c,>1c1c,>c1c1,>c1c1
+       data >1111,>111c,>1111,>111c
+       data >11a1,>a1a1,>a1a1,>a1a1
+       data >a11a,>a11a,>1aa1,>a11a
+       data >f1f1,>f1f1,>f1f1,>f1f1
+       data >2222,>1322,>2212,>1c1c
+       data >1212,>1312,>1221,>c1c1
+       data >2121,>3121,>2121,>1c1c
+       data >1212,>1312,>1212,>1c1c
+       data >1212,>1322,>2121,>cccc
+       data >1212,>1312,>1212,>1c1c
+       data >2222,>3121,>2121,>c1c1
+       data >2121,>3121,>2121,>c1c1
+       data >1212,>1312,>1212,>1c1c
+       data >1212,>1112,>1211,>1c1c
+       data >2121,>3121,>2121,>c1c1
+       data >1212,>3112,>1212,>1c1c
+       data >1212,>3112,>1221,>c1c1
+       data >1212,>1322,>2212,>1c1c
+       data >1212,>1312,>1212,>c1c1
+       data >2222,>1312,>1212,>cccc
+       data >f1f1,>f1f1,>f1f1,>f1f1
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >4141,>4141,>4141,>4111
+       data >2424,>2424,>2424,>2444
+       data >a2a2,>a2a2,>a2a2,>a222
+       data >8a8a,>8a8a,>8a8a,>8aaa
+       data >c8c8,>c8c8,>c8c8,>c888
+       data >1cc1,>c1c1,>c1c1,>1111
+       data >c1c1,>1c1c,>1c1c,>1211
+       data >1c1c,>ccc1,>c1c1,>c1c1
+       data >1c1c,>c1c1,>1c1c,>1111
+       data >1111,>1111,>1111,>1111
+       data >a1a1,>1111,>1111,>1111
+       data >1a1a,>1111,>1111,>1111
+       data >f1f1,>f1f1,>f1e1,>1111
+       data >1111,>11ff,>ffee,>1111
+       data >1111,>11ff,>ffee,>1111
+       data >1111,>11ff,>ffee,>1111
+       data >1111,>11ff,>ffee,>1111
+       data >1111,>11ff,>ffee,>1111
+       data >1111,>11ff,>ffee,>1111
+       data >1111,>11ff,>ffee,>1111
+       data >1111,>11ff,>ffee,>1111
+       data >1111,>11ff,>ffee,>1111
+       data >1111,>11ff,>ffee,>1111
+       data >1111,>11ff,>ffee,>1111
+       data >1111,>11ff,>ffee,>1111
+       data >1111,>11ff,>ffee,>1111
+       data >1111,>11ff,>ffee,>1111
+       data >1111,>11ff,>ffee,>1111
+       data >1111,>11ff,>ffee,>1111
+       data >f1f1,>f11f,>1f1e,>1111
+       data >7171,>7171,>7171,>7171
+       data >1771,>7171,>7171,>7171
+       data >1117,>7171,>1711,>7171
+       data >1171,>71f1,>f1f1,>f1f1
+       data >1117,>17f1,>f1f1,>f1f1
+       data >1171,>71f1,>f11f,>1ff1
+       data >1117,>17f1,>f1f1,>1f1f
+       data >1117,>17f1,>f1f1,>1f1f
+       data >1717,>171f,>1ff1,>f1f1
+       data >1171,>71f1,>f1f1,>1f1f
+       data >1111,>1111,>1111,>1f1f
+       data >1171,>711f,>1f1f,>1f1f
+       data >1171,>71f1,>f1f1,>f1f1
+       data >1171,>711f,>1f1f,>1f1f
+       data >1117,>171f,>1f1f,>1f1f
+       data >1171,>71f1,>f11f,>1f1f
+       data >1117,>17f1,>f11f,>1ff1
+       data >1117,>17f1,>f11f,>1f1f
+       data >1117,>17f1,>f11f,>1ff1
+       data >1117,>171f,>1f1f,>1f1f
+       data >1117,>171f,>f1f1,>f1f1
+       data >1171,>71f1,>f11f,>1f1f
+       data >1171,>71f1,>f1f1,>f1f1
+       data >1171,>71f1,>f1f1,>1f1f
+       data >1117,>171f,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >7117,>7171,>7171,>7171
+       data >7171,>7171,>7171,>7117
+       data >1717,>1717,>1717,>1771
+       data >e1e1,>e111,>1111,>1111
+       data >e1e1,>e111,>1111,>1111
+       data >11e1,>e111,>1111,>1111
+       data >e11e,>1e11,>1111,>1111
+       data >e11e,>1e11,>1111,>1111
+       data >e1e1,>e111,>1171,>71f1
+       data >e1e1,>e111,>1117,>171f
+       data >1e1e,>1e11,>1117,>171f
+       data >1ee1,>e111,>1117,>17f1
+       data >e1e1,>e111,>1117,>171f
+       data >1ee1,>e111,>1171,>71f1
+       data >1e1e,>1e11,>1117,>171f
+       data >1ee1,>e111,>1171,>171f
+       data >e11e,>1e11,>1117,>171f
+       data >1ee1,>e111,>1117,>171f
+       data >e11e,>1e11,>1117,>171f
+       data >1e1e,>1e11,>1171,>71f1
+       data >e11e,>1e11,>1117,>17f1
+       data >e1e1,>e111,>1117,>17f1
+       data >e1e1,>e111,>1171,>171f
+       data >1e1e,>e111,>1171,>71f1
+       data >1111,>1111,>1171,>71f1
+       data >1111,>1111,>1171,>71f1
+       data >1111,>1111,>1171,>71f1
+       data >1111,>1111,>1111,>171f
+       data >1111,>1111,>1171,>171f
+       data >1111,>1111,>1171,>71f1
+       data >1111,>1111,>1171,>71f1
+       data >1111,>1111,>1171,>71f1
+       data >7171,>1111,>1111,>1111
+       data >1771,>7171,>7171,>7111
+       data >7117,>7171,>7171,>1711
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >1111,>1111,>1111,>1111
+       data >f1f1,>f1e1,>e1e1,>e111
+       data >1f1f,>1f1e,>1ee1,>e111
+       data >1f1f,>f11e,>1ee1,>e111
+       data >f11f,>1fe1,>e11e,>1e11
+       data >1f1f,>f1e1,>e1e1,>e111
+       data >f1f1,>f1e1,>e1e1,>e111
+       data >1f1f,>1f1e,>1ee1,>e111
+       data >f1f1,>1f1e,>1e1e,>e111
+       data >1f1f,>1f1e,>1e1e,>1e11
+       data >1f1f,>1f1e,>1e1e,>1e11
+       data >f1f1,>f1e1,>1e1e,>1e11
+       data >f1f1,>f1e1,>e11e,>1e11
+       data >111f,>1fe1,>e11e,>1e11
+       data >f1f1,>f1e1,>e1e1,>e111
+       data >1f1f,>1e1e,>1e1e,>e111
+       data >f1f1,>1f1e,>1e1e,>1e11
+       data >f1f1,>f1e1,>ee1e,>1e11
+       data >f1f1,>f1e1,>e1e1,>e111
+       data >f1f1,>f1e1,>e11e,>1e11
+       data >1f1f,>1f1e,>1e1e,>1111
+       data >f1f1,>f1e1,>e11e,>1e11
+       data >1f1f,>1f1e,>e1e1,>e111
+       data >f1f1,>f1e1,>e1e1,>e111
+       data >f11f,>1f1e,>e1e1,>e111
+
+***************************************************************
+

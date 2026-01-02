@@ -1,10 +1,10 @@
 *********************************************************************
-*
+* 
 * Sabre Wulf
 * For the TI-99/4A home computer
-*
+* 
 * Rasmus Moustgaard <rasmus.moustgaard@gmail.com>
-*
+* 
 * Cartridge version 1.0.1, 24 October 2014
 * Cartridge Version 1.0.2, 26 October 2014: Fixed problem with man running through edge of screen in fast mode
 * Cartridge Version 1.0.3, 27 October 2014: Fixed similar issue as above but in the vertical direction
@@ -35,33 +35,47 @@
 * - Demo shows screens from game after music played once
 * - Improved loading screen graphics
 * Cartridge version 1.3.1, 23 November 2014: Minor bug fixes
-*
+* 
 *********************************************************************
-	   IDT	'SABREWLF'
+       idt  'sabrewlf'
 
 **
 * Assemble options
-*
-MORTAL EQU	1					* Man can die
-SEEEND EQU	0					* See ending
-RFLICK EQU	1					* Reverse flicker routine
-NLIVES EQU	4					* Number of lives
+* 
+mortal:
+       equ  1                                  ; Man can die
+seeend:
+       equ  0                                  ; See ending
+rflick:
+       equ  1                                  ; Reverse flicker routine
+nlives:
+       equ  4                                  ; Number of lives
 
-BANK0  EQU	>600E	   
-	   COPY	"BANK0.A99"			* Code >6100- -> RAM >A000->BEB4
-BANK1  EQU	>600C
-	   COPY	"BANK1.A99"			* COde and data >6100- -> RAM >C000->CC6E
-BANK2  EQU	>600A
-	   COPY	"BANK2.A99"			* Meta tiles >00->1D - >7f66
-BANK3  EQU	>6008
-	   COPY	"BANK3.A99"			* Meta tiles >1E->27, Screens 3902 bytes. Ends >7F4E
-BANK4  EQU	>6006
-	   COPY	"BANK4.A99"			* Screen map 512 bytes, Sabreman sprites, Sticks and puffs,
-*								* Amulet, Orchids, Collectable items, Underwurlde logo. Ends >7BA2
-BANK5  EQU	>6004
-	   COPY	"BANK5.A99"			* Enemy sprites, Character set (1K), Prelude music. Ends >7E7A
-BANK6  EQU	>6002
-	   COPY	"BANK6.A99"			* Loading screen patterns (6K). Ends >7900
-BANK7  EQU	>6000
-	   COPY	"BANK7.A99"			* Cartridge ROM to RAM loader, loading screeen colors (6K). Ends >7A00
-	   END
+       copy "all-banks.a99"
+bank0:
+       equ  >6000
+       copy "bank0.a99"                        ; Code >6100- -> RAM >A000->BEB4
+bank1:
+       equ  >6002
+       copy "bank1.a99"                        ; COde and data >6100- -> RAM >C000->CC6E
+bank2:
+       equ  >6004
+       copy "bank2.a99"                        ; Meta tiles >00->1D - >7f66
+bank3:
+       equ  >6006
+       copy "bank3.a99"                        ; Meta tiles >1E->27, Screens 3902 bytes. Ends >7F4E
+bank4:
+       equ  >6008
+       copy "bank4.a99"                        ; Screen map 512 bytes, Sabreman sprites, Sticks and puffs,
+                                               ; Amulet, Orchids, Collectable items, Underwurlde logo. Ends >7BA2
+bank5:
+       equ  >600a
+       copy "bank5.a99"                        ; Enemy sprites, Character set (1K), Prelude music. Ends >7E7A
+bank6:
+       equ  >600c
+       copy "bank6.a99"                        ; Loading screen patterns (6K). Ends >7900
+bank7:
+       equ  >600e
+       copy "bank7.a99"                        ; Cartridge ROM to RAM loader, loading screeen colors (6K). Ends >7A00
+
+       end

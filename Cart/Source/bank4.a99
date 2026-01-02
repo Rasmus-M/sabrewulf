@@ -1,0 +1,1243 @@
+***************************************************************
+*
+* Program stub
+*
+       bank 4,>6040
+       seto @bank7
+
+***************************************************************
+* 
+* Screen map: 512 bytes
+* 
+* The screen map is a simple 16x16 matrix of words referring to the screen definitions in screens.a99
+*
+       bank 4,>6100
+scrmap:
+       data scr00,scr01,scr01,scr02,scr03,scr01,scr01,scr03,scr01,scr02,scr04,scr01,scr02,scr01,scr03,scr05
+       data scr06,scr07,scr08,scr09,scr0a,scr0b,scr0c,scr0d,scr08,scr0d,scr08,scr07,scr0a,scr0e,scr0f,scr10
+       data scr11,scr12,scr12,scr0c,scr0f,scr0b,scr13,scr14,scr12,scr0a,scr0d,scr14,scr14,scr13,scr0a,scr15
+       data scr11,scr14,scr0a,scr0b,scr16,scr13,scr12,scr17,scr09,scr18,scr0a,scr0f,scr0f,scr19,scr0a,scr10
+       data scr1a,scr09,scr12,scr13,scr1b,scr14,scr12,scr0c,scr0e,scr0e,scr09,scr14,scr12,scr1b,scr0a,scr15
+       data scr1a,scr07,scr16,scr0a,scr0e,scr09,scr0a,scr0b,scr13,scr13,scr0c,scr0d,scr14,scr0c,scr0f,scr10
+       data scr1a,scr0d,scr0a,scr0f,scr0e,scr0b,scr0a,scr1c,scr0f,scr0a,scr0b,scr12,scr0a,scr0e,scr0d,scr15
+       data scr11,scr0a,scr0d,scr1b,scr13,scr0c,scr0f,scr1d,scr1e,scr1d,scr0b,scr0a,scr0d,scr0c,scr0d,scr1f
+       data scr20,scr0f,scr0f,scr0e,scr19,scr13,scr12,scr21,scr22,scr21,scr13,scr12,scr17,scr0e,scr09,scr23
+       data scr11,scr16,scr14,scr08,scr0f,scr0d,scr0a,scr24,scr25,scr24,scr26,scr0a,scr0b,scr13,scr08,scr10
+       data scr11,scr17,scr09,scr18,scr12,scr14,scr12,scr13,scr1b,scr13,scr0a,scr0d,scr13,scr12,scr17,scr15
+       data scr20,scr07,scr08,scr0e,scr09,scr1b,scr17,scr0d,scr08,scr09,scr12,scr0f,scr0d,scr0f,scr0e,scr1f
+       data scr1a,scr0f,scr19,scr13,scr08,scr0e,scr07,scr0a,scr09,scr0c,scr0d,scr1b,scr14,scr14,scr08,scr1f
+       data scr11,scr14,scr16,scr16,scr17,scr07,scr17,scr0f,scr0e,scr0b,scr0a,scr0e,scr09,scr12,scr14,scr23
+       data scr27,scr1b,scr18,scr12,scr13,scr17,scr07,scr18,scr08,scr07,scr12,scr08,scr0e,scr09,scr12,scr23
+       data scr28,scr29,scr2a,scr2b,scr2b,scr29,scr2b,scr29,scr2b,scr2b,scr2b,scr2b,scr29,scr29,scr2b,scr2c
+
+********************************************************************************
+* 
+* Sabreman sprite patterns
+* 
+
+sprpat:
+       equ  $
+**
+* Left
+man0l0:
+       data >0000,>0000,>0307,>3a0c            ; Color 15
+       data >0304,>1b1f,>0700,>0207
+       data >0000,>0000,>e030,>e8e8
+       data >28c8,>38cc,>e004,>2e24
+man0l1:
+       data >0600,>0107,>0207,>101e            ; Color 15
+       data >0e00,>0000,>0000,>0000
+       data >3474,>04f4,>e470,>0838
+       data >7000,>0000,>0000,>0000
+man1l0:
+       data >0000,>0000,>0307,>3a0c            ; Color 15
+       data >0304,>1b1f,>0700,>0206
+       data >0000,>0000,>e030,>e8e8
+       data >28c8,>38cc,>e004,>6e34
+man1l1:
+       data >0707,>0006,>0303,>0001            ; Color 15
+       data >0300,>0000,>0000,>0000
+       data >3434,>4474,>e4c0,>0080
+       data >8000,>0000,>0000,>0000
+man2l0:
+       data >0000,>0000,>0307,>3a0c            ; Color 15
+       data >0304,>1b1f,>0700,>0207
+       data >0000,>0000,>e030,>e8e8
+       data >28c8,>38cc,>e004,>2e14
+man2l1:
+       data >0f0f,>0007,>0307,>101e            ; Color 15
+       data >0e00,>0000,>0000,>0000
+       data >8434,>24f4,>a470,>0838
+       data >7000,>0000,>0000,>0000
+* Left with sword
+man3l0:
+       data >0000,>0000,>0103,>1d06            ; Color 15
+       data >0102,>0d8f,>0380,>bfef
+       data >0000,>0000,>f098,>7474
+       data >9464,>9ce6,>f000,>f8f4
+man3l1:
+       data >7707,>0003,>0701,>060e            ; Color 15
+       data >3c00,>0000,>0000,>0000
+       data >eee3,>03f0,>f8b0,>081c
+       data >0f00,>0000,>0000,>0000
+man3l2:
+       data >0000,>0000,>0000,>0000            ; Color 15 sword
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0101,>0101
+       data >0101,>0103,>0001,>0100
+man4l0:
+       data >0000,>0000,>070e,>7519            ; Color 15
+       data >0609,>363f,>0f00,>bfdf
+       data >0000,>0000,>c060,>d0d0
+       data >5090,>7098,>c000,>f0ec
+man4l1:
+       data >ef0f,>000f,>1f06,>1838            ; Color 15
+       data >f000,>0000,>0000,>0000
+       data >ccd8,>10c0,>e0c0,>2070
+       data >3c00,>0000,>0000,>0000
+man4l2:
+       data >0000,>0000,>0000,>0000            ; Color 15 sword
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0040
+       data >2010,>0805,>0205,>0100
+man5l0:
+       data >0000,>0000,>0001,>0e03            ; Color 15
+       data >0001,>0607,>0100,>773b
+       data >0000,>0000,>f8cc,>da3a
+       data >ca32,>cef3,>f800,>fefd
+man5l1:
+       data >0100,>0003,>0709,>0603            ; Color 15
+       data >0f00,>0000,>0000,>0000
+       data >fbfb,>01f0,>f8b0,>040e
+       data >0700,>0000,>0000,>0000
+man5l2:
+       data >0000,>0000,>0000,>0000            ; Color 15 sword
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0001,>ff01
+man6l0:
+       data >0000,>0000,>0307,>350c            ; Color 15
+       data >0304,>1b1f,>0700,>1f2f
+       data >0000,>0000,>e030,>e8e8
+       data >28c8,>38cc,>e000,>faf6
+man6l1:
+       data >3767,>6047,>8f83,>0c1c            ; Color 15
+       data >7800,>0000,>0000,>0000
+       data >ece4,>00e0,>f060,>3060
+       data >f000,>0000,>0000,>0000
+man6l2:
+       data >0000,>0000,>0000,>0000            ; Color 15 sword
+       data >0000,>0000,>0000,>0000
+       data >0000,>0101,>0ff0,>0000
+       data >0000,>0000,>0000,>0000
+man7l0:
+       data >0000,>0000,>070e,>7519            ; Color 15
+       data >0609,>363f,>0f00,>7fbf
+       data >0000,>0000,>c060,>d0d0
+       data >5090,>7098,>c000,>e0d0
+man7l1:
+       data >df9f,>001f,>3f0d,>3018            ; Color 15
+       data >7800,>0000,>0000,>0000
+       data >b898,>0880,>c080,>40e0
+       data >7800,>0000,>0000,>0000
+man7l2:
+       data >0000,>0000,>0000,>0000            ; Color 15 sword
+       data >0000,>0000,>0000,>0000
+       data >0103,>0b0c,>0e10,>2040
+       data >8000,>0000,>0000,>0000
+man8l0:
+       data >0000,>0000,>0307,>3a0c            ; Color 15
+       data >0304,>1b1f,>0700,>5fef
+       data >0000,>0000,>e030,>e8e8
+       data >28c8,>38cc,>e001,>fbf6
+man8l1:
+       data >0787,>0087,>8f83,>4c46            ; Color 15
+       data >5c00,>0000,>0000,>0000
+       data >ece0,>00e0,>f060,>1060
+       data >7800,>0000,>0000,>0000
+man8l2:
+       data >0000,>0000,>0000,>0000            ; Color 15 sword
+       data >0000,>0000,>0000,>0000
+       data >0300,>0300,>0000,>0000
+       data >0000,>0000,>0000,>0000
+* Left sitting
+manal0:
+       data >0000,>0000,>0006,>0301            ; Color 15
+       data >020d,>0f03,>0300,>1c13
+       data >0000,>0000,>007c,>e29e
+       data >dd6b,>b8da,>eef6,>60ea
+manal1:
+       data >0f0e,>0101,>0163,>793c            ; Color 15
+       data >3000,>0000,>0000,>0000
+       data >df3a,>fa34,>d4e8,>c800
+       data >0000,>0000,>0000,>0000
+manbl0:
+       data >0000,>0000,>0000,>0003            ; Color 15
+       data >073a,>0c03,>041b,>1f07
+       data >0000,>0000,>0000,>00e0
+       data >30e8,>e828,>c838,>cce0
+manbl1:
+       data >0002,>0607,>0786,>ceef            ; Color 15
+       data >ef00,>0000,>0000,>0000
+       data >046e,>3434,>3444,>74e4
+       data >c000,>0000,>0000,>0000
+* Left lying down
+mancl0:
+       data >0000,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0607,>0303
+       data >0000,>0000,>0000,>0000
+       data >0b3b,>3330,>3c9b,>cb00
+mancl1:
+       data >0000,>0000,>000c,>0c1a            ; Color 15
+       data >9ddd,>1a1a,>55c4,>8f08
+       data >0000,>0000,>4040,>c0a0
+       data >7030,>d0d0,>f020,>c000
+**
+* Right
+man0r0:
+       data >0000,>0000,>070c,>1717            ; Color 15
+       data >1413,>1c33,>0720,>7424
+       data >0000,>0000,>c0e0,>5c30
+       data >c020,>d8f8,>e000,>40e0
+man0r1:
+       data >2c2e,>202f,>270e,>101c            ; Color 15
+       data >0e00,>0000,>0000,>0000
+       data >6000,>80e0,>40e0,>0878
+       data >7000,>0000,>0000,>0000
+man1r0:
+       data >0000,>0000,>070c,>1717            ; Color 15
+       data >1413,>1c33,>0720,>762c
+       data >0000,>0000,>c0e0,>5c30
+       data >c020,>d8f8,>e000,>4060
+man1r1:
+       data >2c2c,>222e,>2703,>0001            ; Color 15
+       data >0100,>0000,>0000,>0000
+       data >e0e0,>0060,>c0c0,>0080
+       data >c000,>0000,>0000,>0000
+man2r0:
+       data >0000,>0000,>070c,>1717            ; Color 15
+       data >1413,>1c33,>0720,>7428
+       data >0000,>0000,>c0e0,>5c30
+       data >c020,>d8f8,>e000,>40e0
+man2r1:
+       data >212c,>242f,>250e,>101c            ; Color 15
+       data >0e00,>0000,>0000,>0000
+       data >f0f0,>00e0,>c0e0,>0878
+       data >7000,>0000,>0000,>0000
+* Right with sword
+man3r0:
+       data >0000,>0000,>070c,>1717            ; Color 15
+       data >1413,>1c33,>0700,>0f17
+       data >0000,>0000,>c0e0,>5c30
+       data >c020,>d8f8,>e000,>fefb
+man3r1:
+       data >3b63,>6007,>0f06,>081c            ; Color 15
+       data >7800,>0000,>0000,>0000
+       data >f7f0,>00e0,>f0c0,>3038
+       data >1e00,>0000,>0000,>0000
+man3r3:
+       data >0000,>0000,>4040,>4040            ; Color 15 sword
+       data >4040,>40e0,>00c0,>c080
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+man4r0:
+       data >0000,>0000,>0306,>0b0b            ; Color 15
+       data >0a09,>0e19,>0300,>0f37
+       data >0000,>0000,>e070,>ae98
+       data >6090,>6cfc,>f000,>fdfb
+man4r1:
+       data >331b,>0803,>0703,>040e            ; Color 15
+       data >3c00,>0000,>0000,>0000
+       data >f7f0,>00f0,>f860,>181c
+       data >0f00,>0000,>0000,>0000
+man4r2:
+       data >0000,>0000,>0000,>0002            ; Color 15 sword
+       data >0408,>10a0,>40a0,>8000
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+man5r0:
+       data >0000,>0000,>1f33,>5b5c            ; Color 15
+       data >534c,>73cf,>1f00,>7fbf
+       data >0000,>0000,>0080,>70c0
+       data >0080,>60e0,>8000,>eedc
+man5r1:
+       data >dfdf,>800f,>1f0d,>2070            ; Color 15
+       data >e000,>0000,>0000,>0000
+       data >8000,>00c0,>e090,>60c0
+       data >f000,>0000,>0000,>0000
+man5r2:
+       data >0000,>0000,>0000,>0000            ; Color 15 sword
+       data >0000,>0000,>0080,>ff80
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+man6r0:
+       data >0000,>0000,>070c,>1717            ; Color 15
+       data >1413,>1c33,>0700,>5f6f
+       data >0000,>0000,>c0e0,>ac30
+       data >c020,>d8f8,>e000,>f8f4
+man6r1:
+       data >3727,>0007,>0f06,>0c06            ; Color 15
+       data >0f00,>0000,>0000,>0000
+       data >ece6,>06e2,>f1c1,>3038
+       data >1e00,>0000,>0000,>0000
+man6r2:
+       data >0000,>8080,>f00f,>0000            ; Color 15 sword
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+man7r0:
+       data >0000,>0000,>0306,>0b0b            ; Color 15
+       data >0a09,>0e19,>0300,>070b
+       data >0000,>0000,>e070,>ae98
+       data >6090,>6cfc,>f000,>fefd
+man7r1:
+       data >1d19,>1101,>0301,>0207            ; Color 15
+       data >1e00,>0000,>0000,>0000
+       data >fbf9,>00f8,>fcb0,>0c18
+       data >1e00,>0000,>0000,>0000
+man7r2:
+       data >80c0,>d030,>7008,>0402            ; Color 15 sword
+       data >0100,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+man8r0:
+       data >0000,>0000,>070c,>1717            ; Color 15
+       data >1413,>1c33,>0780,>df6f
+       data >0000,>0000,>c0e0,>5c30
+       data >c020,>d8f8,>e000,>faf7
+man8r1:
+       data >3707,>0007,>0f06,>0806            ; Color 15
+       data >1e00,>0000,>0000,>0000
+       data >e0e1,>00e1,>f1c1,>3262
+       data >3a00,>0000,>0000,>0000
+man8r2:
+       data >c000,>c000,>0000,>0000            ; Color 15 sword
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+* Right sitting
+manar0:
+       data >0000,>0000,>003e,>4779            ; Color 15
+       data >bbd6,>ed5b,>776f,>0657
+       data >0000,>0000,>0060,>c080
+       data >40b0,>f0c0,>c000,>38c8
+manar1:
+       data >fb5c,>5f2c,>2b17,>1300            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >f070,>8080,>80c6,>9e3c
+       data >0c00,>0000,>0000,>0000
+manbr0:
+       data >0000,>0000,>0000,>0007            ; Color 15
+       data >0c17,>1714,>131c,>3307
+       data >0000,>0000,>0000,>00c0
+       data >e05c,>30c0,>20d8,>f8e0
+manbr1:
+       data >2076,>2c2c,>2c22,>2e27            ; Color 15
+       data >0300,>0000,>0000,>0000
+       data >0040,>60e0,>e061,>73f7
+       data >f700,>0000,>0000,>0000
+* Right lying down
+mancr0:
+       data >0000,>0000,>0202,>0305            ; Color 15
+       data >0e0c,>0b0b,>0f04,>0300
+       data >0000,>0000,>0030,>3058
+       data >b9bb,>5858,>aa23,>f110
+mancr1:
+       data >0000,>0000,>0000,>0000            ; Color 15
+       data >d0dc,>cc0c,>3cd9,>d300
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>60e0,>c0c0
+**
+* Up
+man0u0:
+       data >0000,>0000,>0306,>0d1b            ; Color 15
+       data >5b67,>381f,>0718,>3f37
+       data >0000,>0000,>c060,>b0d8
+       data >dae6,>1cf8,>e018,>fcec
+man0u1:
+       data >170f,>000f,>0f06,>0007            ; Color 15
+       data >0f00,>0000,>0000,>0000
+       data >dcb8,>30c0,>e018,>7870
+       data >0000,>0000,>0000,>0000
+man1u0:
+       data >0000,>0000,>0306,>0d1b            ; Color 15
+       data >5b67,>381f,>0718,>3f37
+       data >0000,>0000,>c060,>b0d8
+       data >dae6,>1cf8,>e018,>fcec
+man1u1:
+       data >3727,>2007,>070e,>0006            ; Color 15
+       data >0e00,>0000,>0000,>0000
+       data >ece4,>04e0,>e070,>0060
+       data >7000,>0000,>0000,>0000
+man2u0:
+       data >0000,>0000,>0306,>0d1b            ; Color 15
+       data >5b67,>381f,>0718,>3f37
+       data >0000,>0000,>c060,>b0d8
+       data >dae6,>1cf8,>e018,>fcec
+man2u1:
+       data >3b1d,>0c03,>0718,>1e0e            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >e8f0,>00f0,>f060,>00e0
+       data >f000,>0000,>0000,>0000
+**
+* Down
+man0d0:
+       data >0000,>0000,>030d,>1b1b            ; Color 15
+       data >3f60,>1615,>0f07,>183b
+       data >0000,>0000,>c0b0,>d8d8
+       data >fc06,>68a8,>f0e0,>18fc
+man0d1:
+       data >3b1d,>0e05,>0b1e,>0007            ; Color 15
+       data >0f00,>0000,>0000,>0000
+       data >f4f4,>08f0,>f04e,>3e38
+       data >0000,>0000,>0000,>0000
+man1d0:
+       data >0000,>0000,>030d,>1b1b            ; Color 15
+       data >3f60,>1615,>0f07,>183f
+       data >0000,>0000,>c0b0,>d8d8
+       data >fc06,>68a8,>f0e0,>18fc
+man1d1:
+       data >3f37,>3027,>070e,>000e            ; Color 15
+       data >1e00,>0000,>0000,>0000
+       data >fcec,>0ce4,>e070,>0070
+       data >7800,>0000,>0000,>0000
+man2d0:
+       data >0000,>0000,>030d,>1b1b            ; Color 15
+       data >3f60,>1615,>0f07,>183f
+       data >0000,>0000,>c0b0,>d8d8
+       data >fc06,>68a8,>f0e0,>18dc
+man2d1:
+       data >2f2f,>100f,>0f72,>7c1c            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >dcb8,>70a0,>d078,>00e0
+       data >f000,>0000,>0000,>0000
+
+********************************************************************************
+* 
+* Sticks and smoke puff sprite patterns
+* 
+* Sticks
+stic10:
+       data >0000,>0000,>0000,>0000            ; Color 15
+       data >0003,>0300,>0000,>0000
+       data >0000,>0000,>0003,>2373
+       data >00ff,>ff00,>39e7,>1f7c
+stic11:
+       data >0000,>0000,>0000,>60e0            ; Color 15
+       data >7267,>9e7d,>f0c0,>30fc
+       data >0000,>0000,>0000,>0000
+       data >0000,>e0e0,>0000,>0000
+stic12:
+       data >0000,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >7343,>0300,>0000,>0000
+       data >0000,>0000,>0000,>0000
+stic13:
+       data >3f07,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+stic20:
+       data >0000,>0000,>0000,>0000            ; Color 15
+       data >0000,>0707,>0000,>0103
+       data >0000,>0606,>0606,>0767
+       data >f7ee,>1dbb,>73f3,>e3c3
+stic21:
+       data >0000,>0018,>1c0c,>8ccc            ; Color 15
+       data >0c86,>86a6,>78fe,>1f07
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>80c0
+stic22:
+       data >0301,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >8706,>0606,>0600,>0000
+       data >0000,>0000,>0000,>0000
+stic23:
+       data >0100,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >8000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+stic30:
+       data >0000,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>010d,>0b06
+       data >0303,>0303,>0313,>3b30
+       data >706b,>ebdd,>d086,>8606
+stic31:
+       data >0000,>000c,>0c0c,>0c4c            ; Color 15
+       data >ec0c,>ccec,>f438,>3c1e
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+stic32:
+       data >0706,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >0e0c,>0c1c,>1818,>1800
+       data >0000,>0000,>0000,>0000
+stic33:
+       data >0f07,>0301,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >0080,>c0e0,>c000,>0000
+       data >0000,>0000,>0000,>0000
+stic40:
+       data >0000,>0000,>0000,>0101            ; Color 15
+       data >0101,>0303,>0303,>0706
+       data >0101,>01c1,>c1c1,>c080
+       data >8183,>870e,>1c38,>70e0
+stic41:
+       data >8080,>8080,>8080,>41e3            ; Color 15
+       data >d7b6,>78dc,>dc4e,>0707
+       data >0000,>0000,>40e0,>c080
+       data >0000,>0000,>0000,>0000
+stic42:
+       data >0103,>0100,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >c080,>0000,>0101,>0000
+       data >0000,>0000,>0000,>0000
+stic43:
+       data >4361,>e1c0,>c080,>8000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >80c0,>c0e0,>7070,>1000
+       data >0000,>0000,>0000,>0000
+* Puff
+puff10:
+       data >0000,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0007,>3b7f
+       data >7d7f,>3c1b,>3d7e,>7e7f
+puff11:
+       data >0000,>0000,>3c7e,>bf1e            ; Color 15
+       data >6d7f,>ffff,>dfee,>d83c
+       data >0000,>0000,>0000,>0000
+       data >0080,>8080,>0000,>0000
+puff12:
+       data >0000,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >3b03,>0100,>0000,>0000
+       data >0000,>0000,>0000,>0000
+puff13:
+       data >fcf8,>f000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+puff20:
+       data >0000,>0000,>0001,>0303            ; Color 15
+       data >0100,>0103,>0307,>0703
+       data >000c,>1e3f,>dfff,>ffff
+       data >fef6,>f8fe,>fcf8,>f7ff
+puff21:
+       data >0000,>0ccf,>7fff,>ff7f            ; Color 15
+       data >ff7f,>7e2f,>1f2f,>7f7f
+       data >0000,>0000,>80c0,>c0c0
+       data >c080,>0000,>80c0,>c0c0
+puff22:
+       data >0100,>0000,>0000,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >fe1f,>3f3f,>3f0f,>0000
+       data >0000,>0000,>0000,>0000
+puff23:
+       data >bfff,>ffdf,>cf80,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >c0c0,>8080,>0000,>0000
+       data >0000,>0000,>0000,>0000
+puff30:
+       data >0001,>0307,>070f,>0f07            ; Color 15
+       data >0301,>0307,>0f0f,>0f07
+       data >0edf,>ffff,>ffff,>c7e0
+       data >f0f0,>f0f0,>e0c0,>f8fc
+puff31:
+       data >000f,>9fff,>ffff,>3f0e            ; Color 15
+       data >0307,>0f0f,>0303,>0f1f
+       data >0080,>c0e0,>e0c0,>c040
+       data >e0e0,>f0f0,>f0f0,>f060
+puff32:
+       data >0300,>0001,>0100,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >ff7d,>ffff,>ffff,>7e00
+       data >0000,>0000,>0000,>0000
+puff33:
+       data >ffff,>ffff,>ff7f,>3c00            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >80c0,>c0c0,>8000,>0000
+       data >0000,>0000,>0000,>0000
+puff40:
+       data >0000,>0000,>0103,>0707            ; Color 15
+       data >0305,>0f0f,>0f07,>0107
+       data >303e,>7f7f,>b7f1,>e080
+       data >c0c0,>c080,>0080,>c0c0
+puff41:
+       data >e07f,>7ffe,>efdf,>1f0f            ; Color 15
+       data >0307,>0707,>0107,>0707
+       data >0000,>0000,>80c0,>c0c0
+       data >8000,>e0f0,>f0f0,>f0f0
+puff42:
+       data >0f0f,>0f07,>0300,>0000            ; Color 15
+       data >0000,>0000,>0000,>0000
+       data >c080,>f8fd,>7fff,>ff7d
+       data >3800,>0000,>0000,>0000
+puff43:
+       data >030d,>dfff,>ffff,>f7f8            ; Color 15
+       data >f000,>0000,>0000,>0000
+       data >e080,>c0c0,>c080,>0000
+       data >0000,>0000,>0000,>0000
+
+********************************************************************************
+* 
+* Amulet bitmap
+* 
+amulet:
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>001f,>7f7f
+       data >0000,>0000,>00ff,>ffff
+       data >0000,>0000,>00f8,>feff
+       data >0000,>0000,>0000,>00f0
+       data >0307,>0606,>0307,>0f7f
+       data >0000,>0000,>0000,>0000
+       data >f8e0,>e0e0,>e0e0,>e0e0
+       data >0000,>0000,>0000,>0000
+       data >7f07,>0000,>0000,>0000
+       data >ffff,>7f00,>0000,>0000
+       data >fffe,>f000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+       data >e0e0,>e0e0,>e0e0,>e0e0
+       data >0001,>0e19,>0000,>0000
+       data >00c0,>3cc7,>783e,>1f0f
+       data >0000,>0000,>e77f,>df3f
+       data >0107,>1fff,>ffff,>ffff
+       data >0101,>0103,>0307,>1f7f
+       data >e0e0,>c0c0,>c080,>8107
+       data >0000,>0000,>0000,>ffff
+       data >0605,>0b07,>0fff,>ffff
+       data >fef8,>847c,>9ee7,>f8ff
+       data >477b,>fbfb,>770f,>7fff
+       data >c0e0,>6163,>e7cf,>dfff
+       data >ffff,>fffc,>e080,>8000
+       data >7fff,>ff00,>0000,>00e0
+       data >ffff,>ff0e,>0100,>0000
+       data >00c0,>f0f8,>fcfc,>fefe
+       data >0000,>0000,>0000,>0000
+       data >ff7c,>0001,>0336,>6ddb
+       data >0718,>76cd,>3dfa,>faf6
+       data >c080,>8000,>0000,>0000
+       data >0100,>0000,>0000,>0000
+       data >1f0f,>0f07,>0707,>0707
+       data >0000,>0000,>0000,>0000
+       data >beaf,>ffff,>ffff,>ffff
+       data >f4ec,>0cfa,>679f,>ffff
+       data >0000,>0000,>0000,>80c0
+       data >0000,>0000,>0000,>0000
+       data >0707,>0707,>0707,>0707
+       data >0000,>0000,>0000,>0000
+       data >fffe,>fefe,>fdfd,>fdfc
+       data >ffff,>fffc,>fecf,>bf00
+       data >e0f0,>fcff,>ffff,>ffff
+       data >0000,>0000,>e0f8,>feff
+       data >0707,>0707,>0303,>0100
+       data >0080,>80c0,>e0f0,>f8fe
+       data >fefc,>f0f0,>e0e0,>e1e1
+       data >0f18,>2000,>4c4c,>e070
+       data >ff0f,>0360,>e0c3,>071f
+       data >ffef,>ffbb,>ffd7,>ff7f
+       data >ff7f,>ffff,>bcf9,>e090
+       data >fff0,>c71c,>d891,>b121
+       data >e1e1,>e0e0,>e0e0,>e0e0
+       data >dcff,>ff87,>b0b0,>a0a0
+       data >79ff,>fcf3,>cd0c,>0603
+       data >fc83,>47c3,>c1c0,>c060
+       data >60a7,>0505,>3b36,>2c2c
+       data >61c5,>8685,>0503,>0303
+       data >e0e0,>e0e0,>e0f0,>f0f8
+       data >6060,>3000,>0000,>0080
+       data >0100,>0000,>0000,>0000
+       data >60d1,>3109,>4061,>323d
+       data >3020,>c050,>981c,>4e67
+       data >070f,>0f1f,>1f3f,>3fbe
+       data >7f7f,>3f3f,>1f0f,>0701
+       data >0000,>0080,>e0ff,>ffff
+       data >0000,>0000,>00ff,>ffff
+       data >003f,>3f1f,>00ff,>ffff
+       data >03fc,>ff80,>00ff,>ffff
+       data >7efc,>fcf0,>00ff,>ffff
+       data >ff3f,>c300,>233f,>afdf
+       data >ffff,>ff3f,>cfef,>f0ff
+       data >03fc,>ffff,>ffff,>7f8f
+       data >ff3f,>ffff,>ffe1,>e0f0
+       data >c0e0,>f0fc,>fefe,>1f01
+       data >3f3f,>1f1f,>1f1f,>0f0f
+       data >bf7f,>ffff,>fefc,>fcf8
+       data >ffdf,>bf3f,>3f3f,>3e1c
+       data >f3ff,>fffd,>bc18,>0800
+       data >f8fc,>fcfe,>7e1f,>0300
+       data >0000,>0000,>0000,>0000
+       data >0707,>0707,>0707,>070f
+       data >f0e0,>e0c0,>8000,>0000
+       data >1800,>0000,>0000,>00ff
+       data >0000,>0000,>0000,>00ff
+       data >0000,>0000,>0000,>00e0
+       data >0000,>0000,>0100,>0001
+       data >0f1f,>1f1f,>3fff,>ffff
+       data >0303,>0707,>0fff,>ffff
+       data >ffff,>f8c0,>8000,>0000
+       data >ffff,>0100,>0000,>0000
+       data >ffff,>ff0f,>0000,>0000
+       data >ffff,>ffff,>0000,>0000
+       data >fef8,>f0c0,>0000,>0000
+
+amucol:
+       data >7070,>7070,>7070
+       data >7074,>7474,>7474
+       data >7074,>7474,>7474
+       data >7074,>7474,>7474
+
+       data >7074,>7474,>7070
+       data >7474,>7474,>7470
+       data >7474,>7474,>7470
+       data >7474,>7474,>7470
+
+       data >7474,>7474,>7474
+       data >7474,>7474,>7474
+       data >7474,>7474,>7474
+       data >7074,>7474,>7474
+
+       data >7474,>7474,>7474
+       data >7474,>7474,>7474
+       data >7474,>7474,>7474
+       data >7470,>7070,>7070
+
+********************************************************************************
+* 
+* Orchid graphics
+* 
+
+****************************************
+* Colorset Definitions
+****************************************
+ocol0:
+       data >f1f1,>f1f1,>f1f1,>f1f1    ;
+ocol1:
+       data >f1f1,>f1f1,>f131,>21c1    ;
+ocol2:
+       data >f1f1,>f1f1,>f1f1,>c1f1    ;
+ocol3:
+       data >f1f1,>f1f1,>f131,>21c1    ;
+ocol4:
+       data >f1f1,>f1f1,>f1c1,>c1f1    ;
+ocol5:
+       data >f1f1,>f131,>31c1,>c1c1    ;
+ocol6:
+       data >f1f1,>f1f1,>2121,>c1f1    ;
+ocol7:
+       data >f1f1,>3131,>2121,>c1c1    ;
+ocol8:
+       data >f1f1,>f121,>21c1,>c1f1    ;
+ocol9:
+       data >3131,>3121,>21c1,>c1c1    ;
+ocol10:
+       data >f1f1,>f121,>2121,>c1c1    ;
+ocol11:
+       data >f1f1,>f1f1,>f131,>3131    ;
+ocol12:
+       data >f1f1,>f1f1,>f131,>3131    ;
+ocol13:
+       data >3121,>2121,>21c1,>c1c1    ;
+ocol14:
+       data >f131,>3121,>2121,>c1c1    ;
+ocol15:
+       data >f1f1,>f131,>3131,>3121    ;
+ocol16:
+       data >f1f1,>f131,>3131,>31f1    ;
+ocol17:
+       data >2121,>2121,>21c1,>c1c1    ;
+ocol18:
+       data >3121,>21c1,>c1c1,>c1c1    ;
+ocol19:
+       data >8181,>8191,>8121,>2121    ;
+ocol20:
+       data >8181,>8191,>9181,>6161    ;
+ocol21:
+       data >9181,>8191,>9181,>8161    ;
+ocol22:
+       data >2121,>2121,>21c1,>c1c1    ;
+ocol23:
+       data >f131,>21c1,>c1c1,>c1c1    ;
+ocol24:
+       data >6161,>f1f1,>f1f1,>f1f1    ;
+ocol25:
+       data >4141,>4151,>4121,>2121    ;
+ocol26:
+       data >4141,>4151,>e141,>4141    ;
+ocol27:
+       data >5141,>4151,>5141,>4141    ;
+ocol28:
+       data >4141,>f1f1,>f1f1,>f1f1    ;
+ocol29:
+       data >a1a1,>a1b1,>a121,>2121    ;
+ocol30:
+       data >a1a1,>a1b1,>f1a1,>a1a1    ;
+ocol31:
+       data >b1a1,>a1b1,>b1a1,>a1a1    ;
+ocol32:
+       data >a1a1,>f1f1,>f1f1,>f1f1    ;
+ocol33:
+       data >d1d1,>d1d1,>d121,>2121    ;
+ocol34:
+       data >d1d1,>d1d1,>e8d1,>d1d1    ;
+ocol35:
+       data >d1d1,>d1e1,>d1d1,>d1d1    ;
+ocol36:
+       data >d1d1,>f1f1,>f1f1,>f1f1    ;
+ocol37:
+       data >e1e1,>e1e1,>f121,>2121    ;
+ocol38:
+       data >f1e1,>e1f1,>f1f1,>e1e1    ;
+ocol39:
+       data >f1e1,>e1f1,>f1f1,>f1e1    ;
+ocol40:
+       data >e1e1,>f1f1,>f1f1,>f1f1    ;
+
+****************************************
+* Character Patterns
+****************************************
+opat0:
+       data >0000,>0000,>0000,>0000    ;
+opat1:
+       data >0000,>0000,>0005,>0303    ;
+opat2:
+       data >0000,>0000,>0000,>c000    ;
+opat3:
+       data >0000,>0000,>000d,>0303    ;
+opat4:
+       data >0000,>0000,>0060,>8000    ;
+opat5:
+       data >0000,>0001,>1905,>0303    ;
+opat6:
+       data >0000,>0000,>70c0,>8000    ;
+opat7:
+       data >0000,>0233,>3b1a,>0f03    ;
+opat8:
+       data >0000,>0038,>70e0,>8000    ;
+opat9:
+       data >0306,>0773,>3b1f,>0703    ;
+opat10:
+       data >0000,>0038,>7040,>c0c0    ;
+opat11:
+       data >0000,>0000,>0000,>0307    ;
+opat12:
+       data >0000,>0000,>00c0,>c080    ;
+opat13:
+       data >0606,>e6f7,>7b1b,>0b03    ;
+opat14:
+       data >000c,>3c78,>7060,>6040    ;
+opat15:
+       data >0000,>0001,>0303,>050e    ;
+opat16:
+       data >0000,>00e0,>f0f0,>c000    ;
+opat17:
+       data >0ccc,>eef7,>fb7b,>3b1b    ;
+opat18:
+       data >061e,>3c7c,>7870,>6040    ;
+opat19:
+       data >0307,>070f,>1f03,>070e    ;
+opat20:
+       data >7060,>9fff,>ff3f,>c761    ;
+opat21:
+       data >1cf8,>e1cf,>918f,>a19a    ;
+opat22:
+       data >0cee,>f7fb,>7d3d,>0d01    ;
+opat23:
+       data >0007,>1fbf,>bebc,>b0a0    ;
+opat24:
+       data >c478,>0000,>0000,>0000    ;
+opat25:
+       data >0307,>070f,>1f03,>070e    ;
+opat26:
+       data >7060,>9fff,>ff3f,>c761    ;
+opat27:
+       data >1cf8,>e1cf,>918f,>a19a    ;
+opat28:
+       data >c478,>0000,>0000,>0000    ;
+opat29:
+       data >0307,>070f,>1f03,>070e    ;
+opat30:
+       data >7060,>9fff,>ff3f,>c761    ;
+opat31:
+       data >1cf8,>e1cf,>918f,>a19a    ;
+opat32:
+       data >c478,>0000,>0000,>0000    ;
+opat33:
+       data >0107,>070f,>1f03,>070e    ;
+opat34:
+       data >7060,>9fff,>ff3f,>c761    ;
+opat35:
+       data >1cf8,>e1cf,>918f,>a19a    ;
+opat36:
+       data >c478,>0000,>0000,>0000    ;
+opat37:
+       data >0307,>070f,>1f03,>070e    ;
+opat38:
+       data >7060,>9fff,>ff3f,>c761    ;
+opat39:
+       data >1cf8,>e1cf,>918f,>a19a    ;
+opat40:
+       data >c478,>0000,>0000,>0000    ;
+
+********************************************************************************
+* 
+* Collectable items
+* 
+itbox:
+       equ  0
+itwatr:
+       equ  1
+itswrd:
+       equ  2
+itdial:
+       equ  3
+itring:
+       equ  4
+itcash:
+       equ  5
+itlock:
+       equ  6
+itgem:
+       equ  7
+itchst:
+       equ  8
+itchal:
+       equ  9
+itti:
+       equ  10
+itlife:
+       equ  11
+itamu1:
+       equ  12
+itamu2:
+       equ  13
+itamu3:
+       equ  14
+itamu4:
+       equ  15
+
+****************************************
+* Colorset Definitions
+****************************************
+icol0:
+       data >3131,>3131,>2121,>2121    ;
+icol1:
+       data >f131,>3131,>2121,>21c1    ;
+icol2:
+       data >21c1,>c1c1,>c1c1,>f1f1    ;
+icol3:
+       data >c1c1,>c1c1,>c1c1,>c1c1    ;
+icol4:
+       data >f1f1,>f1f1,>e1e1,>e1e1    ;
+icol5:
+       data >e1e1,>e1e1,>e1e1,>e1e1    ;
+icol6:
+       data >e1e1,>e1e1,>e1e1,>e171    ;
+icol7:
+       data >e1e1,>e1e1,>e1e1,>7171    ;
+icol8:
+       data >f1f1,>f1f1,>f1f1,>f1e1    ;
+icol9:
+       data >e1e1,>e1f1,>e1e1,>e151    ;
+icol10:
+       data >5141,>4141,>4141,>4141    ;
+icol11:
+       data >4141,>f1f1,>f1f1,>f1f1    ;
+icol12:
+       data >f151,>51e1,>5151,>5151    ;
+icol13:
+       data >f151,>5151,>4141,>5141    ;
+icol14:
+       data >4141,>4151,>41e1,>d1d1    ;
+icol15:
+       data >4151,>5141,>d1d1,>d1f1    ;
+icol16:
+       data >9181,>8181,>9181,>8161    ;
+icol17:
+       data >f1f1,>e1b1,>b1b1,>b1b1    ;
+icol18:
+       data >f1b1,>b1f1,>b1b1,>b1a1    ;
+icol19:
+       data >a1a1,>a1a1,>a1a1,>a1a1    ;
+icol20:
+       data >7171,>71f1,>e1e1,>e1e1    ;
+icol21:
+       data >7171,>71f1,>7171,>7171    ;
+icol22:
+       data >e1e1,>e1e1,>e1e1,>e171    ;
+icol23:
+       data >7171,>7171,>7171,>7171    ;
+icol24:
+       data >a1a1,>a1a1,>a1f1,>a1a1    ;
+icol25:
+       data >a1a1,>a1a1,>a1a1,>a1a1    ;
+icol26:
+       data >b1f1,>b1b1,>b1b1,>a1a1    ;
+icol27:
+       data >a1a1,>a1a1,>a1a1,>a1a1    ;
+icol28:
+       data >f131,>3131,>31f1,>3131    ;
+icol29:
+       data >3131,>3131,>2121,>2121    ;
+icol30:
+       data >2121,>2121,>2121,>2121    ;
+icol31:
+       data >c1c1,>c131,>c1c1,>c1c1    ;
+icol32:
+       data >f1f1,>6181,>6181,>6181    ;
+icol33:
+       data >f161,>8161,>6181,>6181    ;
+icol34:
+       data >9191,>9191,>9191,>91f1    ;
+icol35:
+       data >6181,>6161,>8161,>81f1    ;
+icol36:
+       data >b1f1,>b1b1,>b1f1,>b1b1    ;
+icol37:
+       data >a1a1,>a1a1,>f1a1,>a1a1    ;
+icol38:
+       data >b1b1,>b1b1,>b1b1,>b1a1    ;
+icol39:
+       data >a1a1,>a1a1,>a1a1,>a1a1    ;
+icol40:
+       data >f191,>9191,>9181,>8181    ;
+icol41:
+       data >f1f1,>9191,>9191,>8181    ;
+icol42:
+       data >8181,>6161,>61f1,>f1f1    ;
+icol43:
+       data >8181,>8181,>6161,>6161    ;
+icol44:
+       data >d1d1,>d1d1,>d1d1,>d1d1    ;
+icol45:
+       data >6161,>6161,>6161,>6161    ;
+icol46:
+       data >d1d1,>d1d1,>d1d1,>d1d1    ;
+icol47:
+       data >6161,>6161,>61d1,>d1d1    ;
+icol48:
+       data >1111,>1111,>7171,>7171    ;
+icol49:
+       data >f1f1,>f1f1,>717f,>7111    ;
+icol50:
+       data >7171,>7171,>7171,>7171    ;
+icol51:
+       data >e151,>5151,>5151,>717f    ;
+icol52:
+       data >f1f1,>7171,>7171,>11e1    ;
+icol53:
+       data >1111,>7171,>7171,>7171    ;
+icol54:
+       data >5f51,>5151,>577f,>7f7f    ;
+icol55:
+       data >7171,>7171,>7171,>7171    ;
+icol56:
+       data >7171,>7171,>7171,>7171    ;
+icol57:
+       data >7171,>7171,>5151,>4141    ;
+icol58:
+       data >7171,>7171,>7171,>1111    ;
+icol59:
+       data >4141,>4111,>7f7f,>1111    ;
+icol60:
+       data >7171,>7171,>5751,>5141    ;
+icol61:
+       data >7171,>7171,>7171,>7171    ;
+icol62:
+       data >4111,>1171,>7171,>7111    ;
+icol63:
+       data >7171,>7171,>7f71,>1111    ;
+****************************************
+* Character Patterns
+****************************************
+ipat0:
+       data >070e,>1d3b,>77ef,>9fc7    ;
+ipat1:
+       data >00c0,>f0fc,>efdd,>bb77    ;
+ipat2:
+       data >da5c,>fddd,>0f0d,>0000    ;
+ipat3:
+       data >eedd,>3aa8,>a8d0,>e0c0    ;
+ipat4:
+       data >0000,>071e,>3f7f,>7fff    ;
+ipat5:
+       data >0cd2,>b27c,>b8d6,>eeef    ;
+ipat6:
+       data >ffff,>ff7f,>7f3f,>1f07    ;
+ipat7:
+       data >f7f7,>f7fe,>f6ee,>bcb0    ;
+ipat8:
+       data >0000,>0000,>0000,>0003    ;
+ipat9:
+       data >0102,>0418,>3870,>e0c0    ;
+ipat10:
+       data >072f,>371a,>2c76,>e0c0    ;
+ipat11:
+       data >8080,>0000,>0000,>0000    ;
+ipat12:
+       data >0013,>2f10,>1335,>363b    ;
+ipat13:
+       data >0098,>ec76,>36d6,>e6dc    ;
+ipat14:
+       data >3b5e,>613f,>1f00,>6363    ;
+ipat15:
+       data >ba72,>e3c3,>1030,>3000    ;
+ipat16:
+       data >061b,>3b77,>679e,>fe70    ;
+ipat17:
+       data >0078,>7c0e,>0607,>0303    ;
+ipat18:
+       data >0060,>6060,>303c,>1f07    ;
+ipat19:
+       data >0307,>060e,>1c78,>f0c0    ;
+ipat20:
+       data >0203,>0100,>0f1d,>1e36    ;
+ipat21:
+       data >5070,>ef00,>fcbe,>0ebe    ;
+ipat22:
+       data >3637,>3737,>3536,>7f70    ;
+ipat23:
+       data >be1e,>aeae,>ae1e,>bfff    ;
+ipat24:
+       data >0308,>0807,>040e,>1f11    ;
+ipat25:
+       data >8c72,>0071,>6a0a,>121a    ;
+ipat26:
+       data >6edb,>d1db,>6e11,>1f0e    ;
+ipat27:
+       data >6969,>6569,>ca12,>1418    ;
+ipat28:
+       data >1737,>7bfb,>3c6b,>f7f7    ;
+ipat29:
+       data >e8e8,>dad5,>2bdd,>f191    ;
+ipat30:
+       data >f7f5,>ca37,>f058,>2017    ;
+ipat31:
+       data >51b1,>edc3,>2122,>18f8    ;
+ipat32:
+       data >0000,>0304,>1f43,>7dfe    ;
+ipat33:
+       data >00f8,>9cee,>77bf,>d3cb    ;
+ipat34:
+       data >81ff,>dbdb,>c3ff,>ff00    ;
+ipat35:
+       data >2b67,>3f7e,>7870,>c000    ;
+ipat36:
+       data >0738,>4040,>7837,>3319    ;
+ipat37:
+       data >e01c,>0206,>1efc,>fcf8    ;
+ipat38:
+       data >0d06,>0201,>010d,>1b0f    ;
+ipat39:
+       data >f0e0,>c080,>80b0,>98f0    ;
+ipat40:
+       data >0f0f,>0f0f,>0f0e,>fe7f    ;
+ipat41:
+       data >0030,>3087,>b733,>736f    ;
+ipat42:
+       data >3f3f,>0b01,>0000,>0000    ;
+ipat43:
+       data >6f07,>8efc,>f8f8,>7030    ;
+ipat44:
+       data >0102,>0202,>0e1c,>191b    ;
+ipat45:
+       data >8040,>c0c0,>f0f8,>f8f8    ;
+ipat46:
+       data >1d1e,>1a02,>0202,>0e09    ;
+ipat47:
+       data >f8d8,>d8c0,>c0c0,>f0f0    ;
+ipat48:
+       data >0000,>0000,>030f,>0c18    ;
+ipat49:
+       data >0102,>0201,>f1ff,>0f00    ;
+ipat50:
+       data >1819,>1818,>1831,>3367    ;
+ipat51:
+       data >e078,>372f,>1ff9,>f9ff    ;
+ipat52:
+       data >8040,>5fbf,>f0e0,>003f    ;
+ipat53:
+       data >0000,>e0f8,>1c0c,>0c8c    ;
+ipat54:
+       data >fffe,>fcf2,>f0ff,>ffff    ;
+ipat55:
+       data >cc0c,>0c0c,>0c8c,>36e3    ;
+ipat56:
+       data >3ad8,>dfcc,>c8c8,>c0c0    ;
+ipat57:
+       data >bf3a,>f9cb,>878f,>3fb7    ;
+ipat58:
+       data >c0c0,>6070,>3f0f,>0000    ;
+ipat59:
+       data >e664,>1800,>ffff,>0000    ;
+ipat60:
+       data >bf4f,>f3fd,>30fe,>de9a    ;
+ipat61:
+       data >e3f3,>f3fb,>cbc3,>e363    ;
+ipat62:
+       data >1200,>0007,>effc,>3800    ;
+ipat63:
+       data >2303,>03f3,>ff0e,>0000    ;
+
+********************************************************************************
+* 
+* Underwurlde logo
+* 
+unwrld:
+       byte >10,>03
+       data >0001,>0307,>0707,>0707
+       data >0000,>0000,>0000,>0000
+       data >0000,>0000,>0000,>0000
+       data >0001,>0000,>0000,>0000
+       data >00e0,>783e,>1f0f,>0f1e
+       data >0000,>0003,>0020,>b078
+       data >0000,>0001,>ff3e,>0000
+       data >0010,>78f8,>fc1c,>0e0e
+       data >000c,>0e07,>0303,>0303
+       data >0000,>0000,>80c0,>e0f0
+       data >0000,>0000,>0000,>0000
+       data >003c,>0f03,>0000,>0000
+       data >0007,>01c0,>e0e0,>f0c0
+       data >0080,>e0f8,>7c3c,>3e79
+       data >0000,>0000,>0080,>c0e0
+       data >0080,>c0e0,>e0e0,>e0e0
+       byte >51,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>51
+       data >0707,>0707,>0707,>0707
+       data >0f07,>0606,>0c1c,>1e1f
+       data >7b3b,>3333,>3333,>73f3
+       data >78fd,>fe9e,>0e0d,>1b1b
+       data >7efd,>fddd,>8d0d,>1dfd
+       data >fcff,>e0c1,>f1f9,>c1e0
+       data >fe7f,>ffc7,>cedc,>f8fc
+       data >0e1e,>1e3e,>3d7f,>7ffe
+       data >23e3,>e7e7,>efde,>fc7c
+       data >d9c4,>9898,>3070,>797f
+       data >efef,>cfc6,>c6c6,>c7c7
+       data >f1fb,>fb3b,>73e3,>c3e3
+       data >c187,>8f8f,>9e9c,>809d
+       data >fbf7,>f777,>4737,>e7d7
+       data >f0fc,>8000,>c0e0,>0080
+       data >e0e0,>e0e0,>e0e0,>e0e0
+       byte >51,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>51
+       data >0707,>0707,>0703,>0100
+       data >0f07,>0000,>0000,>0000
+       data >fbbd,>0000,>0000,>0000
+       data >3bbd,>0000,>0000,>0000
+       data >feef,>0000,>0000,>0000
+       data >ff7c,>0101,>0101,>0000
+       data >5fcf,>c381,>0000,>0000
+       data >7cbe,>c0f0,>f83f,>0f00
+       data >7cfe,>0000,>4080,>0000
+       data >3f1e,>0000,>0000,>0000
+       data >eef6,>0e0c,>0808,>0000
+       data >fb7d,>1e0f,>0701,>0000
+       data >ffe3,>0080,>c2fc,>7800
+       data >bbbd,>0000,>0000,>0000
+       data >fcf0,>0000,>0000,>0000
+       data >e0e0,>e0e0,>e0c0,>8000
+       byte >51,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>f1,>51
+
+***************************************************************
+       even 
+       data >ffff
+       cend 
